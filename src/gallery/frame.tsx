@@ -1,4 +1,5 @@
-import { Children, Component, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react"
+import { Children, Component, isValidElement, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react"
+import { SearchIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -22,6 +23,154 @@ export class Guard extends Component<
     }
     return this.props.children
   }
+}
+
+/**
+ * 一张组件卡片。整站统一用这个外观：
+ * 顶部标题 + 来源，中间预览区，底部可放按钮。
+ */
+export function Card({
+  title,
+  source,
+  children,
+  actions,
+  previewClassName,
+  className,
+}: {
+  title: string
+  source?: string
+  children: ReactNode
+  actions?: ReactNode
+  previewClassName?: string
+  className?: string
+}) {
+  return (
+    <div className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+      <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
+        <h3 className="truncate text-sm font-medium">{title}</h3>
+        {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
+      </div>
+      <div
+        className={cn(
+          "relative mx-4 mt-3 flex min-h-40 items-center justify-center overflow-hidden rounded-xl border p-4",
+          previewClassName,
+        )}
+      >
+        <div className="w-full">{children}</div>
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-1.5 p-3">{actions}</div> : null}
+    </div>
+  )
+}
+
+/** 卡片清单里的一项 */
+export type CardDef = {
+  id: string
+  label: string
+  source: string
+  /** 卡片本体（一般就是一个 <Card>） */
+  node: ReactNode
+  /** 额外的搜索关键词 */
+  keywords?: string
+}
+
+/**
+ * 统一页面：一个标题 + 搜索/来源筛选 + 卡片网格。
+ * 所有页面都用它，格式就一致了。
+ */
+export function GalleryPage({
+  id,
+  kicker,
+  title,
+  note,
+  cards,
+  batch = 24,
+}: {
+  id: string
+  kicker: string
+  title: string
+  note: string
+  cards: CardDef[]
+  batch?: number
+}) {
+  const [query, setQuery] = useState("")
+  const [source, setSource] = useState("全部")
+  const [count, setCount] = useState(batch)
+
+  const sources = useMemo(
+    () => ["全部", ...Array.from(new Set(cards.map((card) => card.source)))],
+    [cards],
+  )
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    return cards.filter((card) => {
+      if (source !== "全部" && card.source !== source) return false
+      if (!needle) return true
+      return (
+        card.label.toLowerCase().includes(needle) ||
+        card.id.toLowerCase().includes(needle) ||
+        (card.keywords ?? "").toLowerCase().includes(needle)
+      )
+    })
+  }, [cards, query, source])
+
+  useEffect(() => {
+    setCount(batch)
+  }, [query, source, batch])
+
+  const shown = visible.slice(0, count)
+
+  return (
+    <div data-section={id}>
+      <p className="text-xs tracking-wide text-muted-foreground">{kicker}</p>
+      <h2 className="mt-1 text-2xl font-medium tracking-tight">{title}</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note}</p>
+
+      <div className="mt-6 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex h-9 min-w-48 flex-1 items-center gap-2 rounded-lg border bg-background px-2.5 text-sm">
+            <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+            <input
+              value={query}
+              placeholder="搜索组件"
+              aria-label="搜索组件"
+              className="w-full bg-transparent outline-none placeholder:text-muted-foreground"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <p className="text-xs text-muted-foreground">
+            {visible.length} / {cards.length}
+          </p>
+        </div>
+        {sources.length > 2 && (
+          <div className="flex flex-wrap gap-1">
+            {sources.map((item) => (
+              <Button
+                key={item}
+                size="sm"
+                className="h-7 shrink-0 px-2 text-xs"
+                variant={item === source ? "default" : "outline"}
+                onClick={() => setSource(item)}
+              >
+                {item}
+              </Button>
+            ))}
+          </div>
+        )}
+        <div className="grid gap-4 md:grid-cols-2">
+          {shown.map((card) => (
+            <div key={card.id}>{card.node}</div>
+          ))}
+        </div>
+        {count < visible.length && (
+          <Button variant="outline" className="mx-auto" onClick={() => setCount((value) => value + batch)}>
+            再看 {Math.min(batch, visible.length - count)} 个（还剩 {visible.length - count} 个）
+          </Button>
+        )}
+      </div>
+    </div>
+  )
 }
 
 export function Section({
