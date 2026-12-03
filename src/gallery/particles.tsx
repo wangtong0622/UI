@@ -26,7 +26,7 @@ const SideRays = lazy(() => import("@/components/backgrounds/SideRays"))
 const modes = ["颗粒", "纱幕", "虹彩", "抖动", "极光", "波浪", "点阵", "光球", "光线", "星尘", "软极光", "磁线", "扫描", "终端", "液态", "形状", "百叶", "光束", "字故障", "侧光"] as const
 type Mode = (typeof modes)[number]
 
-const views: Record<Mode, ComponentType<{ dpr?: number; pixelRatio?: number; className?: string }>> = {
+const views: Record<Mode, ComponentType<{ className?: string }>> = {
   颗粒: Grainient,
   纱幕: DarkVeil,
   虹彩: Iridescence,
@@ -64,7 +64,7 @@ export function ParticleLabSection() {
         </div>
         <div className="relative h-96 w-full overflow-hidden rounded-xl border bg-black">
           <Suspense fallback={<p className="p-4 text-sm text-white/70">这一层正在载入</p>}>
-            <View key={mode} dpr={1.25} pixelRatio={1.25} className="h-full w-full" />
+            <View key={mode} className="h-full w-full" />
           </Suspense>
         </div>
       </PreviewCard>
