@@ -48,38 +48,51 @@ const views: Record<Scene, ComponentType<{ className?: string }>> = {
 }
 
 export function LoginStageSection() {
-  const [scene, setScene] = useState<Scene>("颗粒")
-  const View = views[scene]
+  // 18 种背景各占一张卡，不再用页签轮换
   return (
-    <PreviewCard title="登录页" source="整页背景">
-      <div className="flex flex-wrap gap-2">
-        {scenes.map((item) => (
-          <Button key={item} size="sm" variant={item === scene ? "default" : "outline"} onClick={() => setScene(item)}>
-            {item}
-          </Button>
-        ))}
-      </div>
-      <div className="relative h-[640px] overflow-hidden rounded-2xl border bg-black">
-        <div className="pointer-events-none absolute inset-0">
-          <Suspense fallback={null}>
-            <View key={scene} className="h-full w-full" />
-          </Suspense>
-        </div>
-        <div className="relative z-10 flex h-full items-center p-6">
-          {["反重力", "星系", "等离子", "丝线", "浮线", "光柱", "像素雪", "棱镜", "雷达", "波纹格"].includes(scene)
-            ? <FreshLogin scene={scene} />
-            : <LoginCard />}
-        </div>
-      </div>
-    </PreviewCard>
+    <>
+      {scenes.map((scene) => {
+        const View = views[scene]
+        const wide = scene === "等离子" || scene === "雷达"
+        const align =
+          scene === "星系" || scene === "棱镜"
+            ? "justify-end"
+            : scene === "丝线" || scene === "浮线"
+              ? "justify-start"
+              : "justify-center"
+        return (
+          <PreviewCard
+            key={scene}
+            title={`登录页 · ${scene}`}
+            source="整页背景"
+            previewClassName="h-[420px] p-0"
+            fullWidth
+          >
+            <div className="relative h-full w-full overflow-hidden rounded-xl border bg-black">
+              <div className="pointer-events-none absolute inset-0">
+                <Suspense fallback={null}>
+                  <View className="h-full w-full" />
+                </Suspense>
+              </div>
+              <div className={`relative z-10 flex h-full items-center p-6 ${align}`}>
+                {["反重力", "星系", "等离子", "丝线", "浮线", "光柱", "像素雪", "棱镜", "雷达", "波纹格"].includes(scene) ? (
+                  <FreshLogin scene={scene} wide={wide} />
+                ) : (
+                  <LoginCard />
+                )}
+              </div>
+            </div>
+          </PreviewCard>
+        )
+      })}
+    </>
   )
 }
 
-function FreshLogin({ scene }: { scene: Scene }) {
+function FreshLogin({ scene, wide }: { scene: Scene; wide?: boolean }) {
   const [ok, setOk] = useState(false)
   const [mail, setMail] = useState("")
   const align = scene === "星系" || scene === "棱镜" ? "justify-end" : scene === "丝线" || scene === "浮线" ? "justify-start" : "justify-center"
-  const wide = scene === "等离子" || scene === "雷达"
   return (
     <div className={`flex h-full w-full ${align}`}>
       <form
