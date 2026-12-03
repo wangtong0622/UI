@@ -18,7 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { PreviewCard } from "@/gallery/frame"
+import { SplitCards } from "@/gallery/frame"
 
 type AlertRow = {
   id: string
@@ -80,63 +80,86 @@ export function DataTableSection() {
 
   return (
     <>
-      <PreviewCard title="告警表" source="TanStack Table">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Input value={global} placeholder="搜索" aria-label="搜索表格" className="max-w-xs" onChange={(event) => setGlobal(event.target.value)} />
-          {table.getAllLeafColumns().map((column) => (
-            <Button key={column.id} size="sm" variant={column.getIsVisible() ? "default" : "outline"} onClick={() => column.toggleVisibility()}>
-              {String(column.columnDef.header)}
-            </Button>
-          ))}
-          <Button size="sm" variant="outline" onClick={() => setDensity((value) => value === "紧" ? "标准" : "紧")}>{density}</Button>
-        </div>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((group) => (
-              <TableRow key={group.id}>
-                {group.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    <button type="button" className="text-left" onClick={header.column.getToggleSortingHandler()}>
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                      {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted() as string] ?? ""}
-                    </button>
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.map((row) => (
-              <Fragment key={row.id}>
-                <TableRow className="cursor-pointer" onClick={() => setExpanded((current) => current === row.id ? null : row.id)}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className={density === "紧" ? "py-1" : ""}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-                {expanded === row.id && (
-                  <TableRow key={`${row.id}-detail`}>
-                    <TableCell colSpan={row.getVisibleCells().length} className="text-sm text-muted-foreground">
-                      {row.original.note}
-                    </TableCell>
-                  </TableRow>
-                )}
-              </Fragment>
-            ))}
-            {table.getRowModel().rows.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={columns.length}>没有匹配的行</TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-        <div className="mt-3 flex items-center gap-2 text-sm">
-          <Button size="sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>上一页</Button>
-          <span className="tabular-nums text-muted-foreground">{table.getState().pagination.pageIndex + 1} / {table.getPageCount()}</span>
-          <Button size="sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>下一页</Button>
-        </div>
-      </PreviewCard>
+      <SplitCards
+        items={[
+          {
+            title: "表格搜索与列开关",
+            source: "TanStack Table",
+            align: "start",
+            node: (
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                        <Input value={global} placeholder="搜索" aria-label="搜索表格" className="max-w-xs" onChange={(event) => setGlobal(event.target.value)} />
+                        {table.getAllLeafColumns().map((column) => (
+                          <Button key={column.id} size="sm" variant={column.getIsVisible() ? "default" : "outline"} onClick={() => column.toggleVisibility()}>
+                            {String(column.columnDef.header)}
+                          </Button>
+                        ))}
+                        <Button size="sm" variant="outline" onClick={() => setDensity((value) => value === "紧" ? "标准" : "紧")}>{density}</Button>
+                      </div>
+            ),
+          },
+          {
+            title: "告警表 · 可排序分页",
+            source: "TanStack Table",
+            align: "start",
+            node: (
+                      <Table>
+                        <TableHeader>
+                          {table.getHeaderGroups().map((group) => (
+                            <TableRow key={group.id}>
+                              {group.headers.map((header) => (
+                                <TableHead key={header.id}>
+                                  <button type="button" className="text-left" onClick={header.column.getToggleSortingHandler()}>
+                                    {flexRender(header.column.columnDef.header, header.getContext())}
+                                    {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted() as string] ?? ""}
+                                  </button>
+                                </TableHead>
+                              ))}
+                            </TableRow>
+                          ))}
+                        </TableHeader>
+                        <TableBody>
+                          {table.getRowModel().rows.map((row) => (
+                            <Fragment key={row.id}>
+                              <TableRow className="cursor-pointer" onClick={() => setExpanded((current) => current === row.id ? null : row.id)}>
+                                {row.getVisibleCells().map((cell) => (
+                                  <TableCell key={cell.id} className={density === "紧" ? "py-1" : ""}>
+                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                  </TableCell>
+                                ))}
+                              </TableRow>
+                              {expanded === row.id && (
+                                <TableRow key={`${row.id}-detail`}>
+                                  <TableCell colSpan={row.getVisibleCells().length} className="text-sm text-muted-foreground">
+                                    {row.original.note}
+                                  </TableCell>
+                                </TableRow>
+                              )}
+                            </Fragment>
+                          ))}
+                          {table.getRowModel().rows.length === 0 && (
+                            <TableRow>
+                              <TableCell colSpan={columns.length}>没有匹配的行</TableCell>
+                            </TableRow>
+                          )}
+                        </TableBody>
+                      </Table>
+            ),
+          },
+          {
+            title: "表格翻页",
+            source: "TanStack Table",
+            align: "start",
+            node: (
+              <div className="mt-3 flex items-center gap-2 text-sm">
+                        <Button size="sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>上一页</Button>
+                        <span className="tabular-nums text-muted-foreground">{table.getState().pagination.pageIndex + 1} / {table.getPageCount()}</span>
+                        <Button size="sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>下一页</Button>
+                      </div>
+            ),
+          },
+        ]}
+      />
     </>
   )
 }

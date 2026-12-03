@@ -565,49 +565,69 @@ export function DataWindowSection() {
 
   return (
     <>
-      <PreviewCard title="告警表" align="start" source="本地表格 + 抽屉">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>名称</TableHead>
-              <TableHead>级别</TableHead>
-              <TableHead>服务</TableHead>
-              <TableHead>人数</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow
-                key={row.name}
-                data-state={selected === row.name ? "selected" : undefined}
-                className="cursor-pointer"
-                onClick={() => {
-                  setSelected(row.name)
-                  setDrawer(true)
-                }}
-              >
-                <TableCell>{row.name}</TableCell>
-                <TableCell>{row.level}</TableCell>
-                <TableCell>{row.service}</TableCell>
-                <TableCell className="tabular-nums">{row.users}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <Drawer open={drawer} onOpenChange={setDrawer}>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>{current.name}</DrawerTitle>
-              <DrawerDescription>
-                {current.level} · {current.service} · {current.users} 人 · {current.age}
-              </DrawerDescription>
-            </DrawerHeader>
-            <div className="px-4 pb-6 text-sm text-muted-foreground">
-              最近一小时失败次数跟左侧柱状图是同一套服务。确认后这条会从严重降到已读。
-            </div>
-          </DrawerContent>
-        </Drawer>
-      </PreviewCard>
+      <SplitCards
+        items={[
+          {
+            title: "告警表 · 点开抽屉",
+            source: "本地表格",
+            align: "start",
+            node: (
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>名称</TableHead>
+                            <TableHead>级别</TableHead>
+                            <TableHead>服务</TableHead>
+                            <TableHead>人数</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {rows.map((row) => (
+                            <TableRow
+                              key={row.name}
+                              data-state={selected === row.name ? "selected" : undefined}
+                              className="cursor-pointer"
+                              onClick={() => {
+                                setSelected(row.name)
+                                setDrawer(true)
+                              }}
+                            >
+                              <TableCell>{row.name}</TableCell>
+                              <TableCell>{row.level}</TableCell>
+                              <TableCell>{row.service}</TableCell>
+                              <TableCell className="tabular-nums">{row.users}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+            ),
+          },
+          {
+            title: "详情抽屉",
+            source: "点表格任意一行打开",
+            align: "start",
+            node: (
+              <div className="flex flex-col items-start gap-3">
+                <Button size="sm" variant="outline" onClick={() => setDrawer(true)}>打开抽屉</Button>
+                <p className="text-xs text-muted-foreground">当前：{current.name} · {current.level} · {current.users} 人</p>
+                        <Drawer open={drawer} onOpenChange={setDrawer}>
+                          <DrawerContent>
+                            <DrawerHeader>
+                              <DrawerTitle>{current.name}</DrawerTitle>
+                              <DrawerDescription>
+                                {current.level} · {current.service} · {current.users} 人 · {current.age}
+                              </DrawerDescription>
+                            </DrawerHeader>
+                            <div className="px-4 pb-6 text-sm text-muted-foreground">
+                              最近一小时失败次数跟左侧柱状图是同一套服务。确认后这条会从严重降到已读。
+                            </div>
+                          </DrawerContent>
+                        </Drawer>
+              </div>
+            ),
+          },
+        ]}
+      />
     </>
   )
 }

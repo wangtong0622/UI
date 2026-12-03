@@ -24,13 +24,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import {
   Table,
   TableBody,
   TableCell,
@@ -39,22 +32,12 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
-import { PreviewCard } from "@/gallery/frame"
+import { PreviewCard, SplitCards } from "@/gallery/frame"
 
 type Row = { id: string; name: string; level: string; service: string; users: number }
 type PageStyle = "numbers" | "mini" | "simple" | "jumper" | "total" | "edges" | "dots" | "more"
 type FileKind = "export" | "download" | "tour"
 
-const pageStyles: Array<[PageStyle, string]> = [
-  ["numbers", "页码"],
-  ["mini", "迷你"],
-  ["simple", "上下页"],
-  ["jumper", "跳转"],
-  ["total", "总数"],
-  ["edges", "首尾"],
-  ["dots", "圆点"],
-  ["more", "更多"],
-]
 
 const seed: Row[] = [
   ["支付超时", "严重", "支付", 128],
@@ -223,8 +206,8 @@ export function FileActionsSection() {
     return seed
   })
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(5)
-  const [style, setStyle] = useState<PageStyle>("numbers")
+  const [pageSize] = useState(5)
+  const [style] = useState<PageStyle>("numbers")
   const [shown, setShown] = useState(5)
   const [progress, setProgress] = useState<number | null>(null)
   const [picked, setPicked] = useState<string[]>([])
@@ -320,275 +303,269 @@ export function FileActionsSection() {
 
   return (
     <>
-      <PreviewCard title="表格工具栏" source="Ant Design · Arco · Mantine · MUI">
-        <div
-          className="rounded-xl border border-dashed p-3"
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => {
-            event.preventDefault()
-            Array.from(event.dataTransfer.files).forEach((file) => { void stageFile(file) })
-          }}
-        >
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            ref={fileRef}
-            type="file"
-            multiple
-            accept=".csv,.json,text/csv,application/json"
-            className="hidden"
-            onChange={(event) => {
-              Array.from(event.target.files ?? []).forEach((file) => { void stageFile(file) })
-              event.target.value = ""
-            }}
-          />
-          <span className={ring(1)}>
-            <Button variant="outline" onClick={() => fileRef.current?.click()}>
-              <UploadIcon data-icon="inline-start" />
-              导入
-            </Button>
-          </span>
-          <span className={ring(2)}>
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="outline" />}>
-                <FileUpIcon data-icon="inline-start" />
-                导出
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem onClick={() => saveRows(rows, "alerts.csv", "已导出")}>
-                  全部 CSV
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => saveRows(rows, "alerts.json", "已导出")}>
-                  全部 JSON
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.csv", "已导出")}
-                >
-                  仅选中 CSV
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.json", "已导出")}
-                >
-                  仅选中 JSON
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </span>
-          <span className={`flex flex-wrap gap-2 ${ring(3)}`}>
-            <Button variant="outline" onClick={() => saveRows(visible, "alerts-page.csv", "已下载当前页")}>
-              <DownloadIcon data-icon="inline-start" />
-              下载当前页
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.csv", "已下载选中")}
-            >
-              下载选中
-            </Button>
-            <Button onClick={downloadReport} disabled={progress !== null && progress < 100}>
-              {progress === null ? "下载报告" : progress >= 100 ? "已下载" : `准备 ${progress}%`}
-            </Button>
-          </span>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              sharedRows = seed
-              setRows(seed)
-              setPage(1)
-              setShown(pageSize)
-              setPicked([])
-              toast("已恢复示例数据")
-            }}
-          >
-            恢复示例
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => {
-              const text = ["id\tname\tlevel\tservice\tusers", ...visible.map((row) => [row.id, row.name, row.level, row.service, row.users].join("\t"))].join("\n")
-              void navigator.clipboard.writeText(text)
-              toast.success("已复制当前页")
-            }}
-          >
-            复制当前页
-          </Button>
-        </div>
-        {queue.length > 0 && (
-          <ul className="mt-3 grid gap-1 text-xs text-muted-foreground">
-            {queue.map((item) => <li key={item.name}>{item.name} · {item.progress}%</li>)}
-          </ul>
-        )}
-        {preview && (
-          <div className="mt-3 rounded-lg border p-3 text-sm">
-            <p>预览前 {Math.min(5, preview.length)} 行，共 {preview.length} 行。确认后才替换。</p>
-            <ul className="mt-2 divide-y">
-              {preview.slice(0, 5).map((row) => (
-                <li key={row.id} className="flex justify-between py-1">
-                  <span>{row.name}</span>
-                  <span className="text-muted-foreground">{row.level} · {row.service}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-3 flex gap-2">
-              <Button size="sm" onClick={() => { commitRows(preview); setPreview(null) }}>确认替换</Button>
-              <Button size="sm" variant="outline" onClick={() => setPreview(null)}>取消</Button>
-            </div>
-          </div>
-        )}
-        </div>
-        {progress !== null && <Progress value={progress} className="mt-3 max-w-xs" />}
-        {tour > 0 && (
-          <div className="mt-3 max-w-md rounded-xl border p-3 text-sm">
-            <p className="text-xs text-muted-foreground">引导 {tour} / 3</p>
-            <p className="mt-1">{tourCopy[tour]}</p>
-            <div className="mt-3 flex gap-2">
-              <Button size="sm" onClick={() => setTour((step) => (step >= 3 ? 0 : step + 1))}>
-                {tour >= 3 ? "完成" : "下一步"}
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => setTour(0)}>跳过</Button>
-            </div>
-          </div>
-        )}
-        <p className="mt-3 text-xs text-muted-foreground">
-          选中 {picked.length} 行，当前第 {safePage} / {pageCount} 页，本页 {visible.length} 行。
-        </p>
-        <Table className="mt-3">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-10" />
-              <TableHead>编号</TableHead>
-              <TableHead>名称</TableHead>
-              <TableHead>级别</TableHead>
-              <TableHead>服务</TableHead>
-              <TableHead>人数</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {visible.map((row) => (
-              <TableRow key={row.id} data-state={picked.includes(row.id) ? "selected" : undefined}>
-                <TableCell>
-                  <input
-                    type="checkbox"
-                    checked={picked.includes(row.id)}
-                    aria-label={`选择 ${row.name}`}
-                    onChange={(event) => {
-                      setPicked((current) =>
-                        event.target.checked
-                          ? [...current, row.id]
-                          : current.filter((id) => id !== row.id),
-                      )
-                    }}
-                  />
-                </TableCell>
-                <TableCell>{row.id}</TableCell>
-                <TableCell>{row.name}</TableCell>
-                <TableCell>{row.level}</TableCell>
-                <TableCell>{row.service}</TableCell>
-                <TableCell className="tabular-nums">{row.users}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-muted-foreground">分页</span>
-            {pageStyles.map(([item, label]) => (
-              <Button
-                key={item}
-                size="sm"
-                variant={style === item ? "default" : "outline"}
-                onClick={() => {
-                  setStyle(item)
-                  setPage(1)
-                  setShown(pageSize)
+      <SplitCards
+        items={[
+          {
+            title: "导入导出工具栏",
+            source: "Ant Design · Arco · Mantine · MUI",
+            align: "start",
+            node: (
+              <div
+                className="rounded-xl border border-dashed p-3"
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => {
+                  event.preventDefault()
+                  Array.from(event.dataTransfer.files).forEach((file) => { void stageFile(file) })
                 }}
               >
-                {label}
-              </Button>
-            ))}
-            <Select
-              value={String(pageSize)}
-              onValueChange={(value) => {
-                const next = Number(value)
-                if (!next) return
-                setPageSize(next)
-                setPage(1)
-                setShown(next)
-              }}
-            >
-              <SelectTrigger className="w-24"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {[5, 8, 10].map((size) => (
-                  <SelectItem key={size} value={String(size)}>{size} 条</SelectItem>
+                <div className="flex flex-wrap items-center gap-2">
+                          <input
+                            ref={fileRef}
+                            type="file"
+                            multiple
+                            accept=".csv,.json,text/csv,application/json"
+                            className="hidden"
+                            onChange={(event) => {
+                              Array.from(event.target.files ?? []).forEach((file) => { void stageFile(file) })
+                              event.target.value = ""
+                            }}
+                          />
+                          <span className={ring(1)}>
+                            <Button variant="outline" onClick={() => fileRef.current?.click()}>
+                              <UploadIcon data-icon="inline-start" />
+                              导入
+                            </Button>
+                          </span>
+                          <span className={ring(2)}>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                                <FileUpIcon data-icon="inline-start" />
+                                导出
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent>
+                                <DropdownMenuItem onClick={() => saveRows(rows, "alerts.csv", "已导出")}>
+                                  全部 CSV
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => saveRows(rows, "alerts.json", "已导出")}>
+                                  全部 JSON
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.csv", "已导出")}
+                                >
+                                  仅选中 CSV
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.json", "已导出")}
+                                >
+                                  仅选中 JSON
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </span>
+                          <span className={`flex flex-wrap gap-2 ${ring(3)}`}>
+                            <Button variant="outline" onClick={() => saveRows(visible, "alerts-page.csv", "已下载当前页")}>
+                              <DownloadIcon data-icon="inline-start" />
+                              下载当前页
+                            </Button>
+                            <Button
+                              variant="outline"
+                              onClick={() => saveRows(rows.filter((row) => picked.includes(row.id)), "alerts-picked.csv", "已下载选中")}
+                            >
+                              下载选中
+                            </Button>
+                            <Button onClick={downloadReport} disabled={progress !== null && progress < 100}>
+                              {progress === null ? "下载报告" : progress >= 100 ? "已下载" : `准备 ${progress}%`}
+                            </Button>
+                          </span>
+                          <Button
+                            variant="ghost"
+                            onClick={() => {
+                              sharedRows = seed
+                              setRows(seed)
+                              setPage(1)
+                              setShown(pageSize)
+                              setPicked([])
+                              toast("已恢复示例数据")
+                            }}
+                          >
+                            恢复示例
+                          </Button>
+                          <Button
+                            variant="outline"
+                            onClick={() => {
+                              const text = ["id\tname\tlevel\tservice\tusers", ...visible.map((row) => [row.id, row.name, row.level, row.service, row.users].join("\t"))].join("\n")
+                              void navigator.clipboard.writeText(text)
+                              toast.success("已复制当前页")
+                            }}
+                          >
+                            复制当前页
+                          </Button>
+                        </div>
+                {queue.length > 0 && (
+                  <ul className="mt-3 grid gap-1 text-xs text-muted-foreground">
+                    {queue.map((item) => <li key={item.name}>{item.name} · {item.progress}%</li>)}
+                  </ul>
+                )}
+                {preview && (
+                  <div className="mt-3 rounded-lg border p-3 text-sm">
+                    <p>预览前 {Math.min(5, preview.length)} 行，共 {preview.length} 行。确认后才替换。</p>
+                    <ul className="mt-2 divide-y">
+                      {preview.slice(0, 5).map((row) => (
+                        <li key={row.id} className="flex justify-between py-1">
+                          <span>{row.name}</span>
+                          <span className="text-muted-foreground">{row.level} · {row.service}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 flex gap-2">
+                      <Button size="sm" onClick={() => { commitRows(preview); setPreview(null) }}>确认替换</Button>
+                      <Button size="sm" variant="outline" onClick={() => setPreview(null)}>取消</Button>
+                    </div>
+                  </div>
+                )}
+                {progress !== null && <Progress value={progress} className="mt-3 max-w-xs" />}
+              </div>
+            ),
+          },
+          {
+            title: "表格引导",
+            source: "新手引导",
+            align: "start",
+            node: (
+              <div className="flex flex-col gap-3">
+                <Button size="sm" variant="outline" onClick={() => setTour(1)}>开始引导</Button>
+                        {tour > 0 && (
+                          <div className="mt-3 max-w-md rounded-xl border p-3 text-sm">
+                            <p className="text-xs text-muted-foreground">引导 {tour} / 3</p>
+                            <p className="mt-1">{tourCopy[tour]}</p>
+                            <div className="mt-3 flex gap-2">
+                              <Button size="sm" onClick={() => setTour((step) => (step >= 3 ? 0 : step + 1))}>
+                                {tour >= 3 ? "完成" : "下一步"}
+                              </Button>
+                              <Button size="sm" variant="ghost" onClick={() => setTour(0)}>跳过</Button>
+                            </div>
+                          </div>
+                        )}
+              </div>
+            ),
+          },
+          {
+            title: "数据表格",
+            source: "TanStack 风格",
+            align: "start",
+            node: (
+              <div className="flex flex-col gap-3">
+                        <p className="mt-3 text-xs text-muted-foreground">
+                          选中 {picked.length} 行，当前第 {safePage} / {pageCount} 页，本页 {visible.length} 行。
+                        </p>
+                        <Table className="mt-3">
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="w-10" />
+                              <TableHead>编号</TableHead>
+                              <TableHead>名称</TableHead>
+                              <TableHead>级别</TableHead>
+                              <TableHead>服务</TableHead>
+                              <TableHead>人数</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {visible.map((row) => (
+                              <TableRow key={row.id} data-state={picked.includes(row.id) ? "selected" : undefined}>
+                                <TableCell>
+                                  <input
+                                    type="checkbox"
+                                    checked={picked.includes(row.id)}
+                                    aria-label={`选择 ${row.name}`}
+                                    onChange={(event) => {
+                                      setPicked((current) =>
+                                        event.target.checked
+                                          ? [...current, row.id]
+                                          : current.filter((id) => id !== row.id),
+                                      )
+                                    }}
+                                  />
+                                </TableCell>
+                                <TableCell>{row.id}</TableCell>
+                                <TableCell>{row.name}</TableCell>
+                                <TableCell>{row.level}</TableCell>
+                                <TableCell>{row.service}</TableCell>
+                                <TableCell className="tabular-nums">{row.users}</TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+              </div>
+            ),
+          },
+          { title: "分页 · 页码", source: "页码样式", align: "start", node: <Pager page={safePage} count={pageCount} onGo={go} /> },
+          { title: "分页 · 迷你", source: "页码样式", align: "start", node: <Pager page={safePage} count={pageCount} mini onGo={go} /> },
+          { title: "分页 · 带总数", source: "页码样式", align: "start", node: <Pager page={safePage} count={pageCount} total={rows.length} onGo={go} /> },
+          { title: "分页 · 首末页", source: "页码样式", align: "start", node: <Pager page={safePage} count={pageCount} edges onGo={go} /> },
+          {
+            title: "分页 · 上一页下一页",
+            source: "页码样式",
+            align: "start",
+            node: (
+              <div className="flex items-center gap-2 text-sm">
+                <Button size="sm" variant="outline" disabled={safePage === 1} onClick={() => go(safePage - 1)}>上一页</Button>
+                <span className="tabular-nums text-muted-foreground">第 {safePage} / {pageCount} 页</span>
+                <Button size="sm" variant="outline" disabled={safePage === pageCount} onClick={() => go(safePage + 1)}>下一页</Button>
+              </div>
+            ),
+          },
+          {
+            title: "分页 · 跳页",
+            source: "页码样式",
+            align: "start",
+            node: (
+              <form
+                className="flex items-center gap-2 text-sm"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const next = Number(jump)
+                  if (next >= 1 && next <= pageCount) go(next)
+                  setJump("")
+                }}
+              >
+                <Button size="sm" type="button" variant="outline" disabled={safePage === 1} onClick={() => go(safePage - 1)}>上一页</Button>
+                <Input value={jump} inputMode="numeric" placeholder={String(safePage)} aria-label="跳转到页" className="w-16" onChange={(event) => setJump(event.target.value)} />
+                <Button size="sm" type="submit" variant="outline">跳转</Button>
+                <Button size="sm" type="button" variant="outline" disabled={safePage === pageCount} onClick={() => go(safePage + 1)}>下一页</Button>
+              </form>
+            ),
+          },
+          {
+            title: "分页 · 圆点",
+            source: "页码样式",
+            align: "start",
+            node: (
+              <div className="flex items-center gap-1.5" role="navigation" aria-label="圆点分页">
+                {Array.from({ length: pageCount }, (_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    aria-label={`第 ${index + 1} 页`}
+                    aria-current={index + 1 === safePage ? "page" : undefined}
+                    className={`size-2.5 rounded-full ${index + 1 === safePage ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                    onClick={() => go(index + 1)}
+                  />
                 ))}
-              </SelectContent>
-            </Select>
-          </div>
-          {style === "simple" && (
-            <div className="flex items-center gap-2 text-sm">
-              <Button size="sm" variant="outline" disabled={safePage === 1} onClick={() => go(safePage - 1)}>上一页</Button>
-              <span className="tabular-nums text-muted-foreground">第 {safePage} / {pageCount} 页</span>
-              <Button size="sm" variant="outline" disabled={safePage === pageCount} onClick={() => go(safePage + 1)}>下一页</Button>
-            </div>
-          )}
-          {style === "jumper" && (
-            <form
-              className="flex items-center gap-2 text-sm"
-              onSubmit={(event) => {
-                event.preventDefault()
-                const next = Number(jump)
-                if (next >= 1 && next <= pageCount) go(next)
-                setJump("")
-              }}
-            >
-              <Button size="sm" type="button" variant="outline" disabled={safePage === 1} onClick={() => go(safePage - 1)}>上一页</Button>
-              <Input
-                value={jump}
-                inputMode="numeric"
-                placeholder={String(safePage)}
-                aria-label="跳转到页"
-                className="w-16"
-                onChange={(event) => setJump(event.target.value)}
-              />
-              <Button size="sm" type="submit" variant="outline">跳转</Button>
-              <Button size="sm" type="button" variant="outline" disabled={safePage === pageCount} onClick={() => go(safePage + 1)}>下一页</Button>
-            </form>
-          )}
-          {style === "dots" && (
-            <div className="flex items-center gap-1.5" role="navigation" aria-label="圆点分页">
-              {Array.from({ length: pageCount }, (_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`第 ${index + 1} 页`}
-                  aria-current={index + 1 === safePage ? "page" : undefined}
-                  className={`size-2.5 rounded-full ${index + 1 === safePage ? "bg-foreground" : "bg-muted-foreground/30"}`}
-                  onClick={() => go(index + 1)}
-                />
-              ))}
-            </div>
-          )}
-          {style === "more" && (
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={shown >= rows.length}
-              onClick={() => setShown((count) => Math.min(rows.length, count + pageSize))}
-            >
-              {shown >= rows.length ? "没有更多了" : `再加载 ${pageSize} 条`}
-            </Button>
-          )}
-          {(style === "numbers" || style === "mini" || style === "total" || style === "edges") && (
-            <Pager
-              page={safePage}
-              count={pageCount}
-              total={style === "total" ? rows.length : undefined}
-              mini={style === "mini"}
-              edges={style === "edges"}
-              onGo={go}
-            />
-          )}
-        </div>
-      </PreviewCard>
+              </div>
+            ),
+          },
+          {
+            title: "分页 · 加载更多",
+            source: "页码样式",
+            align: "start",
+            node: (
+              <Button size="sm" variant="outline" disabled={shown >= rows.length} onClick={() => setShown((count) => Math.min(rows.length, count + pageSize))}>
+                {shown >= rows.length ? "没有更多了" : `再加载 ${pageSize} 条`}
+              </Button>
+            ),
+          },
+        ]}
+      />
     </>
   )
 }
