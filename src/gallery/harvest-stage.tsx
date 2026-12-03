@@ -57,45 +57,84 @@ const SKIP_TAGS = new Set(["STYLE", "LINK", "SCRIPT", "META", "TEMPLATE", "NOSCR
  */
 function Fit({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
+
   useLayoutEffect(() => {
     const host = ref.current
     if (!host) return
-    // 有些组件会先渲染一个 <style>，真正的界面在后面的兄弟节点上
-    let comp: HTMLElement | null = null
-    for (const child of Array.from(host.children)) {
-      if (SKIP_TAGS.has(child.tagName)) continue
-      comp = child as HTMLElement
-      break
+
+    const fix = () => {
+      // 有些组件会先渲染一个 <style>，真正的界面在后面的兄弟节点上
+      let comp: HTMLElement | null = null
+      for (const child of Array.from(host.children)) {
+        if (SKIP_TAGS.has(child.tagName)) continue
+        comp = child as HTMLElement
+        break
+      }
+      if (!comp) return
+      const position = getComputedStyle(comp).position
+      if (position === "absolute" || position === "fixed") return
+      const rect = comp.getBoundingClientRect()
+      const hostRect = host.getBoundingClientRect()
+      const width = hostRect.width
+      const height = hostRect.height
+      if (width < 4 || height < 4) return
+      // w-screen 之类的组件别横向撑出预览框
+      comp.style.maxWidth = `${width}px`
+      if (rect.width < 4 || rect.height < 4) {
+        comp.style.width = `${width}px`
+        comp.style.height = `${height}px`
+      }
     }
-    if (!comp) return
-    const position = getComputedStyle(comp).position
-    if (position === "absolute" || position === "fixed") return
-    const rect = comp.getBoundingClientRect()
-    const hostRect = host.getBoundingClientRect()
-    const width = hostRect.width
-    const height = hostRect.height
-    if (width < 4 || height < 4) return
-    // w-screen 之类的组件别横向撑出预览框
-    comp.style.maxWidth = `${width}px`
-    if (rect.width < 4 || rect.height < 4) {
-      comp.style.width = `${width}px`
-      comp.style.height = `${height}px`
+
+    fix()
+    // 组件是懒加载的，首次 fix 时可能还没挂上；
+    // 用 ResizeObserver 等它有尺寸了再补，避免每次渲染都强制同步布局
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(fix)
+      ro.observe(host)
+      return () => ro.disconnect()
     }
-  })
+  }, [])
+
   // 这里不能用 display:contents——有组件会量自己父元素的宽度，
   // contents 元素没有盒子，量出来是 0。
   return <div ref={ref} className="absolute inset-0 flex items-center justify-center">{children}</div>
 }
 
 /**
- * 只挂载视口附近的组件。
- * 一页有上百个组件，很多是 WebGL/canvas 的——浏览器同时只允许十来个
- * WebGL 上下文，超了会把旧上下文丢掉，表现就是「点一下浏览器就卡死」。
- * 所以进到视口附近才挂载，离开就卸载。
+ * 视口附近的组件才挂载，但做两件事防卡顿：
+ *
+ * 1. 挂载削峰：滚到新区域时会有好几张卡同时进视口，
+ *    每个 WebGL/canvas 组件挂载都要编译 shader、建上下文，
+ *    挤在同一帧就是一次几百毫秒的卡顿。
+ *    所以进视口的挂载请求进队列，每 50ms 放行一个。
+ *
+ * 2. 卸载迟滞：出 400px 不急着卸，出 1400px 才卸。
+ *    来回滚动时不会反复挂载/卸载（重复编译 shader 最伤）。
  */
-function LazyMount({ children }: { children: ReactNode }) {
+const mountQueue: Array<() => void> = []
+let draining = false
+
+function enqueueMount(fn: () => void) {
+  mountQueue.push(fn)
+  if (draining) return
+  draining = true
+  const step = () => {
+    const next = mountQueue.shift()
+    if (next) {
+      next()
+      window.setTimeout(step, 50)
+    } else {
+      draining = false
+    }
+  }
+  window.setTimeout(step, 50)
+}
+
+function LazyMount({ id, children }: { id: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const [show, setShow] = useState(false)
+
   useEffect(() => {
     const node = ref.current
     if (!node) return
@@ -103,13 +142,33 @@ function LazyMount({ children }: { children: ReactNode }) {
       setShow(true)
       return
     }
-    const io = new IntersectionObserver(
-      ([entry]) => setShow(entry.isIntersecting),
+    let queued = false
+    const mountIO = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !queued) {
+          queued = true
+          enqueueMount(() => setShow(true))
+        }
+      },
       { rootMargin: "400px" },
     )
-    io.observe(node)
-    return () => io.disconnect()
-  }, [])
+    const unmountIO = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          queued = false
+          setShow(false)
+        }
+      },
+      { rootMargin: "1400px" },
+    )
+    mountIO.observe(node)
+    unmountIO.observe(node)
+    return () => {
+      mountIO.disconnect()
+      unmountIO.disconnect()
+    }
+  }, [id])
+
   return <div ref={ref} className="absolute inset-0">{show ? children : null}</div>
 }
 
@@ -255,7 +314,7 @@ function HarvestCard({
       }
     >
       <div className="relative h-full w-full">
-        <LazyMount>
+        <LazyMount id={item.id}>
           <CardPreview id={item.id} dark={isDark} />
         </LazyMount>
       </div>

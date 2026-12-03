@@ -1,4 +1,4 @@
-import { Children, Component, isValidElement, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react"
+import { Children, Component, isValidElement, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react"
 import { SearchIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -48,6 +48,8 @@ export function PreviewCard({
   align?: "center" | "start"
 }) {
   return (
+    // 注意：不要在这里加 content-visibility——预览里的 canvas 组件
+    // 靠 ResizeObserver 自适应，跳过渲染会引发尺寸抖动循环，反而更卡
     <div data-card className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
       <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
         <h3 className="truncate text-sm font-medium">{title}</h3>
@@ -141,6 +143,8 @@ export function GalleryPage({
   const [query, setQuery] = useState("")
   const [source, setSource] = useState("全部")
   const [count, setCount] = useState(batch)
+  // 打字时让输入框先响应，筛选延后一帧，避免每个按键都重排整个网格
+  const deferredQuery = useDeferredValue(query)
 
   const sources = useMemo(
     () => ["全部", ...Array.from(new Set(cards.map((card) => card.source)))],
@@ -148,7 +152,7 @@ export function GalleryPage({
   )
 
   const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase()
+    const needle = deferredQuery.trim().toLowerCase()
     return cards.filter((card) => {
       if (source !== "全部" && card.source !== source) return false
       if (!needle) return true
@@ -158,11 +162,11 @@ export function GalleryPage({
         (card.keywords ?? "").toLowerCase().includes(needle)
       )
     })
-  }, [cards, query, source])
+  }, [cards, deferredQuery, source])
 
   useEffect(() => {
     setCount(batch)
-  }, [query, source, batch])
+  }, [deferredQuery, source, batch])
 
   const shown = visible.slice(0, count)
 
