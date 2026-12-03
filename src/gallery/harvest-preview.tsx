@@ -151,4 +151,344 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "local-pointer": { needs: "dark" },
   "ac-loader": { needs: "dark" },
   "re-imagetrail": { needs: "dark" },
+
+  // ── Motiq：产品级交互组件，内容全由 app 传入，所以要给演示数据 ──
+  "motiq-agent-run-timeline": { props: {
+      run: { title: "应用数据库迁移", status: "running", currentStepId: "step-2", steps: [
+        { id: "step-1", title: "检查依赖", status: "completed", startedAt: Date.now() - 1000 * 60 * 3, endedAt: Date.now() - 1000 * 60 * 2 },
+        { id: "step-2", title: "执行迁移脚本", status: "running", startedAt: Date.now() - 1000 * 60 * 2, toolCalls: [{ name: "db.migrate", arguments: { dryRun: false }, result: "12 张表已更新" }] },
+        { id: "step-3", title: "校验数据", status: "queued" },
+      ] },
+    } },
+  "motiq-ai-response-stream": { props: {
+      state: "complete",
+      segments: [
+        { type: "text", text: "这个迁移会先把索引拆开重建，" },
+        { type: "code", language: "sql", code: "ALTER TABLE orders ADD INDEX idx_status (status);" },
+        { type: "text", text: "执行完再合回去，所以不会锁表超过 30 秒。" },
+      ],
+    } },
+  "motiq-api-request-inspector": { props: {
+      state: "complete",
+      request: { method: "POST", url: "https://api.example.com/v1/orders", environment: "production", headers: { "content-type": "application/json" }, body: { orderId: "A-8842", status: "paid" } },
+      response: { status: 201, durationMs: 184, body: { ok: true, id: "A-8842" } },
+    } },
+  "motiq-approval-workflow": { props: {
+      workflow: {
+        id: "wf-1", title: "发布 v2.8.0 到生产", description: "包含数据库迁移和两个新接口", requester: { id: "u1", name: "陈工", role: "工程师" },
+        status: "in_review", risk: "high", currentStageId: "s2",
+        stages: [
+          { id: "s1", name: "技术评审", status: "approved", reviewers: [{ id: "u2", name: "李工", role: "架构" }] },
+          { id: "s2", name: "安全评审", status: "pending", reviewers: [{ id: "u3", name: "王工", role: "安全", color: "#f59e0b" }] },
+          { id: "s3", name: "发布确认", status: "draft", reviewers: [{ id: "u4", name: "赵总", role: "负责人" }] },
+        ],
+      },
+    } },
+  "motiq-cart-item-transition": { props: {
+      item: { id: "c1", productName: "轻量冲锋衣", variantSummary: "石墨 · 24 L · 再生尼龙", unitPrice: 1280, quantity: 1, lineTotal: 1280, available: true },
+    } },
+  "motiq-checkout-progress": { props: {
+      steps: [
+        { id: "s1", label: "购物车", state: "completed", summary: "3 件商品" },
+        { id: "s2", label: "配送", state: "current", description: "选择送达时间和地址" },
+        { id: "s3", label: "支付", state: "incomplete" },
+        { id: "s4", label: "完成", state: "incomplete" },
+      ],
+      currentStepId: "s2",
+    } },
+  "motiq-comment-thread": { props: {
+      currentUser: { id: "u1", name: "陈工", role: "工程师" },
+      comments: [
+        { id: "c1", author: { id: "u2", name: "李工", role: "架构" }, body: "这个迁移的锁表时间能压到 30 秒以内吗？", createdAt: Date.now() - 1000 * 60 * 30 },
+        { id: "c2", parentId: "c1", author: { id: "u1", name: "陈工", role: "工程师" }, body: "可以，先把索引拆开重建，执行完再合回去。", createdAt: Date.now() - 1000 * 60 * 20 },
+        { id: "c3", parentId: "c1", author: { id: "u3", name: "王工", role: "安全", color: "#f59e0b" }, body: "建议先在 staging 跑一遍。", createdAt: Date.now() - 1000 * 60 * 10 },
+      ],
+    } },
+  "motiq-data-quality-status": { props: {
+      checks: [
+        { id: "q1", label: "邮箱没有空值", state: "pass", summary: "全部 12,840 条都有邮箱" },
+        { id: "q2", label: "订单金额为正", state: "warning", summary: "3 条金额为 0", affectedRecords: 3 },
+        { id: "q3", label: "手机号格式", state: "failure", summary: "17 条格式不合法", affectedRecords: 17 },
+        { id: "q4", label: "国家代码", state: "unknown", summary: "还没跑" },
+      ],
+    } },
+  "motiq-data-refresh-state": { props: { state: "refreshing", lastUpdatedAt: Date.now() - 1000 * 60 * 5 } },
+  "motiq-deployment-pipeline": { props: {
+      stages: [
+        { id: "build", name: "构建", status: "passed", durationMs: 42000, logs: ["安装依赖", "vite build 成功"] },
+        { id: "test", name: "测试", status: "passed", durationMs: 96000, logs: ["268 个用例通过"] },
+        { id: "deploy", name: "部署", status: "running", logs: ["推送到 production"] },
+        { id: "verify", name: "验证", status: "queued" },
+      ],
+    } },
+  "motiq-environment-switcher": { props: {
+      environments: [
+        { id: "prod", name: "生产", type: "production", status: "active", region: "华东", version: "v2.8.0" },
+        { id: "stage", name: "预发", type: "staging", status: "available", region: "华东", version: "v2.8.1-rc" },
+        { id: "pr", name: "PR-248 预览", type: "preview", status: "deploying", branch: "feat/new-api" },
+        { id: "local", name: "本地", type: "local", status: "available" },
+      ],
+    } },
+  "motiq-file-upload-pipeline": { props: { items: [
+      { id: "f1", fileName: "季度报表.xlsx", fileType: "application/vnd.ms-excel", fileSize: 3240000, progress: 100, status: "completed" },
+      { id: "f2", fileName: "产品截图.png", fileType: "image/png", fileSize: 1820000, progress: 62, status: "uploading", speed: 1200000, remainingTime: 2 },
+      { id: "f3", fileName: "合同.pdf", fileType: "application/pdf", fileSize: 9400000, progress: 0, status: "queued" },
+    ] } },
+  "motiq-kanban-card-movement": { props: {
+      columns: [
+        { id: "todo", title: "待办", limit: 4 },
+        { id: "doing", title: "进行中", limit: 3 },
+        { id: "done", title: "已完成" },
+      ],
+      cards: [
+        { id: "k1", columnId: "todo", title: "整理组件分类", order: 0, meta: "陈工" },
+        { id: "k2", columnId: "todo", title: "补全复制按钮", order: 1, meta: "李工" },
+        { id: "k3", columnId: "doing", title: "滚动性能优化", order: 0, meta: "王工" },
+        { id: "k4", columnId: "done", title: "拆复合卡片", order: 0, meta: "陈工" },
+      ],
+    } },
+  "motiq-live-log-stream": { props: {
+      entries: [
+        { id: 1, level: "info", message: "收到部署请求 v2.8.0", timestamp: Date.now() - 8000, source: "api" },
+        { id: 2, level: "info", message: "开始构建镜像", timestamp: Date.now() - 6000, source: "builder" },
+        { id: 3, level: "warn", message: "内存使用接近上限 82%", timestamp: Date.now() - 4000, source: "builder" },
+        { id: 4, level: "error", message: "健康检查失败：/healthz 返回 503", timestamp: Date.now() - 2000, source: "deploy" },
+      ],
+    } },
+  "motiq-live-presence-stack": { props: { users: [
+      { id: "u1", name: "陈工", status: "active", color: "#38bdf8" },
+      { id: "u2", name: "李工", status: "editing", color: "#a78bfa" },
+      { id: "u3", name: "王工", status: "idle", color: "#f59e0b" },
+      { id: "u4", name: "赵总", status: "viewing", color: "#ef4444" },
+    ] } },
+  "motiq-message-delivery-states": { props: {
+      currentUserId: "u1",
+      messages: [
+        { id: "m1", body: "迁移脚本写好了，帮忙看一眼。", author: { id: "u1", name: "陈工" }, timestamp: Date.now() - 60000, deliveryState: "read" },
+        { id: "m2", body: "我看过了，锁表时间没问题。", author: { id: "u2", name: "李工" }, timestamp: Date.now() - 30000, deliveryState: "delivered" },
+        { id: "m3", body: "那我今晚发布。", author: { id: "u1", name: "陈工" }, timestamp: Date.now() - 5000, deliveryState: "sending" },
+      ],
+    } },
+  "motiq-mobile-filter-sheet": { props: {
+      groups: [
+        { value: "level", label: "级别", children: [
+          { value: "critical", label: "严重", count: 3 },
+          { value: "warning", label: "警告", count: 12 },
+          { value: "info", label: "提示", count: 45 },
+        ] },
+        { value: "service", label: "服务", children: [
+          { value: "pay", label: "支付", count: 8 },
+          { value: "auth", label: "登录", count: 22 },
+        ] },
+      ],
+    } },
+  "motiq-multi-file-queue": { props: { items: [
+      { id: "q1", fileName: "报表.xlsx", fileType: "application/vnd.ms-excel", fileSize: 3200000, priority: "normal", status: "active", progress: 45, speed: 1200000, remainingTime: 3 },
+      { id: "q2", fileName: "截图.png", fileType: "image/png", fileSize: 1800000, priority: "high", status: "queued", progress: 0, queuePosition: 1 },
+      { id: "q3", fileName: "合同.pdf", fileType: "application/pdf", fileSize: 9400000, priority: "low", status: "failed", progress: 0, error: "文件超过 9MB 上限" },
+    ] } },
+  "motiq-passkey-setup-flow": { props: { state: "naming" } },
+  "motiq-processing-timeline": { props: {
+      title: "导入订单数据",
+      stages: [
+        { id: "p1", label: "校验文件", status: "completed", duration: 8000, progress: 100 },
+        { id: "p2", label: "解析 Excel", status: "active", progress: 64 },
+        { id: "p3", label: "写数据库", status: "pending" },
+      ],
+    } },
+  "motiq-product-variant-selector": { props: {
+      basePrice: 1280,
+      groups: [
+        { id: "g1", label: "颜色", values: [
+          { value: "graphite", label: "石墨", available: true, inventoryState: "in_stock" },
+          { value: "sand", label: "沙色", available: false, inventoryState: "out_of_stock" },
+        ] },
+        { id: "g2", label: "容量", values: [
+          { value: "24", label: "24 L", available: true, inventoryState: "low_stock" },
+          { value: "32", label: "32 L", available: true, inventoryState: "in_stock" },
+        ] },
+      ],
+    } },
+  "motiq-project-timeline": { props: {
+      items: [
+        { id: "t1", title: "组件分类", type: "task", startDate: "2026-11-20", endDate: "2026-11-26", status: "completed", progress: 100, group: "设计", assignee: "陈工" },
+        { id: "t2", title: "卡片拆分", type: "task", startDate: "2026-11-27", endDate: "2026-12-03", status: "active", progress: 80, group: "开发", assignee: "李工" },
+        { id: "t3", title: "上线", type: "milestone", startDate: "2026-12-10", endDate: "2026-12-10", status: "active", group: "发布", milestone: true },
+      ],
+    } },
+  "motiq-session-security-center": { props: {
+      sessions: [
+        { id: "s1", device: "MacBook Pro", browser: "Chrome 128", location: "上海", ip: "10.0.0.8", lastActive: Date.now() - 1000 * 60 * 5, current: true, trusted: true },
+        { id: "s2", device: "iPhone 15", browser: "Safari", location: "上海", ip: "10.0.0.21", lastActive: Date.now() - 1000 * 60 * 60 * 3, trusted: true },
+        { id: "s3", device: "未知设备", browser: "Firefox", location: "深圳", ip: "203.0.113.9", lastActive: Date.now() - 1000 * 60 * 60 * 30, trusted: false },
+      ],
+    } },
+  "motiq-source-citation-rail": { props: {
+      sources: [
+        { id: "c1", index: 1, title: "React 19 文档", domain: "react.dev", url: "https://react.dev", type: "docs", excerpt: "Actions 让异步过渡更容易编写。" },
+        { id: "c2", index: 2, title: "Tailwind v4 发布说明", domain: "tailwindcss.com", url: "https://tailwindcss.com", type: "release", excerpt: "CSS-first 配置取代了 JS 配置文件。" },
+      ],
+      children: "这段回答引用了两个来源。",
+    } },
+  "motiq-swipe-action-row": { props: { children: "向左滑查看操作" } },
+  "motiq-task-dependency-map": { props: { tasks: [
+      { id: "t1", title: "拆分类", status: "completed", progress: 100, priority: "high", assignee: "陈工", dependencyIds: [] },
+      { id: "t2", title: "补按钮", status: "active", progress: 60, priority: "normal", assignee: "李工", dependencyIds: ["t1"] },
+      { id: "t3", title: "全量回归", status: "planned", progress: 0, priority: "low", dependencyIds: ["t2"] },
+    ] } },
+  "motiq-thread-expansion": { props: {
+      nodes: [
+        { id: "n1", author: { id: "u1", name: "陈工" }, body: "这个锁表时间能压下来吗？", timestamp: Date.now() - 90000, replyCount: 2 },
+        { id: "n2", parentId: "n1", author: { id: "u2", name: "李工" }, body: "可以，先拆索引。", timestamp: Date.now() - 60000 },
+        { id: "n3", parentId: "n1", author: { id: "u3", name: "王工" }, body: "建议先跑 staging。", timestamp: Date.now() - 30000 },
+      ],
+    } },
+  "motiq-tool-call-activity": { props: {
+      calls: [
+        { id: "c1", name: "repo.read_file", arguments: { path: "src/App.tsx" }, result: "读取 192 行", status: "completed", durationMs: 120 },
+        { id: "c2", name: "db.migrate", arguments: { dryRun: true }, result: "12 张表待更新", status: "running" },
+        { id: "c3", name: "shell.run", arguments: { cmd: "npm test" }, status: "error", error: "3 个用例失败" },
+      ],
+    } },
+  "motiq-two-factor-setup-flow": { props: { state: "secret-or-QR-ready", secret: "JBSWY3DPEHPK3PXP" } },
+  "motiq-typing-and-presence": { props: {
+      participants: [
+        { id: "u1", displayName: "陈工", presenceState: "online", typingState: "typing", activeContext: "正在编辑评论", color: "#38bdf8" },
+        { id: "u2", displayName: "李工", presenceState: "online", typingState: "idle", color: "#a78bfa" },
+        { id: "u3", displayName: "王工", presenceState: "away", typingState: "idle", color: "#f59e0b" },
+      ],
+    } },
+  "motiq-webhook-event-stream": { props: {
+      events: [
+        { id: 1, event: "order.created", status: "delivered", endpoint: "https://hooks.example.com/orders", statusCode: 200, timestamp: Date.now() - 30000, durationMs: 84 },
+        { id: 2, event: "order.paid", status: "retrying", endpoint: "https://hooks.example.com/pay", statusCode: 502, timestamp: Date.now() - 15000, retryCount: 2 },
+        { id: 3, event: "user.deleted", status: "failed", endpoint: "https://hooks.example.com/users", statusCode: 500, timestamp: Date.now() - 5000, retryCount: 5 },
+      ],
+    } },
+  "motiq-mention-suggestions": { props: { open: true, query: "", items: [
+      { id: "u1", name: "陈工", handle: "chen", role: "工程师", presence: "online" },
+      { id: "u2", name: "李工", handle: "li", role: "架构", presence: "online" },
+      { id: "u3", name: "王工", handle: "wang", role: "安全", presence: "away" },
+    ], onSelect: () => {}, inputRef: { current: null } } },
+  "motiq-kinetic-emphasis": { props: { children: "动能强调" } },
+  "motiq-proximity-type": { props: { text: "靠近变粗" } },
+  "motiq-split-flap": { props: { messages: ["现在登机", "12 号门"] } },
+  "motiq-liquid-fill-headline": { props: { children: "液体填充" } },
+  "motiq-word-cascade": { props: { children: "词瀑布效果" } },
+  "motiq-decrypt-text": { props: { text: "解密这段文字" } },
+  "motiq-blur-text": { props: { text: "模糊文字逐字入场" } },
+  "motiq-loom-draft": { props: { children: "织机草稿" } },
+  "motiq-copperplate-hatch": { props: { children: "铜版刻线" } },
+  "motiq-velocity-marquee": { props: { rows: [
+      { id: "r1", label: "第一行", items: [{ id: "i1", content: "滚动越快" }, { id: "i2", content: "跑得越猛" }] },
+      { id: "r2", label: "第二行", direction: -1, items: [{ id: "i3", content: "停下来" }, { id: "i4", content: "就归位" }] },
+    ] } },
+  "motiq-gooey-actions": { props: { actions: [
+      { id: "a1", label: "分享" }, { id: "a2", label: "收藏" }, { id: "a3", label: "删除" },
+      { id: "a4", label: "归档" },
+    ] } },
+  "motiq-lens-card": { props: { children: "透镜卡片内容" } },
+  "motiq-torch-reveal": { props: { children: "用火把照一照" } },
+  "motiq-holo-card": { props: { children: "全息卡内容" } },
+  "motiq-border-beam-panel": { props: { children: "边框光束面板" } },
+  "motiq-card-stack-deck": { props: { items: [
+      { id: "c1", label: "第一张" }, { id: "c2", label: "第二张" }, { id: "c3", label: "第三张" },
+    ] } },
+  "motiq-glass-refraction-panel": { props: { children: "玻璃折射" } },
+  "motiq-aurora-panel": { props: { children: "极光面板" } },
+  "motiq-core-strata": { props: { children: "岩层" } },
+  "motiq-luminous-topography": { props: { children: "发光地形" } },
+  "motiq-riso-registration": { props: { children: "孔版套印" } },
+  "motiq-scroll-count-stats": { props: { stats: [
+      { value: 398, label: "组件总数", suffix: "个" },
+      { value: 13, label: "分类", suffix: "类" },
+      { value: 15, label: "页面", suffix: "页" },
+    ], title: "组件库规模" } },
+  "motiq-velocity-skew-feed": { props: { items: ["滚动越快，倾斜越大", "列表跟着速度变形", "停下来就归位"] } },
+  "motiq-depth-parallax-scene": { props: { layers: [
+      { depth: 0, node: <div className="rounded-xl border bg-card px-6 py-4 text-sm">最远层</div> },
+      { depth: 0.5, node: <div className="rounded-xl border bg-card px-6 py-4 text-sm">中间层</div> },
+      { depth: 1, node: <div className="rounded-xl border bg-card px-6 py-4 text-sm">最近层</div> },
+    ] } },
+  "motiq-mask-wipe-sections": { props: { sections: [
+      { label: "第一幕", node: <div className="text-2xl font-medium">第一幕 · 遮罩擦除</div> },
+      { label: "第二幕", node: <div className="text-2xl font-medium">第二幕 · 边缘发光</div> },
+    ] } },
+  "motiq-orbital-gallery": { props: {
+      items: [
+        { src: "/favicon.svg", alt: "一" },
+        { src: "/icons.svg", alt: "二" },
+        { src: "/favicon.svg", alt: "三" },
+      ],
+    } },
+  "motiq-filmstrip-scrub": { props: { frames: [
+      { id: "fr1", src: "/favicon.svg", alt: "第一格", label: "1" },
+      { id: "fr2", src: "/icons.svg", alt: "第二格", label: "2" },
+      { id: "fr3", src: "/favicon.svg", alt: "第三格", label: "3" },
+    ] } },
+  "motiq-flow-warp-image": { props: { src: "/favicon.svg", alt: "流体扭曲" } },
+  "motiq-compare-reveal": { props: { beforeSrc: "/favicon.svg", afterSrc: "/icons.svg" } },
+  "motiq-chart-recorder": { props: {
+      series: [
+        { label: "请求数", points: [12, 18, 15, 24, 31, 28, 35] },
+        { label: "错误数", points: [1, 2, 1, 3, 2, 4, 2] },
+      ],
+    } },
+  "motiq-adaptive-safe-zone-grid": { props: { children: "自适应安全区" } },
+  "motiq-runtime-signal-map": { props: {
+      signals: [
+        { id: "s1", label: "CPU", value: 62 },
+        { id: "s2", label: "内存", value: 84 },
+        { id: "s3", label: "延迟", value: 128 },
+      ],
+    } },
+  "motiq-event-propagation-matrix": { props: { events: [
+      { id: "e1", originId: 0, category: "部署", severity: "info", direction: "forward", affectedRegions: [0, 1], acknowledged: true },
+      { id: "e2", originId: 1, category: "回滚", severity: "warning", direction: "out", affectedRegions: [1, 2] },
+      { id: "e3", originId: 2, category: "扩缩容", severity: "critical", direction: "down", failed: true },
+    ] } },
+  "motiq-workflow-topology-field": { props: {
+      nodes: [
+        { id: "n1", label: "触发", status: "completed" },
+        { id: "n2", label: "构建", status: "running", dependencyIds: ["n1"] },
+        { id: "n3", label: "部署", status: "pending", dependencyIds: ["n2"] },
+      ],
+    } },
+  "motiq-queue-pulse-lanes": { props: {
+      lanes: [
+        { id: "l1", label: "支付队列", depth: 12, rate: 240 },
+        { id: "l2", label: "通知队列", depth: 3, rate: 180 },
+        { id: "l3", label: "索引队列", depth: 28, rate: 90 },
+      ],
+    } },
+  "motiq-streaming-data-rows": { props: {
+      rows: [
+        { id: "r1", order: "A-8842", state: "已支付", amount: 128 },
+        { id: "r2", order: "A-8843", state: "处理中", amount: 64 },
+        { id: "r3", order: "A-8844", state: "待支付", amount: 256 },
+      ],
+      columns: [
+        { key: "order", header: "订单", value: (r: Record<string, unknown>) => r.order },
+        { key: "state", header: "状态", value: (r: Record<string, unknown>) => r.state },
+        { key: "amount", header: "金额", value: (r: Record<string, unknown>) => r.amount, align: "right" },
+      ],
+      getRowId: (r: Record<string, unknown>) => String(r.id),
+    } },
+  "motiq-filter-result-transition": { props: {
+      items: [
+        { id: "f1", title: "支付超时", level: "严重" },
+        { id: "f2", title: "验证码变慢", level: "警告" },
+        { id: "f3", title: "索引延迟", level: "提示" },
+      ],
+      getItemId: (item: { id: string }) => item.id,
+      renderItem: (item: { title: string; level: string }) => (
+        <div className="flex w-full items-center justify-between px-1 py-2 text-sm">
+          <span>{item.title}</span>
+          <span className="text-muted-foreground">{item.level}</span>
+        </div>
+      ),
+    } },
+  "motiq-magnetic-dock": { props: { items: [{ id: "d1", label: "首页" }, { id: "d2", label: "告警" }, { id: "d3", label: "图表" }] } },
+  "motiq-prompt-composer": { props: { onSubmit: () => {}, placeholder: "描述你要做什么…" } },
+  "motiq-keyboard-safe-form": { props: { children: "键盘安全表单" } },
 }
