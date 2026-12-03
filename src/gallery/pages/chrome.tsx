@@ -15,11 +15,11 @@ export function ChromePage() {
       note="shadcn 那套界面零件，加上市面常见和更多库里还没摆出来的。菜单、气泡、抽屉、命令面板都在这一栏。"
     >
       {ChromeSection()}
-      <ChromeStudio />
+      {ChromeStudio({})}
       {MarketPiecesSection()}
-      <MarketMore />
+      {MarketMore({})}
       {LibrariesSection()}
-      <LibraryMore />
+      {LibraryMore({})}
     </GalleryPage>
   )
 }

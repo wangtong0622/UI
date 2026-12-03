@@ -1,5 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react"
-import { harvestByKind, HarvestFrame } from "@/gallery/harvest-stage"
+import { useMemo, type ReactNode } from "react"
 import type { EChartsCoreOption } from "echarts"
 import {
   Background,
@@ -271,37 +270,11 @@ const nodeStyle = {
 export function DictionarySection() {
   const ink = useInk()
   const special = useMemo(() => (ink ? buildSpecial(ink) : null), [ink])
-  const bands = ["比较类", "趋势类", "分布类", "构成类", "流程类"] as const
-  const chartExtras = harvestByKind("data")
-  const [band, setBand] = useState<string>("比较类")
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        {bands.map((name) => (
-          <button
-            key={name}
-            type="button"
-            onClick={() => setBand(name)}
-            className={`rounded-full border px-3 py-1 text-sm ${band === name ? "bg-foreground text-background" : "bg-card"}`}
-          >
-            {name}
-          </button>
-        ))}
-        {chartExtras.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setBand(item.id)}
-            className={`rounded-full border px-3 py-1 text-sm ${band === item.id ? "bg-foreground text-background" : "bg-card"}`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
       <div className="charts-tinted flex flex-col gap-4">
-        {chartExtras.some((item) => item.id === band) ? <HarvestFrame id={band} /> : null}
-        {band === "比较类" && <Band name="比较类" tone="bg-sky-700" hint="柱状、条形、雷达、分向条形">
+        <Band name="比较类" tone="bg-sky-700" hint="柱状、条形、雷达、分向条形">
           <PreviewCard title="柱状图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={ranks}>
@@ -357,9 +330,9 @@ export function DictionarySection() {
               </BarChart>
             </ChartContainer>
           </PreviewCard>
-        </Band>}
+        </Band>
 
-        {band === "趋势类" && <Band name="趋势类" tone="bg-emerald-700" hint="折线、面积、热力、股价">
+        <Band name="趋势类" tone="bg-emerald-700" hint="折线、面积、热力、股价">
           <PreviewCard title="折线图" source="shadcn Chart">
             <ChartContainer config={trendConfig} className="aspect-[16/10]">
               <LineChart data={months}>
@@ -387,9 +360,9 @@ export function DictionarySection() {
           <PreviewCard title="股价图" source="Lightweight Charts">
             {ink ? <CandleChart ink={ink} /> : <div className="h-64" />}
           </PreviewCard>
-        </Band>}
+        </Band>
 
-        {band === "分布类" && <Band name="分布类" tone="bg-violet-700" hint="直方、箱线、小提琴、散点">
+        <Band name="分布类" tone="bg-violet-700" hint="直方、箱线、小提琴、散点">
           <PreviewCard title="直方图" source="shadcn Chart · 先分箱">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={histogram} barCategoryGap={1}>
@@ -417,9 +390,9 @@ export function DictionarySection() {
               </ScatterChart>
             </ChartContainer>
           </PreviewCard>
-        </Band>}
+        </Band>
 
-        {band === "构成类" && <Band name="构成类" tone="bg-amber-700" hint="饼、树状、旭日、分解树">
+        <Band name="构成类" tone="bg-amber-700" hint="饼、树状、旭日、分解树">
           <PreviewCard title="饼图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <PieChart>
@@ -453,9 +426,9 @@ export function DictionarySection() {
               </ReactFlow>
             </div>
           </PreviewCard>
-        </Band>}
+        </Band>
 
-        {band === "流程类" && <Band name="流程类" tone="bg-rose-700" hint="桑基、漏斗、流程、和弦">
+        <Band name="流程类" tone="bg-rose-700" hint="桑基、漏斗、流程、和弦">
           <PreviewCard title="桑基图" source="ECharts">
             {special ? <EChart option={special.sankey} /> : <div className="h-64" />}
           </PreviewCard>
@@ -481,9 +454,9 @@ export function DictionarySection() {
           <PreviewCard title="和弦图" source="ECharts">
             {special ? <EChart option={special.chord} /> : <div className="h-64" />}
           </PreviewCard>
-        </Band>}
+        </Band>
       </div>
-      <ExtraForBand band={band} />
+      <ExtraForBand band="全部" />
       <p className="text-xs text-muted-foreground">
         分类色带只是词典的目录，不是图表本身。{groups.map((group) => group.name).join("、")}
         原来各四张还在，下面再加两张能点的。

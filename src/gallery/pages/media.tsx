@@ -15,11 +15,11 @@ export function MediaPage() {
       note="图片、视频、音频和文件：色度格、像素切换、拖影、文件夹、碎纸机，还有各种设备外观和配色。"
     >
       {NewMediaCards()}
-      <VideoStudio />
-      <FileStudio />
-      <ImageStudio />
+      {VideoStudio()}
+      {FileStudio()}
+      {ImageStudio()}
       {FontLabSection()}
-      <ColorStudio />
+      {ColorStudio()}
     </GalleryPage>
   )
 }

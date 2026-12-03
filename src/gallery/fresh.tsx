@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { Chart } from "@antv/g2"
 import { ResponsiveBar } from "@nivo/bar"
 import { ResponsiveHeatMap } from "@nivo/heatmap"
@@ -20,7 +20,6 @@ import {
 } from "chart.js"
 import { Line } from "react-chartjs-2"
 import { VisAxis, VisChordDiagram, VisLine, VisSankey, VisSingleContainer, VisXYContainer } from "@unovis/react"
-import { Button } from "@/components/ui/button"
 import { PreviewCard } from "@/gallery/frame"
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip, Legend)
@@ -304,24 +303,14 @@ function EngineView({ name }: { name: EngineName }) {
 }
 
 export function EngineChartsSection() {
-  const [engine, setEngine] = useState<EngineName>("Nivo 柱状")
+  // 13 套图表引擎各占一张卡，不再挤在一个页签里
   return (
     <>
-      <PreviewCard title={engine} source="点名字切换，避免五套引擎一起画">
-        <div className="mb-4 flex flex-wrap gap-2">
-          {engines.map((item) => (
-            <Button
-              key={item}
-              size="sm"
-              variant={item === engine ? "default" : "outline"}
-              onClick={() => setEngine(item)}
-            >
-              {item}
-            </Button>
-          ))}
-        </div>
-        <EngineView name={engine} />
-      </PreviewCard>
+      {engines.map((item) => (
+        <PreviewCard key={item} title={item} source="图表引擎" code="EngineView" previewClassName="h-80 p-2">
+          <EngineView name={item} />
+        </PreviewCard>
+      ))}
     </>
   )
 }

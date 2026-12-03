@@ -1,5 +1,4 @@
-import { lazy, Suspense, useState, type ComponentType } from "react"
-import { Button } from "@/components/ui/button"
+import { lazy, Suspense, type ComponentType } from "react"
 import { PreviewCard } from "@/gallery/frame"
 
 const Grainient = lazy(() => import("@/components/backgrounds/Grainient"))
@@ -50,24 +49,21 @@ const views: Record<Mode, ComponentType<{ className?: string }>> = {
 }
 
 export function ParticleLabSection() {
-  const [mode, setMode] = useState<Mode>("颗粒")
-  const View = views[mode]
+  // 20 种粒子/背景各占一张卡，不再用页签轮换
   return (
     <>
-      <PreviewCard title={mode} source="React Bits">
-        <div className="mb-4 flex flex-wrap gap-2">
-          {modes.map((item) => (
-            <Button key={item} size="sm" variant={item === mode ? "default" : "outline"} onClick={() => setMode(item)}>
-              {item}
-            </Button>
-          ))}
-        </div>
-        <div className="relative h-96 w-full overflow-hidden rounded-xl border bg-black">
-          <Suspense fallback={<p className="p-4 text-sm text-white/70">这一层正在载入</p>}>
-            <View key={mode} className="h-full w-full" />
-          </Suspense>
-        </div>
-      </PreviewCard>
+      {modes.map((mode) => {
+        const View = views[mode]
+        return (
+          <PreviewCard key={mode} title={mode} source="React Bits" code={mode} previewClassName="h-80 p-0">
+            <div className="relative h-full w-full overflow-hidden bg-black">
+              <Suspense fallback={<p className="p-4 text-sm text-white/70">这一层正在载入</p>}>
+                <View className="h-full w-full" />
+              </Suspense>
+            </div>
+          </PreviewCard>
+        )
+      })}
     </>
   )
 }

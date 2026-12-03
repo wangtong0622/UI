@@ -27,7 +27,7 @@ import LiveButton from "@/components/ui/live-button"
 import { MetalButton } from "@/components/ui/metal-button"
 import NeumorphButton from "@/components/ui/neumorph-button"
 import { ShinyButton } from "@/components/ui/shiny-button"
-import { PreviewCard } from "@/gallery/frame"
+import { PreviewCard, SplitCards } from "@/gallery/frame"
 
 export function ButtonsSection() {
   const [loading, setLoading] = useState(false)
@@ -148,22 +148,17 @@ export function ButtonsSection() {
 }
 
 function LibraryButtons() {
-  const [which, setWhich] = useState("金属")
+  // 原来一次只显示一个，现在五个各一张卡
   return (
-    <PreviewCard title={which} source="已在仓库里的按钮">
-      <div className="mb-4 flex flex-wrap gap-2">
-        {["金属", "新拟态", "宇宙", "直播", "家庭"].map((item) => (
-          <Button key={item} size="sm" variant={which === item ? "default" : "outline"} onClick={() => setWhich(item)}>{item}</Button>
-        ))}
-      </div>
-      <div className="min-h-24">
-        {which === "金属" && <MetalButton>金属按钮</MetalButton>}
-        {which === "新拟态" && <NeumorphButton>按下有弹簧</NeumorphButton>}
-        {which === "宇宙" && <CosmicButton as="button" type="button">宇宙边</CosmicButton>}
-        {which === "直播" && <LiveButton text="正在直播" url="#buttons" />}
-        {which === "家庭" && <FamilyButton>打开</FamilyButton>}
-      </div>
-    </PreviewCard>
+    <SplitCards
+      items={[
+        { title: "金属按钮", source: "仓库自带", code: "MetalButton", node: <MetalButton>金属按钮</MetalButton> },
+        { title: "新拟态按钮", source: "仓库自带", code: "NeumorphButton", node: <NeumorphButton>按下有弹簧</NeumorphButton> },
+        { title: "宇宙边按钮", source: "仓库自带", code: "CosmicButton", node: <CosmicButton as="button" type="button">宇宙边</CosmicButton> },
+        { title: "直播按钮", source: "仓库自带", code: "LiveButton", node: <LiveButton text="正在直播" url="#buttons" /> },
+        { title: "家庭按钮", source: "仓库自带", code: "FamilyButton", node: <FamilyButton>打开</FamilyButton> },
+      ]}
+    />
   )
 }
 

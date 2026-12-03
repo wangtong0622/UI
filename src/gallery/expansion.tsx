@@ -85,7 +85,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { WavyText } from "@/components/ui/wavy-text"
 import StarBorder from "@/components/StarBorder"
-import { PreviewCard } from "@/gallery/frame"
+import { PreviewCard, SplitCards } from "@/gallery/frame"
 
 const rows = [
   { name: "支付超时", level: "严重", service: "支付", users: 128, age: "2 分钟" },
@@ -144,57 +144,39 @@ export function ButtonLabSection() {
             </Dialog>
           </div>
         </PreviewCard>
-        <PreviewCard title="几种不同的按法" source="Cult / Animate / Magic / Kokonut">
-          <div className="flex flex-wrap items-center gap-3">
-            <TextureButton variant="accent">纹理</TextureButton>
-            <TextureButton variant="minimal">极简</TextureButton>
-            <LiquidButton>液体填充</LiquidButton>
-            <FlipButton>翻到背面</FlipButton>
-            <MovingBorderButton>边在走</MovingBorderButton>
-            <ShimmerButton>微光</ShimmerButton>
-            <RippleButton>波纹</RippleButton>
-            <PulsatingButton>脉冲</PulsatingButton>
-            <RainbowButton>彩虹边</RainbowButton>
-            <Magnetic>
-              <Button variant="outline">磁吸</Button>
-            </Magnetic>
-            <StarBorder>星光</StarBorder>
-            <LiveButton text="在线" url="#button-lab" />
-            <CosmicButton as="button" type="button">宇宙边</CosmicButton>
-            <MetalButton>金属</MetalButton>
-            <NeumorphButton>拟物</NeumorphButton>
-            <BorderBeamButton>光边按钮</BorderBeamButton>
-            <BgAnimateButton>背景流动</BgAnimateButton>
-            <HoverBorderGradient>悬停变色</HoverBorderGradient>
-            <SlideTextButton text="滑字" hoverText="看下一句" href="#button-lab" />
-            <SaveButton />
-            <UndoButton label="归档" doneLabel="已归档" />
-            <CartButton />
-            <CommandButton>搜索</CommandButton>
-          </div>
-          <div className="mt-6 max-w-sm">
-            <ElasticSlider defaultValue={42} />
-          </div>
-          <div className="mt-4">
-            <PillNav
-              items={[
-                { label: "概览", href: "#button-lab" },
-                { label: "告警", href: "#alerts" },
-                { label: "图表", href: "#charts" },
-              ]}
-            />
-          </div>
-          <div className="mt-4">
-            <GooeyNav
-              items={[{ label: "按钮" }, { label: "表单" }, { label: "登录" }]}
-            />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <HoldButton>按住确认</HoldButton>
-            <ParticleButton>粒子</ParticleButton>
-            <TearButton label="撕下作废" />
-          </div>
-        </PreviewCard>
+        <SplitCards
+          items={[
+            { title: "纹理按钮", source: "Cult UI", code: "TextureButton", node: <TextureButton variant="accent">纹理</TextureButton> },
+            { title: "极简纹理", source: "Cult UI", code: "TextureButton", node: <TextureButton variant="minimal">极简</TextureButton> },
+            { title: "液体填充", source: "Animate UI", code: "LiquidButton", node: <LiquidButton>液体填充</LiquidButton> },
+            { title: "翻到背面", source: "Animate UI", code: "FlipButton", node: <FlipButton>翻到背面</FlipButton> },
+            { title: "游走边框", source: "shadcn", code: "MovingBorderButton", node: <MovingBorderButton>边在走</MovingBorderButton> },
+            { title: "微光按钮", source: "Magic UI", code: "ShimmerButton", node: <ShimmerButton>微光</ShimmerButton> },
+            { title: "波纹按钮", source: "Magic UI", code: "RippleButton", node: <RippleButton>波纹</RippleButton> },
+            { title: "脉冲按钮", source: "Magic UI", code: "PulsatingButton", node: <PulsatingButton>脉冲</PulsatingButton> },
+            { title: "彩虹边按钮", source: "Magic UI", code: "RainbowButton", node: <RainbowButton>彩虹边</RainbowButton> },
+            { title: "磁吸按钮", source: "shadcn", code: "Magnetic", node: <Magnetic><Button variant="outline">磁吸</Button></Magnetic> },
+            { title: "星光边", source: "React Bits", code: "StarBorder", node: <StarBorder>星光</StarBorder> },
+            { title: "在线状态按钮", source: "shadcn", code: "LiveButton", node: <LiveButton text="在线" url="#button-lab" /> },
+            { title: "宇宙边按钮", source: "shadcn", code: "CosmicButton", node: <CosmicButton as="button" type="button">宇宙边</CosmicButton> },
+            { title: "金属按钮", source: "shadcn", code: "MetalButton", node: <MetalButton>金属</MetalButton> },
+            { title: "新拟态按钮", source: "shadcn", code: "NeumorphButton", node: <NeumorphButton>拟物</NeumorphButton> },
+            { title: "光边按钮", source: "shadcn", code: "BorderBeamButton", node: <BorderBeamButton>光边按钮</BorderBeamButton> },
+            { title: "背景流动按钮", source: "shadcn", code: "BgAnimateButton", node: <BgAnimateButton>背景流动</BgAnimateButton> },
+            { title: "悬停渐变边框", source: "shadcn", code: "HoverBorderGradient", node: <HoverBorderGradient>悬停变色</HoverBorderGradient> },
+            { title: "滑字按钮", source: "Kokonut UI", code: "SlideTextButton", node: <SlideTextButton text="滑字" hoverText="看下一句" href="#button-lab" /> },
+            { title: "保存按钮", source: "Kokonut UI", code: "SaveButton", node: <SaveButton /> },
+            { title: "撤销按钮", source: "Kokonut UI", code: "UndoButton", node: <UndoButton label="归档" doneLabel="已归档" /> },
+            { title: "购物车按钮", source: "Kokonut UI", code: "CartButton", node: <CartButton /> },
+            { title: "命令按钮", source: "Kokonut UI", code: "CommandButton", node: <CommandButton>搜索</CommandButton> },
+            { title: "弹性滑杆", source: "React Bits", code: "ElasticSlider", node: <ElasticSlider defaultValue={42} /> },
+            { title: "胶囊导航", source: "React Bits", code: "PillNav", node: <PillNav items={[{ label: "概览", href: "#button-lab" }, { label: "告警", href: "#alerts" }, { label: "图表", href: "#charts" }]} /> },
+            { title: "黏液导航", source: "React Bits", code: "GooeyNav", node: <GooeyNav items={[{ label: "按钮" }, { label: "表单" }, { label: "登录" }]} /> },
+            { title: "按住确认", source: "Kokonut UI", code: "HoldButton", node: <HoldButton>按住确认</HoldButton> },
+            { title: "粒子按钮", source: "Kokonut UI", code: "ParticleButton", node: <ParticleButton>粒子</ParticleButton> },
+            { title: "撕下作废", source: "Kokonut UI", code: "TearButton", node: <TearButton label="撕下作废" /> },
+          ]}
+        />
       </div>
     </>
   )
@@ -337,7 +319,7 @@ export function LoginLabSection() {
   const [code, setCode] = useState("")
 
   return (
-    <>
+    <PreviewCard title="密码 / 验证码 / 单点登录" source="shadcn Tabs" align="start">
       <div className="mx-auto max-w-md rounded-2xl border bg-card p-6">
         <Tabs defaultValue="password">
           <TabsList>
@@ -389,53 +371,33 @@ export function LoginLabSection() {
           </TabsContent>
         </Tabs>
       </div>
-    </>
+    </PreviewCard>
   )
 }
-
-const textModes = ["乱序", "模糊", "拉起", "波浪", "生成", "翻词", "渐显", "逐词", "间距", "旋转", "换字", "下划线"] as const
 
 export function TextLabSection() {
-  const [mode, setMode] = useState<(typeof textModes)[number]>("乱序")
   const sentence = "把这句话换成不同的出场"
-
+  // 同一句话的十二种出场，各占一张卡才能横向比
   return (
-    <>
-      <PreviewCard title={mode} source="Fancy / Eldora / Aceternity">
-        <div className="mb-4 flex flex-wrap gap-2">
-          {textModes.map((item) => (
-            <Button
-              key={item}
-              size="sm"
-              variant={item === mode ? "default" : "outline"}
-              onClick={() => setMode(item)}
-            >
-              {item}
-            </Button>
-          ))}
-        </div>
-        <div className="min-h-16 text-2xl font-medium">
-          {mode === "乱序" && <ScrambleHover text={sentence} />}
-          {mode === "模糊" && <BlurInText text={sentence} />}
-          {mode === "拉起" && <LetterPullUpText text={sentence} />}
-          {mode === "波浪" && <WavyText text="波浪出场" />}
-          {mode === "生成" && <TextGenerateEffect words={sentence} />}
-          {mode === "翻词" && <FlipWords words={["柱状图", "告警窗", "登录窗", "桑基图"]} />}
-          {mode === "渐显" && <FadeText text={sentence} />}
-          {mode === "逐词" && <WordPullUpText text={sentence} />}
-          {mode === "间距" && <GradualSpacingText text={sentence} />}
-          {mode === "旋转" && <SpinningText className="text-sm">组件陈列 · </SpinningText>}
-          {mode === "换字" && <LetterSwapForward label="悬停换一排字母" />}
-          {mode === "下划线" && (
-            <UnderlineToBackground targetTextColor="var(--foreground)">
-              悬停铺开下划线
-            </UnderlineToBackground>
-          )}
-        </div>
-      </PreviewCard>
-    </>
+    <SplitCards
+      items={[
+        { title: "乱序文字", source: "Fancy", code: "ScrambleHover", node: <ScrambleHover text={sentence} /> },
+        { title: "模糊入场", source: "shadcn", code: "BlurInText", node: <BlurInText text={sentence} /> },
+        { title: "拉起字母", source: "shadcn", code: "LetterPullUpText", node: <LetterPullUpText text={sentence} /> },
+        { title: "波浪文字", source: "shadcn", code: "WavyText", node: <WavyText text="波浪出场" /> },
+        { title: "生成效果", source: "shadcn", code: "TextGenerateEffect", node: <TextGenerateEffect words={sentence} /> },
+        { title: "翻词", source: "shadcn", code: "FlipWords", node: <FlipWords words={["柱状图", "告警窗", "登录窗", "桑基图"]} /> },
+        { title: "渐显文字", source: "shadcn", code: "FadeText", node: <FadeText text={sentence} /> },
+        { title: "逐词升起", source: "shadcn", code: "WordPullUpText", node: <WordPullUpText text={sentence} /> },
+        { title: "间距展开", source: "shadcn", code: "GradualSpacingText", node: <GradualSpacingText text={sentence} /> },
+        { title: "旋转文字", source: "shadcn", code: "SpinningText", node: <SpinningText className="text-sm">组件陈列 · </SpinningText> },
+        { title: "字母互换", source: "shadcn", code: "LetterSwapForward", node: <LetterSwapForward label="悬停换一排字母" /> },
+        { title: "下划线铺开", source: "shadcn", code: "UnderlineToBackground", node: <UnderlineToBackground targetTextColor="var(--foreground)">悬停铺开下划线</UnderlineToBackground> },
+      ]}
+    />
   )
 }
+
 
 const effectModes = ["流星", "网格", "点阵", "光边", "轨道", "聚光", "闪格", "穿梭"] as const
 
@@ -503,87 +465,95 @@ export function AlertDeskSection() {
 
   return (
     <>
-      <PreviewCard title="值班台" align="start" source="列表 + 通知 + 明细">
-        {banner && (
-          <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm">
-            <span>{banner.level} · {banner.name}</span>
-            <Button size="sm" variant="outline" onClick={() => setItems((current) => current.map((row) => row.name === banner.name ? { ...row, read: true } : row))}>标为已读</Button>
-          </div>
-        )}
-        <div className="mb-3 flex flex-wrap gap-2">
-          {["全部", "严重", "警告", "提示"].map((item) => (
-            <Button
-              key={item}
-              size="sm"
-              variant={item === level ? "default" : "outline"}
-              onClick={() => setLevel(item)}
-            >
-              {item}
-            </Button>
-          ))}
-        </div>
-        <div className="grid gap-3 lg:grid-cols-[1fr_0.9fr]">
-          <ul className="divide-y rounded-xl border">
-            {visible.map((row) => (
-              <li key={row.name}>
-                <button
-                  type="button"
-                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm ${
-                    current?.name === row.name ? "bg-muted" : ""
-                  }`}
-                  onClick={() => setOpen(row.name)}
-                >
-                  <span>
-                    <span className="mr-2 text-muted-foreground">{row.level}</span>
-                    {row.name}
-                  </span>
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    {row.read ? "已读" : row.age}
-                    <span
-                      role="button"
-                      className="underline"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        setItems((currentRows) => currentRows.filter((item) => item.name !== row.name))
-                      }}
-                    >
-                      关掉
-                    </span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          {current && (
-            <div className="rounded-xl border p-4">
-              <p className="text-xs text-muted-foreground">{current.service}</p>
-              <h3 className="mt-1 text-lg font-medium">{current.name}</h3>
-              <p className="mt-2 text-sm">影响 {current.users} 人 · {current.age}</p>
-              <div className="mt-4 flex h-16 items-end gap-1">
-                {bars.map((bar) => (
-                  <div key={bar.hour} className="flex flex-1 flex-col items-center gap-1">
-                    <div
-                      className="w-full rounded-sm bg-foreground/80"
-                      style={{ height: `${bar.value * 4}px` }}
-                    />
-                    <span className="text-[10px] text-muted-foreground">{bar.hour}</span>
+      <SplitCards
+        items={[
+          {
+            title: "告警筛选条",
+            source: "本地列表",
+            code: "Button",
+            align: "start",
+            node: (
+              <div className="flex flex-col gap-3">
+                {banner ? (
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm">
+                    <span>{banner.level} · {banner.name}</span>
+                    <Button size="sm" variant="outline" onClick={() => setItems((current) => current.map((row) => row.name === banner.name ? { ...row, read: true } : row))}>标为已读</Button>
                   </div>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  {["全部", "严重", "警告", "提示"].map((item) => (
+                    <Button key={item} size="sm" variant={item === level ? "default" : "outline"} onClick={() => setLevel(item)}>
+                      {item}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            ),
+          },
+          {
+            title: "告警列表",
+            source: "本地列表",
+            code: "Button",
+            align: "start",
+            node: (
+              <ul className="divide-y rounded-xl border">
+                {visible.map((row) => (
+                  <li key={row.name}>
+                    <button
+                      type="button"
+                      className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm ${current?.name === row.name ? "bg-muted" : ""}`}
+                      onClick={() => setOpen(row.name)}
+                    >
+                      <span>
+                        <span className="mr-2 text-muted-foreground">{row.level}</span>
+                        {row.name}
+                      </span>
+                      <span className="flex items-center gap-2 text-muted-foreground">
+                        {row.read ? "已读" : row.age}
+                        <span
+                          role="button"
+                          className="underline"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            setItems((currentRows) => currentRows.filter((item) => item.name !== row.name))
+                          }}
+                        >
+                          关掉
+                        </span>
+                      </span>
+                    </button>
+                  </li>
                 ))}
+              </ul>
+            ),
+          },
+          {
+            title: "告警详情",
+            source: "本地列表",
+            code: "Button",
+            align: "start",
+            node: current ? (
+              <div className="rounded-xl border p-4">
+                <p className="text-xs text-muted-foreground">{current.service}</p>
+                <h3 className="mt-1 text-lg font-medium">{current.name}</h3>
+                <p className="mt-2 text-sm">影响 {current.users} 人 · {current.age}</p>
+                <div className="mt-4 flex h-16 items-end gap-1">
+                  {bars.map((bar) => (
+                    <div key={bar.hour} className="flex flex-1 flex-col items-center gap-1">
+                      <div className="w-full rounded-sm bg-foreground/80" style={{ height: `${bar.value * 4}px` }} />
+                      <span className="text-[10px] text-muted-foreground">{bar.hour}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex gap-2">
+                  <Button size="sm">确认</Button>
+                  <Button size="sm" variant="outline" onClick={() => setOpen(current.name)}>打开抽屉</Button>
+                </div>
               </div>
-              <div className="mt-4 flex gap-2">
-                <Button size="sm">确认</Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setOpen(current.name)}
-                >
-                  打开抽屉
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
-      </PreviewCard>
+            ) : <p className="text-sm text-muted-foreground">左边点一条告警</p>,
+          },
+        ]}
+      />
     </>
   )
 }

@@ -2,6 +2,7 @@ import { Children, Component, isValidElement, useDeferredValue, useEffect, useMe
 import { SearchIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { CardActions } from "@/gallery/card-actions"
 
 export class Guard extends Component<
   { children: ReactNode },
@@ -33,44 +34,128 @@ export function PreviewCard({
   title,
   source,
   children,
-  actions,
   previewClassName,
   className,
   align = "center",
+  code,
+  path,
+  defaultDark = false,
+  lockedDark = false,
+  fullWidth = false,
 }: {
   title: string
   source?: string
   children: ReactNode
-  actions?: ReactNode
   previewClassName?: string
   className?: string
   /** center：内容居中；start：内容靠左（控件类面板用这个更自然） */
   align?: "center" | "start"
+  /** 卡片里主组件的名字（如 "ShinyButton"），用于复制用法/源码 */
+  code?: string
+  /** 源码路径，不给就按 code 反查 */
+  path?: string
+  /** 默认深色底 */
+  defaultDark?: boolean
+  /** 只能一种底色显示（颜色写死在源码里），锁死切换 */
+  lockedDark?: boolean
+  /** 全屏时让内容撑满，而不是居中一小块 */
+  fullWidth?: boolean
 }) {
+  const [dark, setDark] = useState(defaultDark)
+  const [expanded, setExpanded] = useState(false)
+
+  // 全屏时锁页面滚动，Esc 退出
+  useEffect(() => {
+    if (!expanded) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [expanded])
+
+  const shell = cn(
+    "relative flex w-full flex-1 self-stretch",
+    align === "center" ? "items-center justify-center" : "items-start justify-start",
+  )
+
   return (
-    // 注意：不要在这里加 content-visibility——预览里的 canvas 组件
-    // 靠 ResizeObserver 自适应，跳过渲染会引发尺寸抖动循环，反而更卡
-    <div data-card className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
-      <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
-        <h3 className="truncate text-sm font-medium">{title}</h3>
-        {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
-      </div>
-      <div
-        data-preview
-        className={cn(
-          "relative mx-4 mt-3 flex min-h-40 items-center overflow-hidden rounded-xl border p-4",
-          align === "center" ? "justify-center" : "justify-start",
-          previewClassName,
-        )}
-      >
-        {/* self-stretch + flex-1：让绝对定位的预览（canvas/svg）有可用的高度，
-            不然 h-full 解析成 0，整个预览塌掉 */}
-        <div className={cn("flex min-h-0 w-full flex-1 self-stretch", align === "center" ? "items-center justify-center" : "items-start justify-start")}>
-          {children}
+    <>
+      <div data-card className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+        <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
+          <h3 className="truncate text-sm font-medium">{title}</h3>
+          {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
         </div>
+        <div
+          data-preview
+          className={cn(
+            "relative mx-4 mt-3 flex min-h-40 items-center overflow-hidden rounded-xl border p-4",
+            dark ? "dark bg-neutral-950 text-foreground" : "bg-muted/30",
+            align === "center" ? "justify-center" : "justify-start",
+            previewClassName,
+          )}
+        >
+          {/* self-stretch + flex-1：让绝对定位的预览（canvas/svg）有可用的高度 */}
+          <div className={shell}>{children}</div>
+        </div>
+        <CardActions
+          title={title}
+          code={code}
+          path={path}
+          dark={dark}
+          lockedDark={lockedDark}
+          onToggleDark={() => setDark((v) => !v)}
+          onExpand={() => setExpanded(true)}
+        />
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-1.5 p-3">{actions}</div> : null}
-    </div>
+
+      {expanded ? (
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-background"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} 全屏预览`}
+        >
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b px-5 py-3">
+            <div className="flex min-w-0 items-baseline gap-2">
+              <h3 className="truncate text-sm font-medium">{title}</h3>
+              {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              {lockedDark ? null : (
+                <Button size="sm" variant="outline" className="h-8" onClick={() => setDark((v) => !v)}>
+                  {dark ? "切浅色底" : "切深色底"}
+                </Button>
+              )}
+              <Button size="sm" variant="outline" className="h-8" onClick={() => setExpanded(false)}>
+                退出全屏（Esc）
+              </Button>
+            </div>
+          </div>
+          {/* 全屏容器整块铺开，组件按 100% 宽高渲染 */}
+          <div
+            className={cn(
+              "relative flex flex-1 overflow-auto p-8",
+              dark ? "dark bg-neutral-950 text-foreground" : "bg-muted/40 text-foreground",
+            )}
+          >
+            <div
+              className={cn(
+                "relative flex min-h-full w-full",
+                fullWidth ? "" : align === "center" ? "items-center justify-center" : "items-start justify-start",
+              )}
+            >
+              {children}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   )
 }
 
@@ -79,10 +164,48 @@ export type CardDef = {
   id: string
   label: string
   source: string
-  /** 卡片本体（一般就是一个 <Card>） */
+  /** 卡片本体（一般就是一个 <PreviewCard>） */
   node: ReactNode
   /** 额外的搜索关键词 */
   keywords?: string
+  /** 主组件名，用于复制用法/源码 */
+  code?: string
+}
+
+/** 拆卡用的一项：一个组件一张卡 */
+export type SplitItem = {
+  title: string
+  source?: string
+  /** 组件名，用于复制用法/源码 */
+  code?: string
+  node: ReactNode
+  previewClassName?: string
+  align?: "center" | "start"
+  className?: string
+}
+
+/**
+ * 把一个「塞了好几个组件」的大卡拆成每组件一张卡。
+ * 用户反馈过：混在一起既看不清也没法单独复制。
+ */
+export function SplitCards({ items }: { items: SplitItem[] }) {
+  return (
+    <>
+      {items.map((item) => (
+        <PreviewCard
+          key={item.title}
+          title={item.title}
+          source={item.source}
+          code={item.code}
+          previewClassName={item.previewClassName}
+          align={item.align}
+          className={item.className}
+        >
+          {item.node}
+        </PreviewCard>
+      ))}
+    </>
+  )
 }
 
 /**
@@ -98,19 +221,64 @@ export function collectCards(children: ReactNode): CardDef[] {
   const walk = (node: ReactNode) => {
     Children.forEach(node, (child) => {
       if (!isValidElement(child)) return
+
+      // SplitCards：卡片在 items 数组里，不在 children 上。
+      // 这里要把每一项重新包成 PreviewCard，否则拿到的只是裸组件内容。
+      const maybeItems = (child.props as { items?: unknown }).items
+      if (Array.isArray(maybeItems)) {
+        for (const item of maybeItems) {
+          if (!item || typeof item !== "object") continue
+          const it = item as {
+            title?: string
+            source?: string
+            node?: ReactNode
+            code?: string
+            previewClassName?: string
+            align?: "center" | "start"
+            className?: string
+          }
+          if (typeof it.title !== "string" || it.node === undefined) continue
+          const base = it.title.replace(/\s+/g, "-")
+          let id = base
+          let n = 2
+          while (seen.has(id)) id = `${base}-${n++}`
+          seen.add(id)
+          out.push({
+            id,
+            label: it.title,
+            source: it.source ?? "",
+            code: it.code,
+            node: (
+              <PreviewCard
+                key={id}
+                title={it.title}
+                source={it.source}
+                code={it.code}
+                previewClassName={it.previewClassName}
+                align={it.align}
+                className={it.className}
+              >
+                {it.node}
+              </PreviewCard>
+            ),
+          })
+        }
+        return
+      }
+
       // 跳过原生 DOM 元素：它们的 title 只是鼠标悬停提示
       if (typeof child.type === "string") {
         walk((child.props as { children?: ReactNode }).children)
         return
       }
-      const props = child.props as { title?: string; source?: string; children?: ReactNode }
+      const props = child.props as { title?: string; source?: string; children?: ReactNode; code?: string }
       if (typeof props.title === "string") {
         const base = props.title.replace(/\s+/g, "-")
         let id = base
         let n = 2
         while (seen.has(id)) id = `${base}-${n++}`
         seen.add(id)
-        out.push({ id, label: props.title, source: props.source ?? "", node: child })
+        out.push({ id, label: props.title, source: props.source ?? "", node: child, code: props.code })
         return
       }
       walk(props.children)

@@ -1,3 +1,4 @@
+import { SplitCards, type SplitItem } from "@/gallery/frame"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 
@@ -5,37 +6,14 @@ import { Button } from "@/components/ui/button"
 const titles = ["折线", "环比", "三环", "液位", "可用性", "子弹", "目标", "对比", "迷你柱", "热力周", "仪表", "排行", "涨跌", "堆叠", "地区", "跳动", "燃尽", "队列", "火花", "日月"] as const
 
 export function MetricStudio({ legacy }: { legacy?: React.ReactNode }) {
-  const [index, setIndex] = useState(0)
-  const legacyOn = Boolean(legacy) && index === titles.length
-  const title = titles[Math.min(index, titles.length - 1)]
-  return (
-    <>
-      <div className="flex flex-wrap gap-1">
-        {titles.map((item, itemIndex) => (
-          <Button key={item} size="sm" className="shrink-0" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>
-        ))}
-        {legacy && <Button size="sm" className="shrink-0" variant={legacyOn ? "default" : "outline"} onClick={() => setIndex(titles.length)}>原来的</Button>}
-      </div>
-      {/* 指标卡高度统一，内容垂直居中，右边补一张说明，省得下面一大片空白 */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="flex min-h-[22rem] items-center rounded-2xl border bg-card p-6">
-          {legacyOn ? legacy : <Metric kind={title} />}
-        </div>
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border bg-muted/40 p-5">
-          <div>
-            <p className="text-xs tracking-wide text-muted-foreground">当前</p>
-            <p className="mt-1 text-lg font-medium">{title}</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              这张卡是 <span className="text-foreground">{title}</span> 版式。左边换个版式，右边这句说明跟着换。
-            </p>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            共 {titles.length + (legacy ? 1 : 0)} 种
-          </p>
-        </div>
-      </div>
-    </>
-  )
+  // 20 种指标卡各占一张，不再用页签轮换
+  const items: SplitItem[] = titles.map((title) => ({
+    title,
+    source: "指标卡",
+    node: <Metric kind={title} />,
+  }))
+  if (legacy) items.push({ title: "原来的产品块", source: "旧版", node: <>{legacy}</> })
+  return <SplitCards items={items} />
 }
 
 function Metric({ kind }: { kind: (typeof titles)[number] }) {

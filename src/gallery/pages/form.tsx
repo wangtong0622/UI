@@ -14,7 +14,7 @@ export function FormPage() {
     >
       {FormsSection()}
       {FormLabSection()}
-      <FormDesigns />
+      {FormDesigns({})}
       {NewFormCards()}
     </GalleryPage>
   )

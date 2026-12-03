@@ -2,24 +2,29 @@ import { useState } from "react"
 import hero from "@/assets/hero.png"
 import { Button } from "@/components/ui/button"
 import { harvestByKind, HarvestFrame } from "@/gallery/harvest-stage"
+import { SplitCards } from "@/gallery/frame"
 import { Input } from "@/components/ui/input"
 
 
+/**
+ * 原来它是「页签里轮流显示一个」，看一个要来回点。
+ * 现在每个设计各占一张卡，一次全展示，也才能单独复制。
+ */
 function Switcher({ title, note, items, legacy }: { title: string; note: string; items: { title: string; node: React.ReactNode }[]; legacy?: React.ReactNode }) {
-  const [index, setIndex] = useState(0)
   const all = legacy ? [...items, { title: "原来的", node: legacy }] : items
-  const item = all[index] ?? all[0]
   return (
     <>
       <p className="mb-3 text-sm text-muted-foreground">
         {title} · {note}
       </p>
-      <div className="flex flex-wrap gap-1">
-        {all.map((entry, entryIndex) => (
-          <Button key={entry.title} size="sm" className="shrink-0" variant={entryIndex === index ? "default" : "outline"} onClick={() => setIndex(entryIndex)}>{entry.title}</Button>
-        ))}
-      </div>
-      <div className="min-h-56 rounded-2xl border bg-card p-4">{item.node}</div>
+      <SplitCards
+        items={all.map((entry) => ({
+          title: entry.title,
+          source: note,
+          align: "start" as const,
+          node: entry.node,
+        }))}
+      />
     </>
   )
 }
@@ -173,17 +178,16 @@ function StepCards({ onDone }: { onDone: (value: string) => void }) {
 const loginLooks = ["玻璃", "分屏", "底栏", "票根", "终端", "杂志", "手机", "叠卡", "全幅", "收据"] as const
 
 export function LoginCardDesigns({ legacy }: { legacy?: React.ReactNode }) {
-  const extras = harvestByKind("form")
-  const [look, setLook] = useState<string>("玻璃")
-  const showingLegacy = look === "原来的"
-  const extra = extras.find((item) => item.id === look)
-  const builtIn = (loginLooks as readonly string[]).includes(look)
-  return (
-    <>
-      <div className="flex flex-wrap gap-1">{loginLooks.map((item) => <Button key={item} size="sm" className="shrink-0" variant={item === look ? "default" : "outline"} onClick={() => setLook(item)}>{item}</Button>)}{extras.map((item) => <Button key={item.id} size="sm" className="shrink-0" variant={item.id === look ? "default" : "outline"} onClick={() => setLook(item.id)}>{item.label}</Button>)}{legacy && <Button size="sm" className="shrink-0" variant={showingLegacy ? "default" : "outline"} onClick={() => setLook("原来的")}>原来的</Button>}</div>
-      <div className="min-h-72 rounded-2xl border bg-muted/40 p-4">{extra ? <HarvestFrame id={extra.id} /> : showingLegacy ? legacy : builtIn ? <LoginLook look={look as (typeof loginLooks)[number]} /> : null}</div>
-    </>
-  )
+  // 十种登录设计各占一张卡，不再用页签轮换
+  const items = [
+    ...loginLooks.map((look) => ({
+      title: `登录卡 · ${look}`,
+      source: "shadcn",
+      node: <LoginLook look={look} />,
+    })),
+  ]
+  if (legacy) items.push({ title: "原来的登录", source: "旧版", node: <>{legacy}</> })
+  return <SplitCards items={items} />
 }
 
 function LoginLook({ look }: { look: (typeof loginLooks)[number] }) {

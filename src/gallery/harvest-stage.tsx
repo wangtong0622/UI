@@ -2,7 +2,6 @@ import {
   Component,
   lazy,
   Suspense,
-  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -11,14 +10,10 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react"
-import { CheckIcon, ClipboardIcon, CodeIcon, MoonIcon, SunIcon } from "lucide-react"
-import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
 import { PreviewCard, GalleryPage } from "@/gallery/frame"
 import { harvest, type HarvestItem } from "@/gallery/harvest-catalog"
 import { harvestKind, type HarvestKind } from "@/gallery/harvest-kinds"
 import { harvestPreview } from "@/gallery/harvest-preview"
-import { componentName, getSource, sourceSnippet, usageSnippet } from "@/gallery/harvest-code"
 import { cn } from "@/lib/utils"
 
 const views = Object.fromEntries(
@@ -242,40 +237,6 @@ function OnePreview({ id, dark }: { id: string; dark: boolean }) {
   )
 }
 
-function CopyButtons({ item }: { item: HarvestItem }) {
-  const [done, setDone] = useState<"" | "usage" | "source">("")
-
-  const copy = useCallback(
-    async (mode: "usage" | "source") => {
-      try {
-        const source = await getSource(item.path)
-        const name = componentName(source, item.id)
-        const text = mode === "usage" ? usageSnippet(item, name) : sourceSnippet(item, source)
-        await navigator.clipboard.writeText(text)
-        setDone(mode)
-        window.setTimeout(() => setDone(""), 1600)
-        toast.success(mode === "usage" ? "用法已复制" : "源码已复制")
-      } catch {
-        toast.error("复制失败，浏览器不让读剪贴板")
-      }
-    },
-    [item],
-  )
-
-  return (
-    <>
-      <Button size="sm" variant="outline" className="h-8" onClick={() => copy("usage")}>
-        {done === "usage" ? <CheckIcon /> : <ClipboardIcon />}
-        复制用法
-      </Button>
-      <Button size="sm" variant="outline" className="h-8" onClick={() => copy("source")}>
-        {done === "source" ? <CheckIcon /> : <CodeIcon />}
-        复制源码
-      </Button>
-    </>
-  )
-}
-
 function HarvestCard({
   item,
   darkDefault,
@@ -287,38 +248,56 @@ function HarvestCard({
   title: string
   source: string
 }) {
-  const [dark, setDark] = useState(darkDefault)
   const need = harvestPreview[item.id]?.needs
-  // 只能一种底色显示的组件（needs），直接锁死底色
-  const isDark = need ? need === "dark" : dark
-
+  // 只能一种底色显示的组件（needs）锁死切换；其余跟随用户
   return (
     <PreviewCard
       title={title}
       source={source}
+      code={item.id}
+      path={item.path}
+      defaultDark={need ? need === "dark" : darkDefault}
+      lockedDark={Boolean(need)}
       previewClassName="h-56 p-0"
-      actions={
-        <>
-          {need ? (
-            <span className="rounded-md border px-2 py-1 text-xs text-muted-foreground">
-              左浅右深
-            </span>
-          ) : (
-            <Button size="sm" variant="outline" className="h-8" onClick={() => setDark((value) => !value)}>
-              {isDark ? <MoonIcon /> : <SunIcon />}
-              {isDark ? "深色底" : "浅色底"}
-            </Button>
-          )}
-          <CopyButtons item={item} />
-        </>
-      }
+      fullWidth
     >
-      <div className="relative h-full w-full">
-        <LazyMount id={item.id}>
-          <CardPreview id={item.id} dark={isDark} />
-        </LazyMount>
-      </div>
+      <HarvestPreview id={item.id} need={need} darkDefault={darkDefault} />
     </PreviewCard>
+  )
+}
+
+/** 预览本体：需要锁底色的用双底并排，其余跟随卡片底色 */
+function HarvestPreview({
+  id,
+  need,
+  darkDefault,
+}: {
+  id: string
+  need?: "dark" | "light"
+  darkDefault: boolean
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const [dark, setDark] = useState(darkDefault)
+
+  // 跟随父级卡片的 dark class（卡片按钮改了底色要同步）
+  useEffect(() => {
+    const node = host.current
+    if (!node) return
+    const panel = node.closest("[data-preview]")
+    const read = () => setDark(panel?.classList.contains("dark") ?? darkDefault)
+    read()
+    if (!panel) return
+    const mo = new MutationObserver(read)
+    mo.observe(panel, { attributes: true, attributeFilter: ["class"] })
+    return () => mo.disconnect()
+  }, [darkDefault])
+
+  return (
+    <div ref={host} className="relative h-full w-full">
+      <LazyMount id={id}>
+        <CardPreview id={id} dark={need ? need === "dark" : dark} />
+      </LazyMount>
+    </div>
   )
 }
 

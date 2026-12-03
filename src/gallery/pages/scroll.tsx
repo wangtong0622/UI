@@ -10,7 +10,7 @@ export function ScrollPage() {
       title="滚动"
       note="滚了才出现的：视差、显字、展开、字带、序号、进度圆环。"
     >
-      <ScrollStudio />
+      {ScrollStudio()}
       {NewScrollCards()}
     </GalleryPage>
   )

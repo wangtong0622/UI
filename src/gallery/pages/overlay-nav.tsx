@@ -13,7 +13,7 @@ export function OverlayNavPage() {
       note="浮在上层的（气泡、弹窗、抽屉、提示）和带你去哪的（导航条、标签页、侧栏、菜单）。"
     >
       {MenuLabSection()}
-      <MenuHierarchy />
+      {MenuHierarchy()}
       {NewOverlayCards()}
       {NewNavCards()}
     </GalleryPage>

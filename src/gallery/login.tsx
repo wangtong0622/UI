@@ -14,7 +14,7 @@ import { PreviewCard } from "@/gallery/frame"
 
 export function LoginSection() {
   return (
-    <>
+    <PreviewCard title="整页登录" source="shadcn nova · 分屏" fullWidth>
       <div className="overflow-hidden rounded-2xl border bg-muted/40">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
           <div className="flex flex-col justify-between gap-10 p-8 sm:p-10">
@@ -95,7 +95,7 @@ export function LoginSection() {
         </form>
       </div>
       <LoginSwitch />
-    </>
+    </PreviewCard>
   )
 }
 

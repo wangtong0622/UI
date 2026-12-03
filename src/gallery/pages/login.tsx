@@ -15,7 +15,7 @@ export function LoginPage() {
       {LoginSection()}
       {LoginLabSection()}
       {LoginStageSection()}
-      <LoginCardDesigns />
+      {LoginCardDesigns({})}
     </GalleryPage>
   )
 }
