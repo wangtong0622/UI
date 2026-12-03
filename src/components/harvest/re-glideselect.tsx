@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 滑行选择
+ * @source 动效
+ */
 import React, { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDown01Icon, Tick02Icon } from '@hugeicons/core-free-icons';

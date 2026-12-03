@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 纵深文字
+ * @source 动效
+ */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 export interface DepthTextProps {

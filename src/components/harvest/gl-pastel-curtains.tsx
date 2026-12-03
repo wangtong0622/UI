@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 粉彩幕布
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export interface PastelCurtainsProps {

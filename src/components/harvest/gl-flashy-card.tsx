@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 彗光卡片
+ * @source 微光
+ */
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 
 export interface FlashyCardProps {

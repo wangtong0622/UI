@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 微光路径
+ * @source 微光
+ */
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 
 export interface BackgroundPathsProps {

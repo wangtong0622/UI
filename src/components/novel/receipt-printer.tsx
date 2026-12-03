@@ -1,3 +1,9 @@
+/**
+ * @id ko-receipt-printer
+ * @gallery card
+ * @label 收据
+ * @source 椰壳
+ */
 "use client";
 
 /**

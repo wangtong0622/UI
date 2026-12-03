@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 苹果键盘
+ * @source 群落
+ */
 import type { ReactNode } from "react"
 import {
   IconAlt,

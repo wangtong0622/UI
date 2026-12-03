@@ -1,3 +1,8 @@
+/**
+ * @gallery scroll
+ * @label 滚动字带
+ * @source 本地
+ */
 import ScrollVelocity from "@/components/novel/scroll-velocity"
 
 export default function Preview() {

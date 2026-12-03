@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 流体光标
+ * @source 本地
+ */
 import SplashCursor from "@/components/novel/splash-cursor"
 
 export default function Preview() {

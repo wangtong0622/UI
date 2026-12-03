@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 极光幕布
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";

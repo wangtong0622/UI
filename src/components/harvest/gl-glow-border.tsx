@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 辉光边框
+ * @source 微光
+ */
 import type { ReactNode } from "react";
 
 // @property makes the angle animatable. Browsers without it show a static border.

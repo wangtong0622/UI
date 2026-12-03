@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 曲线循环
+ * @source 动效
+ */
 import {
   Fragment,
   useEffect,

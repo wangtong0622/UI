@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 可滚卡片叠层
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";

@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 翻字
+ * @source 本地
+ */
 import { TextRoll } from "@/components/novel/text-roll"
 
 export default function Preview() {

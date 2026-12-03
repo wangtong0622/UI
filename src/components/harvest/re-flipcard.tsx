@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 翻转卡片
+ * @source 动效
+ */
 import React, {
   useEffect,
   useRef,

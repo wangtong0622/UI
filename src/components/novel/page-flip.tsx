@@ -1,3 +1,9 @@
+/**
+ * @id ko-page-flip
+ * @gallery card
+ * @label 翻页
+ * @source 椰壳
+ */
 "use client";
 
 /**

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 文字光标
+ * @source 动效
+ */
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 type Mode = 'stamp' | 'chain' | 'ribbon';

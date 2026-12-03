@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 滑动行条
+ * @source 动效
+ */
 import React, { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';

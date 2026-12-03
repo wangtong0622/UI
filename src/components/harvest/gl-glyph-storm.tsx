@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 字形风暴
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export interface GlyphStormProps {

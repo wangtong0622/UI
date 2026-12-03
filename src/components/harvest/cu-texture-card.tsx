@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 纹理卡片
+ * @source 群落
+ */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

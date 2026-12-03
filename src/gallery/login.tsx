@@ -10,16 +10,11 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 export function LoginSection() {
   return (
-    <Section
-      id="login"
-      kicker="登录窗"
-      title="窄卡片，一种主按钮"
-      note="第一张是 shadcn 的窄卡片。第二张把 Magic UI 的按钮放进同一种登录结构里，方便对比花哨按钮放在登录上好不好看。"
-    >
+    <>
       <div className="overflow-hidden rounded-2xl border bg-muted/40">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
           <div className="flex flex-col justify-between gap-10 p-8 sm:p-10">
@@ -100,7 +95,7 @@ export function LoginSection() {
         </form>
       </div>
       <LoginSwitch />
-    </Section>
+    </>
   )
 }
 
@@ -112,7 +107,7 @@ function LoginSwitch() {
   const [space, setSpace] = useState("设计")
   const [codes, setCodes] = useState(["8K2M-11", "Q19P-70", "L4ND-02"])
   return (
-    <Panel title={mode} source="登录窗">
+    <PreviewCard title={mode} source="登录窗">
       <div className="mb-4 flex flex-wrap gap-2">
         {modes.map((item) => (
           <Button key={item} size="sm" variant={item === mode ? "default" : "outline"} onClick={() => setMode(item)}>{item}</Button>
@@ -154,7 +149,7 @@ function LoginSwitch() {
           {codes.length === 0 && <p className="text-sm text-muted-foreground">恢复码用完了</p>}
         </div>
       )}
-    </Panel>
+    </PreviewCard>
   )
 }
 

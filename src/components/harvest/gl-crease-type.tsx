@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 折痕打字
+ * @source 微光
+ */
 import { useEffect, useRef, useState } from "react";
 
 export interface CreaseTypeProps {

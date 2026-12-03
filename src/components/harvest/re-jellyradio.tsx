@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 果冻单选
+ * @source 动效
+ */
 import React, {
   forwardRef,
   useEffect,

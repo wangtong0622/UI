@@ -3,21 +3,24 @@ import hero from "@/assets/hero.png"
 import { Button } from "@/components/ui/button"
 import { harvestByKind, HarvestFrame } from "@/gallery/harvest-stage"
 import { Input } from "@/components/ui/input"
-import { Section } from "@/gallery/frame"
+
 
 function Switcher({ title, note, items, legacy }: { title: string; note: string; items: { title: string; node: React.ReactNode }[]; legacy?: React.ReactNode }) {
   const [index, setIndex] = useState(0)
   const all = legacy ? [...items, { title: "原来的", node: legacy }] : items
   const item = all[index] ?? all[0]
   return (
-    <Section id={title} kicker="新设计" title={title} note={`${note} 共 ${all.length} 种。`}>
+    <>
+      <p className="mb-3 text-sm text-muted-foreground">
+        {title} · {note}
+      </p>
       <div className="flex flex-wrap gap-1">
         {all.map((entry, entryIndex) => (
           <Button key={entry.title} size="sm" className="shrink-0" variant={entryIndex === index ? "default" : "outline"} onClick={() => setIndex(entryIndex)}>{entry.title}</Button>
         ))}
       </div>
       <div className="min-h-56 rounded-2xl border bg-card p-4">{item.node}</div>
-    </Section>
+    </>
   )
 }
 
@@ -176,10 +179,10 @@ export function LoginCardDesigns({ legacy }: { legacy?: React.ReactNode }) {
   const extra = extras.find((item) => item.id === look)
   const builtIn = (loginLooks as readonly string[]).includes(look)
   return (
-    <Section id="login-cards" kicker="登录窗" title="十张不同的卡片" note="构图各自不同。原来的窗在最后一项，不再铺在下面。验证码也在这一排。">
+    <>
       <div className="flex flex-wrap gap-1">{loginLooks.map((item) => <Button key={item} size="sm" className="shrink-0" variant={item === look ? "default" : "outline"} onClick={() => setLook(item)}>{item}</Button>)}{extras.map((item) => <Button key={item.id} size="sm" className="shrink-0" variant={item.id === look ? "default" : "outline"} onClick={() => setLook(item.id)}>{item.label}</Button>)}{legacy && <Button size="sm" className="shrink-0" variant={showingLegacy ? "default" : "outline"} onClick={() => setLook("原来的")}>原来的</Button>}</div>
       <div className="min-h-72 rounded-2xl border bg-muted/40 p-4">{extra ? <HarvestFrame id={extra.id} /> : showingLegacy ? legacy : builtIn ? <LoginLook look={look as (typeof loginLooks)[number]} /> : null}</div>
-    </Section>
+    </>
   )
 }
 
@@ -257,7 +260,7 @@ export function MenuHierarchy() {
   const level2 = Object.keys(tree[l1])
   const level3 = tree[l1][l2 as keyof (typeof tree)[L1]] as readonly string[]
   return (
-    <Section id="menus" kicker="菜单" title="一级、二级、三级" note="六种层级，不是同一种横条换颜色。点到三级，路径会写出来，面包屑可以退回。">
+    <>
       <div className="flex flex-wrap gap-1">{modes.map((item) => <Button key={item} size="sm" variant={item === mode ? "default" : "outline"} onClick={() => setMode(item)}>{item}</Button>)}</div>
       <div className="min-h-64 rounded-2xl border p-4">
         {mode === "飞出" && <div className="flex gap-4"><div className="grid gap-1">{(Object.keys(tree) as L1[]).map((item) => <button key={item} type="button" className="rounded px-3 py-1 text-left text-sm hover:bg-muted" onClick={() => setL1(item)}>{item}</button>)}</div><div className="grid gap-1 border-l pl-4">{level2.map((item) => <button key={item} type="button" className="text-left text-sm" onClick={() => setL2(item)}>{item}</button>)}</div><div className="grid gap-1 border-l pl-4">{level3.map((item) => <button key={item} type="button" className="text-left text-sm" onClick={() => setL3(item)}>{item}</button>)}</div></div>}
@@ -268,7 +271,7 @@ export function MenuHierarchy() {
         {mode === "面包屑" && <p className="text-sm"><button type="button" className="underline" onClick={() => setL3(level3[0])}>{l1}</button> / <button type="button" className="underline" onClick={() => setL2(level2[0])}>{l2}</button> / {l3}</p>}
       </div>
       <p className="text-sm text-muted-foreground">路径：{path}</p>
-    </Section>
+    </>
   )
 }
 
@@ -277,7 +280,7 @@ export function MarketMore({ legacy }: { legacy?: React.ReactNode }) {
   const [index, setIndex] = useState(0)
   const [n, setN] = useState(2)
   return (
-    <Section id="market-more" kicker="市面" title="又十二种常见块" note="和原来的穿梭、级联不是同一种。一次看一块。">
+    <>
       <div className="flex flex-wrap gap-1">{items.map((item, itemIndex) => <Button key={item} size="sm" className="shrink-0" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>)}{legacy && <Button size="sm" className="shrink-0" variant={index === -1 ? "default" : "outline"} onClick={() => setIndex(-1)}>原来的</Button>}</div>
       {index === -1 ? <div className="rounded-2xl border p-4">{legacy}</div> : <div className="min-h-40 rounded-2xl border p-4 text-sm">
         {index === 0 && <button type="button" className="text-5xl font-medium" onClick={() => setN((value) => value + 1)}>{1280 + n}</button>}
@@ -294,7 +297,7 @@ export function MarketMore({ legacy }: { legacy?: React.ReactNode }) {
         {index === 11 && <div className="py-6 text-center text-muted-foreground"><div className="mx-auto h-10 w-16 border-2 border-dashed" /><p className="mt-2">还没有文件</p></div>}
         <p className="mt-2 text-xs text-muted-foreground">当前 {items[index]} · {n}</p>
       </div>}
-    </Section>
+    </>
   )
 }
 function Thread() {
@@ -313,7 +316,7 @@ export function LibraryMore({ legacy }: { legacy?: React.ReactNode }) {
   const [index, setIndex] = useState(0)
   const [n, setN] = useState(0)
   return (
-    <Section id="library-more" kicker="更多库" title="十二个还没摆出来的样子" note="登机牌、转账、灯箱、玻璃、收据这些和下面已有的库不是重复的一块。一次一个。">
+    <>
       <div className="flex flex-wrap gap-1">{items.map((item, itemIndex) => <Button key={item} size="sm" className="shrink-0" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>)}{legacy && <Button size="sm" className="shrink-0" variant={index === -1 ? "default" : "outline"} onClick={() => setIndex(-1)}>原来的</Button>}</div>
       {index === -1 ? <div className="rounded-2xl border p-4">{legacy}</div> : <div className="min-h-40 overflow-hidden rounded-2xl border p-4">
         {index === 0 && <div className="flex justify-between border border-dashed p-4 font-mono text-xs"><div><p>GALLERY</p><p className="text-lg">12A</p></div><button type="button" onClick={() => setN((value) => value + 1)}>改签 {n}</button></div>}
@@ -329,7 +332,7 @@ export function LibraryMore({ legacy }: { legacy?: React.ReactNode }) {
         {index === 10 && <div className="relative h-24"><div className="absolute top-4 left-6 h-16 w-40 rounded-xl border" /><button type="button" className="absolute top-0 left-0 h-16 w-40 rounded-xl border bg-card" onClick={() => setN((value) => value + 1)}>叠 {n}</button></div>}
         {index === 11 && <div className="flex gap-1">{[1, 2, 3, 4, 5].map((score) => <button key={score} type="button" className={n >= score ? "" : "opacity-30"} onClick={() => setN(score)}>★</button>)}</div>}
       </div>}
-    </Section>
+    </>
   )
 }
 
@@ -340,7 +343,7 @@ export function ColorStudio() {
   const [index, setIndex] = useState(0)
   const [color, setColor] = useState(swatches[1])
   return (
-    <Section id="colors" kicker="颜色" title="十种配色界面" note="选一个颜色，这块界面会跟着变。">
+    <>
       <div className="flex flex-wrap gap-1">{names.map((item, itemIndex) => <Button key={item} size="sm" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>)}</div>
       <div className="flex flex-wrap gap-2">{swatches.map((item) => <button key={item} type="button" aria-label={item} className={`size-7 rounded-full ${color === item ? "ring-2 ring-foreground ring-offset-2" : ""}`} style={{ background: item }} onClick={() => setColor(item)} />)}</div>
       <div className="min-h-36 rounded-2xl border p-4" style={{ background: index === 6 ? "#0c1222" : undefined, color: index === 6 ? "#fff" : undefined }}>
@@ -355,7 +358,7 @@ export function ColorStudio() {
         {index === 8 && <p className="font-mono text-sm">--brand: {color}</p>}
         {index === 9 && <button type="button" className="rounded-lg px-3 py-2 text-white" style={{ background: color }}>用这个颜色的按钮</button>}
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -365,7 +368,7 @@ export function VideoStudio() {
   const [play, setPlay] = useState(false)
   const [t, setT] = useState(20)
   return (
-    <Section id="video" kicker="视频" title="十种视频窗口" note="不播真实大文件。画面是色块，播放、进度和章节能点。">
+    <>
       <div className="flex flex-wrap gap-1">{names.map((item, itemIndex) => <Button key={item} size="sm" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>)}</div>
       <div className={`overflow-hidden rounded-2xl border bg-black text-white ${index === 2 ? "mx-auto h-[420px] w-60" : "h-72"} ${index === 6 ? "aspect-[21/9] h-auto" : ""}`}>
         <div className="relative h-full">
@@ -377,7 +380,7 @@ export function VideoStudio() {
           {index === 8 && <div className="absolute top-3 left-3 flex gap-1">{["开场", "中段", "结尾"].map((chapter, chapterIndex) => <button key={chapter} type="button" className="rounded bg-black/60 px-2 text-xs" onClick={() => setT(chapterIndex * 30)}>{chapter}</button>)}</div>}
         </div>
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -391,7 +394,7 @@ export function FileStudio() {
   const [file, setFile] = useState(files[0])
   const [bin, setBin] = useState<string[]>([])
   return (
-    <Section id="filewin" kicker="文件" title="十种文件窗口" note="点一个文件，预览会换。废纸篓会真的移走。">
+    <>
       <div className="flex flex-wrap gap-1">{names.map((item, itemIndex) => <Button key={item} size="sm" variant={extraId === null && itemIndex === index ? "default" : "outline"} onClick={() => { setExtraId(null); setIndex(itemIndex) }}>{item}</Button>)}{extras.map((item) => <Button key={item.id} size="sm" variant={extraId === item.id ? "default" : "outline"} onClick={() => setExtraId(item.id)}>{item.label}</Button>)}</div>
       {extraId ? <HarvestFrame id={extraId} /> : <div className="grid min-h-48 gap-3 rounded-2xl border p-4 sm:grid-cols-[1fr_1fr]">
         <div>
@@ -408,7 +411,7 @@ export function FileStudio() {
           {index === 2 && <img src={hero} alt="" className="mt-2 h-16 w-full rounded object-cover" />}
         </div>
       </div>}
-    </Section>
+    </>
   )
 }
 
@@ -420,7 +423,7 @@ export function ImageStudio() {
   const [open, setOpen] = useState(false)
   const [n, setN] = useState(20)
   return (
-    <Section id="imagewin" kicker="图片" title="十种图片窗口" note="图用封面这一张。灯箱、裁切、标注和叠放都能点。">
+    <>
       <div className="flex flex-wrap gap-1">{names.map((item, itemIndex) => <Button key={item} size="sm" variant={extraId === null && itemIndex === index ? "default" : "outline"} onClick={() => { setExtraId(null); setIndex(itemIndex) }}>{item}</Button>)}{extras.map((item) => <Button key={item.id} size="sm" variant={extraId === item.id ? "default" : "outline"} onClick={() => setExtraId(item.id)}>{item.label}</Button>)}</div>
       {extraId ? <HarvestFrame id={extraId} /> : <div className="rounded-2xl border p-4">
         {index === 0 && <button type="button" onClick={() => setOpen(true)}><img src={hero} alt="" className="h-28 rounded object-cover" /></button>}
@@ -436,6 +439,6 @@ export function ImageStudio() {
         {index === 9 && <div className="relative h-28"><img src={hero} alt="" className="absolute top-2 left-6 h-24 w-32 object-cover" /><img src={hero} alt="" className="absolute top-0 left-0 h-24 w-32 object-cover ring-2 ring-white" /></div>}
         {index === 3 && <input type="range" value={n} max={80} onChange={(event) => setN(Number(event.target.value))} />}
       </div>}
-    </Section>
+    </>
   )
 }

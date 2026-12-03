@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 折射面板
+ * @source 微光
+ */
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import useMeasure from "react-use-measure";
 import { cn } from "@/lib/utils";

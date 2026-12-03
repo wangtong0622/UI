@@ -1,3 +1,9 @@
+/**
+ * @id ko-marker-text
+ * @gallery text
+ * @label 记号笔
+ * @source 椰壳
+ */
 "use client";
 
 /**

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 扭曲
+ * @source 动效
+ */
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 
 export interface CRTWarpProps {

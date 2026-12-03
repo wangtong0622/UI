@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery media
+ * @label 图片拖影
+ * @source 动效
+ */
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 

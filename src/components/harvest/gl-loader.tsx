@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 微光加载
+ * @source 微光
+ */
 import type { CSSProperties } from "react";
 
 export type LoaderVariant = "spinner" | "dots" | "bars" | "pulse" | "orbit";

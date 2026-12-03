@@ -1,3 +1,9 @@
+/**
+ * @id ko-wheel-picker
+ * @gallery form
+ * @label 滚轮选择器
+ * @source 椰壳
+ */
 "use client";
 
 /**

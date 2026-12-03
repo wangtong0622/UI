@@ -18,7 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 type AlertRow = {
   id: string
@@ -79,13 +79,8 @@ export function DataTableSection() {
   })
 
   return (
-    <Section
-      id="data-window"
-      kicker="数据表"
-      title="能排、能搜、能展开"
-      note="用 TanStack Table。点表头排序，搜索会过滤，行可以展开明细，列可以藏起来，密度和分页都能改。"
-    >
-      <Panel title="告警表" source="TanStack Table">
+    <>
+      <PreviewCard title="告警表" source="TanStack Table">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Input value={global} placeholder="搜索" aria-label="搜索表格" className="max-w-xs" onChange={(event) => setGlobal(event.target.value)} />
           {table.getAllLeafColumns().map((column) => (
@@ -141,7 +136,7 @@ export function DataTableSection() {
           <span className="tabular-nums text-muted-foreground">{table.getState().pagination.pageIndex + 1} / {table.getPageCount()}</span>
           <Button size="sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>下一页</Button>
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 残影光标
+ * @source 微光
+ */
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 闪光按钮
+ * @source 补间
+ */
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 

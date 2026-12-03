@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 熔断按钮
+ * @source 动效
+ */
 import React, { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Archive02Icon, Tick02Icon, Undo02Icon } from '@hugeicons/core-free-icons';

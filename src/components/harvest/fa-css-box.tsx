@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 立体方盒
+ * @source 花体
+ */
 import {
   forwardRef,
   type ReactNode,

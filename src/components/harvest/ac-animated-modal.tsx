@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 动画弹层
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import React, {

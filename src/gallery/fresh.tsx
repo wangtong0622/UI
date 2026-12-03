@@ -21,7 +21,7 @@ import {
 import { Line } from "react-chartjs-2"
 import { VisAxis, VisChordDiagram, VisLine, VisSankey, VisSingleContainer, VisXYContainer } from "@unovis/react"
 import { Button } from "@/components/ui/button"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip, Legend)
 
@@ -306,13 +306,8 @@ function EngineView({ name }: { name: EngineName }) {
 export function EngineChartsSection() {
   const [engine, setEngine] = useState<EngineName>("Nivo 柱状")
   return (
-    <Section
-      id="engines"
-      kicker="多引擎图表"
-      title="换一套画图的库"
-      note="看过 Recharts、ECharts、Lightweight Charts、Nivo、Unovis、Chart.js、AntV G2、Observable Plot、Visx、Victory、Highcharts、ApexCharts。Highcharts 和 Apex 的免费许可不适合直接拿来用，Visx 太底层，Victory 这版装不上。下面这 13 张是装进来、而且一次只跑一张的。"
-    >
-      <Panel title={engine} source="点名字切换，避免五套引擎一起画">
+    <>
+      <PreviewCard title={engine} source="点名字切换，避免五套引擎一起画">
         <div className="mb-4 flex flex-wrap gap-2">
           {engines.map((item) => (
             <Button
@@ -326,7 +321,7 @@ export function EngineChartsSection() {
           ))}
         </div>
         <EngineView name={engine} />
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }

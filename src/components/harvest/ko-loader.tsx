@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 椰壳加载
+ * @source 椰壳
+ */
 import type { CSSProperties, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 

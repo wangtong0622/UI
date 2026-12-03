@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 畸变玻璃
+ * @source 群落
+ */
 import { cn } from "@/lib/utils"
 
 export const DistortedGlass = ({ className }: { className?: string }) => {

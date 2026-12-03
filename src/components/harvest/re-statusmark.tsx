@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 状态标记
+ * @source 动效
+ */
 import React, { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { animate, useMotionValue, useReducedMotion } from 'motion/react';
 

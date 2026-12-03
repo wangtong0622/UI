@@ -1,7 +1,8 @@
+import { PreviewCard } from "@/gallery/frame"
 import { lazy, Suspense, useState, type ComponentType } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Section } from "@/gallery/frame"
+
 
 const Grainient = lazy(() => import("@/components/backgrounds/Grainient"))
 const DarkVeil = lazy(() => import("@/components/backgrounds/DarkVeil"))
@@ -25,7 +26,7 @@ const RippleGrid = lazy(() => import("@/components/backgrounds/RippleGrid"))
 const scenes = ["颗粒", "纱幕", "虹彩", "抖动", "极光", "波浪", "光线", "星尘", "反重力", "星系", "等离子", "丝线", "浮线", "光柱", "像素雪", "棱镜", "雷达", "波纹格"] as const
 type Scene = (typeof scenes)[number]
 
-const views: Record<Scene, ComponentType<{ dpr?: number; pixelRatio?: number; className?: string }>> = {
+const views: Record<Scene, ComponentType<{ className?: string }>> = {
   颗粒: Grainient,
   纱幕: DarkVeil,
   虹彩: Iridescence,
@@ -50,12 +51,7 @@ export function LoginStageSection() {
   const [scene, setScene] = useState<Scene>("颗粒")
   const View = views[scene]
   return (
-    <Section
-      id="login-stage"
-      kicker="登录页"
-      title="整页背景上的登录"
-      note="假的色块和简笔眼睛已去掉。底图是 React Bits 的着色器，一次一张。表单能校验、显示密码，提交后先等待再进入。"
-    >
+    <PreviewCard title="登录页" source="整页背景">
       <div className="flex flex-wrap gap-2">
         {scenes.map((item) => (
           <Button key={item} size="sm" variant={item === scene ? "default" : "outline"} onClick={() => setScene(item)}>
@@ -66,7 +62,7 @@ export function LoginStageSection() {
       <div className="relative h-[640px] overflow-hidden rounded-2xl border bg-black">
         <div className="pointer-events-none absolute inset-0">
           <Suspense fallback={null}>
-            <View key={scene} dpr={1.25} pixelRatio={1.25} className="h-full w-full" />
+            <View key={scene} className="h-full w-full" />
           </Suspense>
         </div>
         <div className="relative z-10 flex h-full items-center p-6">
@@ -75,7 +71,7 @@ export function LoginStageSection() {
             : <LoginCard />}
         </div>
       </div>
-    </Section>
+    </PreviewCard>
   )
 }
 

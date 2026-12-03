@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 扭曲线行
+ * @source 群落
+ */
 import { cn } from "@/lib/utils"
 
 interface SquigglyArrowProps {

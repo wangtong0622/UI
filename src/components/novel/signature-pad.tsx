@@ -1,3 +1,9 @@
+/**
+ * @id ko-signature-pad
+ * @gallery form
+ * @label 签名板
+ * @source 椰壳
+ */
 "use client";
 
 /**

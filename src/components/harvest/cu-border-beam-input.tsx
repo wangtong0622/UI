@@ -9,6 +9,11 @@
  * `BorderBeamInput` uses `@base-ui/react/input` directly (not `components/ui/input`) so styling is
  * controlled here via `borderBeamInputPrimitiveClass` and `className`.
  */
+/**
+ * @gallery form
+ * @label 边框光束输入框
+ * @source 群落
+ */
 import type { ComponentProps, CSSProperties } from "react"
 import { forwardRef } from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"

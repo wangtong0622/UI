@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 流动玻璃卡
+ * @source 微光
+ */
 import type { PointerEvent, ReactNode } from "react";
 
 export interface GlassCardProps {

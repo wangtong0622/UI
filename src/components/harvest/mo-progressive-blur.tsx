@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 渐进模糊
+ * @source 原语
+ */
 import { cn } from '@/lib/utils';
 import { type HTMLMotionProps, motion } from 'motion/react';
 

@@ -1,3 +1,9 @@
+/**
+ * @id ko-drape-background
+ * @gallery bg
+ * @label 布帘
+ * @source 椰壳
+ */
 "use client";
 
 /**

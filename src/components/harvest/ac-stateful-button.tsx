@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 状态按钮
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import React from "react";
 import { motion, AnimatePresence, useAnimate } from "motion/react";

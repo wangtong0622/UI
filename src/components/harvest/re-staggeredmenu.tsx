@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery nav
+ * @label 交错菜单
+ * @source 动效
+ */
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 

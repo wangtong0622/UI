@@ -1,3 +1,9 @@
+/**
+ * @id ko-marking-menu
+ * @gallery overlay
+ * @label 标记菜单
+ * @source 椰壳
+ */
 "use client";
 
 /**

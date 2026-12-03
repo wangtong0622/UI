@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 极北光
+ * @source 微光
+ */
 const css = `
 @keyframes aurora-drift-a{0%,100%{transform:translate(-10%,-10%) scale(1)}50%{transform:translate(20%,10%) scale(1.2)}}
 @keyframes aurora-drift-b{0%,100%{transform:translate(10%,10%) scale(1.1)}50%{transform:translate(-20%,-5%) scale(.9)}}

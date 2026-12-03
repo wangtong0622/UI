@@ -45,7 +45,7 @@ import {
   type Ink,
 } from "@/charts/host"
 import { ExtraForBand } from "@/gallery/chart-more"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const months = [
   { month: "一月", visit: 186, sign: 80 },
@@ -141,7 +141,7 @@ function Band({
         </div>
         <div className="p-4">
           <p className="mb-3 text-xs text-muted-foreground">{hint}</p>
-          <div className="grid gap-4 lg:grid-cols-2">{children}</div>
+          <div className="grid gap-4 md:grid-cols-2">{children}</div>
         </div>
       </div>
     </div>
@@ -276,12 +276,7 @@ export function DictionarySection() {
   const [band, setBand] = useState<string>("比较类")
 
   return (
-    <Section
-      id="charts"
-      kicker="数据可视化词典"
-      title="五类，二十张"
-      note="二十张都还在。一次只打开一类，避免五类图表同时画。比较、趋势用 shadcn Chart，热力、箱线、树状、旭日、桑基、漏斗、和弦用 ECharts，股价用 Lightweight Charts，流程和分解树用 xyflow。"
-    >
+    <>
       <div className="flex flex-wrap gap-2">
         {bands.map((name) => (
           <button
@@ -307,7 +302,7 @@ export function DictionarySection() {
       <div className="charts-tinted flex flex-col gap-4">
         {chartExtras.some((item) => item.id === band) ? <HarvestFrame id={band} /> : null}
         {band === "比较类" && <Band name="比较类" tone="bg-sky-700" hint="柱状、条形、雷达、分向条形">
-          <Panel title="柱状图" source="shadcn Chart">
+          <PreviewCard title="柱状图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={ranks}>
                 <CartesianGrid vertical={false} />
@@ -316,8 +311,8 @@ export function DictionarySection() {
                 <Bar dataKey="value" fill="var(--color-value)" radius={6} />
               </BarChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="条形图" source="shadcn Chart">
+          </PreviewCard>
+          <PreviewCard title="条形图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={ranks} layout="vertical">
                 <CartesianGrid horizontal={false} />
@@ -327,8 +322,8 @@ export function DictionarySection() {
                 <Bar dataKey="value" fill="var(--color-value)" radius={6} />
               </BarChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="雷达图" source="shadcn Chart">
+          </PreviewCard>
+          <PreviewCard title="雷达图" source="shadcn Chart">
             <ChartContainer config={radarConfig} className="aspect-[16/10]">
               <RadarChart data={radar}>
                 <PolarGrid />
@@ -342,8 +337,8 @@ export function DictionarySection() {
                 />
               </RadarChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="分向条形图" source="shadcn Chart">
+          </PreviewCard>
+          <PreviewCard title="分向条形图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={diverge} layout="vertical">
                 <CartesianGrid horizontal={false} />
@@ -361,11 +356,11 @@ export function DictionarySection() {
                 </Bar>
               </BarChart>
             </ChartContainer>
-          </Panel>
+          </PreviewCard>
         </Band>}
 
         {band === "趋势类" && <Band name="趋势类" tone="bg-emerald-700" hint="折线、面积、热力、股价">
-          <Panel title="折线图" source="shadcn Chart">
+          <PreviewCard title="折线图" source="shadcn Chart">
             <ChartContainer config={trendConfig} className="aspect-[16/10]">
               <LineChart data={months}>
                 <CartesianGrid vertical={false} />
@@ -375,8 +370,8 @@ export function DictionarySection() {
                 <Line type="monotone" dataKey="sign" stroke="var(--color-sign)" strokeWidth={1.5} dot={false} />
               </LineChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="面积图" source="shadcn Chart">
+          </PreviewCard>
+          <PreviewCard title="面积图" source="shadcn Chart">
             <ChartContainer config={trendConfig} className="aspect-[16/10]">
               <AreaChart data={months}>
                 <CartesianGrid vertical={false} />
@@ -385,17 +380,17 @@ export function DictionarySection() {
                 <Area type="monotone" dataKey="visit" stroke="var(--color-visit)" fill="var(--color-visit)" fillOpacity={0.16} strokeWidth={1.5} />
               </AreaChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="热力图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="热力图" source="ECharts">
             {special ? <EChart option={special.heatmap} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="股价图" source="Lightweight Charts">
+          </PreviewCard>
+          <PreviewCard title="股价图" source="Lightweight Charts">
             {ink ? <CandleChart ink={ink} /> : <div className="h-64" />}
-          </Panel>
+          </PreviewCard>
         </Band>}
 
         {band === "分布类" && <Band name="分布类" tone="bg-violet-700" hint="直方、箱线、小提琴、散点">
-          <Panel title="直方图" source="shadcn Chart · 先分箱">
+          <PreviewCard title="直方图" source="shadcn Chart · 先分箱">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <BarChart data={histogram} barCategoryGap={1}>
                 <CartesianGrid vertical={false} />
@@ -404,14 +399,14 @@ export function DictionarySection() {
                 <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="箱线图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="箱线图" source="ECharts">
             {special ? <EChart option={special.box} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="小提琴图" source="核密度面积">
+          </PreviewCard>
+          <PreviewCard title="小提琴图" source="核密度面积">
             {ink ? <Violin ink={ink} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="散点图" source="shadcn Chart">
+          </PreviewCard>
+          <PreviewCard title="散点图" source="shadcn Chart">
             <ChartContainer config={scatterConfig} className="aspect-[16/10]">
               <ScatterChart>
                 <CartesianGrid />
@@ -421,11 +416,11 @@ export function DictionarySection() {
                 <Scatter data={scatter} fill="var(--color-y)" />
               </ScatterChart>
             </ChartContainer>
-          </Panel>
+          </PreviewCard>
         </Band>}
 
         {band === "构成类" && <Band name="构成类" tone="bg-amber-700" hint="饼、树状、旭日、分解树">
-          <Panel title="饼图" source="shadcn Chart">
+          <PreviewCard title="饼图" source="shadcn Chart">
             <ChartContainer config={barConfig} className="aspect-[16/10]">
               <PieChart>
                 <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
@@ -436,14 +431,14 @@ export function DictionarySection() {
                 </Pie>
               </PieChart>
             </ChartContainer>
-          </Panel>
-          <Panel title="树状图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="树状图" source="ECharts">
             {special ? <EChart option={special.treemap} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="旭日图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="旭日图" source="ECharts">
             {special ? <EChart option={special.sunburst} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="分解树" source="xyflow">
+          </PreviewCard>
+          <PreviewCard title="分解树" source="xyflow">
             <div className="relative h-64 w-full">
               <ReactFlow className="h-full w-full"
                 nodes={treeNodes.map((node) => ({ ...node, style: nodeStyle }))}
@@ -457,17 +452,17 @@ export function DictionarySection() {
                 <Background gap={18} color="var(--border)" />
               </ReactFlow>
             </div>
-          </Panel>
+          </PreviewCard>
         </Band>}
 
         {band === "流程类" && <Band name="流程类" tone="bg-rose-700" hint="桑基、漏斗、流程、和弦">
-          <Panel title="桑基图" source="ECharts">
+          <PreviewCard title="桑基图" source="ECharts">
             {special ? <EChart option={special.sankey} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="漏斗图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="漏斗图" source="ECharts">
             {special ? <EChart option={special.funnel} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="流程图" source="xyflow">
+          </PreviewCard>
+          <PreviewCard title="流程图" source="xyflow">
             <div className="relative h-64 w-full">
               <ReactFlow className="h-full w-full"
                 nodes={flowNodes.map((node) => ({ ...node, style: nodeStyle }))}
@@ -482,10 +477,10 @@ export function DictionarySection() {
                 <Controls showInteractive={false} />
               </ReactFlow>
             </div>
-          </Panel>
-          <Panel title="和弦图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="和弦图" source="ECharts">
             {special ? <EChart option={special.chord} /> : <div className="h-64" />}
-          </Panel>
+          </PreviewCard>
         </Band>}
       </div>
       <ExtraForBand band={band} />
@@ -493,7 +488,7 @@ export function DictionarySection() {
         分类色带只是词典的目录，不是图表本身。{groups.map((group) => group.name).join("、")}
         原来各四张还在，下面再加两张能点的。
       </p>
-    </Section>
+    </>
   )
 }
 

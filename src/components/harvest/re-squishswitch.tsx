@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 挤压开关
+ * @source 动效
+ */
 import React, {
   useEffect,
   useId,

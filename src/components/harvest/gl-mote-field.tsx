@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 微尘力场
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export interface MoteFieldProps {

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 渐变按钮组
+ * @source 群落
+ */
 import { useEffect, useState } from "react"
 import { animate, useMotionValue } from "motion/react"
 import * as motion from "motion/react-client"

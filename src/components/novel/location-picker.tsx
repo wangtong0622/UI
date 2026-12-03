@@ -1,3 +1,9 @@
+/**
+ * @id ko-location-picker
+ * @gallery form
+ * @label 地点选择
+ * @source 椰壳
+ */
 "use client";
 
 /**

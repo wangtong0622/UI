@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 现代加载
+ * @source 微光
+ */
 import type { CSSProperties } from "react";
 
 export interface ModernLoaderProps {

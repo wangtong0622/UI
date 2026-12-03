@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 暖色提示
+ * @source 动效
+ */
 import React, {
   cloneElement,
   createContext,

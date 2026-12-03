@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 部署地球
+ * @source 群落
+ */
 import { useCallback, useMemo, useState } from "react"
 
 import { cn } from "@/lib/utils"

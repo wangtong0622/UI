@@ -1,3 +1,9 @@
+/**
+ * @id ko-liquid-glass-card
+ * @gallery card
+ * @label 唱片卡片
+ * @source 椰壳
+ */
 "use client";
 
 /**

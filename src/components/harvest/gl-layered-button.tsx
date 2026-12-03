@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 分层按钮
+ * @source 微光
+ */
 import type { ButtonHTMLAttributes, CSSProperties } from "react";
 
 export interface LayeredButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

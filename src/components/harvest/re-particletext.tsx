@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 粒子文字
+ * @source 动效
+ */
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 export interface ParticleTextProps {

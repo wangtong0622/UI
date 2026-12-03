@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery media
+ * @label 苹果手表
+ * @source 群落
+ */
 import { useCallback, useRef, useState } from "react"
 import { Compass, Mountain, Sun, Thermometer } from "lucide-react"
 import {

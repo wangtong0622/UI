@@ -14,7 +14,7 @@ import {
 import { CheckIcon, ClipboardIcon, CodeIcon, MoonIcon, SunIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Section } from "@/gallery/frame"
+import { PreviewCard, GalleryPage } from "@/gallery/frame"
 import { harvest, type HarvestItem } from "@/gallery/harvest-catalog"
 import { harvestKind, type HarvestKind } from "@/gallery/harvest-kinds"
 import { harvestPreview } from "@/gallery/harvest-preview"
@@ -27,8 +27,6 @@ const views = Object.fromEntries(
     lazy(() => item.load().then((mod) => ({ default: (mod.default ?? EmptyView) as ComponentType<{ children?: ReactNode }> }))),
   ]),
 ) as Record<string, ComponentType<{ children?: ReactNode }>>
-
-const BATCH = 24
 
 function EmptyView() {
   return <p className="p-6 text-sm text-muted-foreground">这个组件没有可显示的内容。</p>
@@ -116,6 +114,25 @@ function LazyMount({ children }: { children: ReactNode }) {
 }
 
 function CardPreview({ id, dark }: { id: string; dark: boolean }) {
+  const preview = harvestPreview[id]
+  // 只吃一种底色的组件（颜色写死在源码里），左右并排显示两种底色，
+  // 这样不管切到哪一边都看得见。
+  if (preview?.needs) {
+    return (
+      <div className="grid size-full grid-cols-2 gap-px bg-border">
+        <div className="relative overflow-hidden bg-muted/30">
+          <OnePreview id={id} dark={false} />
+        </div>
+        <div className="dark relative overflow-hidden bg-neutral-950">
+          <OnePreview id={id} dark />
+        </div>
+      </div>
+    )
+  }
+  return <OnePreview id={id} dark={dark} />
+}
+
+function OnePreview({ id, dark }: { id: string; dark: boolean }) {
   const View = views[id]
   if (!View) return null
   const preview = harvestPreview[id]
@@ -200,54 +217,74 @@ function CopyButtons({ item }: { item: HarvestItem }) {
   )
 }
 
-function ComponentCard({ item, darkDefault }: { item: HarvestItem; darkDefault: boolean }) {
+function HarvestCard({
+  item,
+  darkDefault,
+  title,
+  source,
+}: {
+  item: HarvestItem
+  darkDefault: boolean
+  title: string
+  source: string
+}) {
   const [dark, setDark] = useState(darkDefault)
   const need = harvestPreview[item.id]?.needs
   // 只能一种底色显示的组件（needs），直接锁死底色
   const isDark = need ? need === "dark" : dark
 
   return (
-    <div data-card className="flex flex-col overflow-hidden rounded-2xl border bg-card">
-      <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
-        <h3 className="truncate text-sm font-medium">{item.label}</h3>
-        <span className="shrink-0 text-xs text-muted-foreground">{item.source}</span>
-      </div>
-      <div data-preview className="relative mx-4 mt-3 h-56 overflow-hidden rounded-xl border">
+    <PreviewCard
+      title={title}
+      source={source}
+      previewClassName="h-56 p-0"
+      actions={
+        <>
+          {need ? (
+            <span className="rounded-md border px-2 py-1 text-xs text-muted-foreground">
+              左浅右深
+            </span>
+          ) : (
+            <Button size="sm" variant="outline" className="h-8" onClick={() => setDark((value) => !value)}>
+              {isDark ? <MoonIcon /> : <SunIcon />}
+              {isDark ? "深色底" : "浅色底"}
+            </Button>
+          )}
+          <CopyButtons item={item} />
+        </>
+      }
+    >
+      <div className="relative h-full w-full">
         <LazyMount>
           <CardPreview id={item.id} dark={isDark} />
         </LazyMount>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 p-3">
-        <Button
-          size="sm"
-          variant="outline"
-          className="h-8"
-          disabled={Boolean(need)}
-          onClick={() => setDark((value) => !value)}
-        >
-          {isDark ? <MoonIcon /> : <SunIcon />}
-          {isDark ? "深色底" : "浅色底"}
-        </Button>
-        <CopyButtons item={item} />
-      </div>
-    </div>
-  )
-}
-
-/** 单独占一大块的预览，给图表词典、滚动、窗口这些页面用 */
-export function HarvestFrame({ id, dark = false }: { id: string; dark?: boolean }) {
-  return (
-    <div className="relative h-[34rem] overflow-auto rounded-2xl border">
-      <div className="absolute inset-0">
-        <CardPreview id={id} dark={dark} />
-      </div>
-    </div>
+    </PreviewCard>
   )
 }
 
 export function harvestByKind(kind: HarvestKind | HarvestKind[]) {
   const kinds = Array.isArray(kind) ? kind : [kind]
   return harvest.filter((item) => kinds.includes(harvestKind[item.id]))
+}
+
+export function HarvestCards({ kind }: { kind: HarvestKind | HarvestKind[] }) {
+  const items = useMemo(() => harvestByKind(kind), [kind])
+  // 背景/特效/光标这类基本都画浅色粒子，默认深底；其余默认浅底
+  const darkDefault = kind === "bg" || kind === "fx" || kind === "cursor"
+  return (
+    <>
+      {items.map((item) => (
+        <HarvestCard
+          key={item.id}
+          item={item}
+          darkDefault={darkDefault}
+          title={item.label}
+          source={item.source}
+        />
+      ))}
+    </>
+  )
 }
 
 export function HarvestStage({
@@ -261,76 +298,20 @@ export function HarvestStage({
   title: string
   note: string
 }) {
-  const items = useMemo(() => harvestByKind(kind), [kind])
-  const [source, setSource] = useState("全部")
-  const [query, setQuery] = useState("")
-  const [count, setCount] = useState(BATCH)
-  const sources = useMemo(() => ["全部", ...Array.from(new Set(items.map((item) => item.source)))], [items])
-  const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    return items.filter((item) => {
-      if (source !== "全部" && item.source !== source) return false
-      if (!needle) return true
-      return item.label.toLowerCase().includes(needle) || item.id.includes(needle)
-    })
-  }, [items, query, source])
-
-  // 背景/特效/光标这类基本都画浅色粒子，默认深底；其余默认浅底
-  const darkDefault = kind === "bg" || kind === "fx" || kind === "cursor"
-
-  useEffect(() => {
-    setCount(BATCH)
-  }, [query, source, kind])
-
-  const shown = visible.slice(0, count)
-
   return (
-    <Section id={`harvest-${kind}`} kicker={kicker} title={title} note={note}>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="flex h-9 min-w-48 flex-1 items-center rounded-lg border bg-background px-2.5 text-sm">
-            <input
-              value={query}
-              placeholder="搜索这一类"
-              aria-label="搜索这一类"
-              className="w-full bg-transparent outline-none placeholder:text-muted-foreground"
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </label>
-          <p className="text-xs text-muted-foreground">
-            {visible.length} / {items.length}
-          </p>
-        </div>
-        {sources.length > 2 && (
-          <div className="flex flex-wrap gap-1">
-            {sources.map((item) => (
-              <Button
-                key={item}
-                size="sm"
-                className="h-7 shrink-0 px-2 text-xs"
-                variant={item === source ? "default" : "outline"}
-                onClick={() => setSource(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </div>
-        )}
-        <div className="grid gap-4 md:grid-cols-2">
-          {shown.map((item) => (
-            <ComponentCard key={item.id} item={item} darkDefault={darkDefault} />
-          ))}
-        </div>
-        {count < visible.length && (
-          <Button
-            variant="outline"
-            className="mx-auto"
-            onClick={() => setCount((value) => value + BATCH)}
-          >
-            再看 {Math.min(BATCH, visible.length - count)} 个（还剩 {visible.length - count} 个）
-          </Button>
-        )}
+    <GalleryPage id={`harvest-${kind}`} kicker={kicker} title={title} note={note}>
+      <HarvestCards kind={kind} />
+    </GalleryPage>
+  )
+}
+
+/** 单独占一大块的预览，给图表词典、滚动、窗口这些页面用 */
+export function HarvestFrame({ id, dark = false }: { id: string; dark?: boolean }) {
+  return (
+    <div className="relative h-[34rem] overflow-auto rounded-2xl border">
+      <div className="absolute inset-0">
+        <CardPreview id={id} dark={dark} />
       </div>
-    </Section>
+    </div>
   )
 }

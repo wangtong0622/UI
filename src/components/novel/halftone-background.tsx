@@ -1,3 +1,9 @@
+/**
+ * @id ko-halftone-background
+ * @gallery bg
+ * @label 半调背景
+ * @source 椰壳
+ */
 "use client";
 
 /**

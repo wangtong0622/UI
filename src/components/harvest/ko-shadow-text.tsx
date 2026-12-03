@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery text
+ * @label 阴影文字
+ * @source 椰壳
+ */
 import { type ElementType, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 

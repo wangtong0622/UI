@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 透镜跟随
+ * @source 微光
+ */
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { useEffect, useId, useRef, type PointerEvent, type ReactNode } from "react";
 import useMeasure from "react-use-measure";

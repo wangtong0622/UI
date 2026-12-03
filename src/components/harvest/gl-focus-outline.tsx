@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 对焦线条
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export type FocusOutlineShape = "rounded" | "circle" | "nested";

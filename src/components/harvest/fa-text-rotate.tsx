@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 文字轮换
+ * @source 花体
+ */
 import {
   type ElementType,
   forwardRef,

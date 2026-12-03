@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Section } from "@/gallery/frame"
+
 import { harvestByKind, HarvestFrame } from "@/gallery/harvest-stage"
 
 const kinds = ["细条", "悬停", "胶囊", "内嵌", "横向", "进度", "暗轨", "亮轨", "双侧", "变短"] as const
@@ -16,7 +16,7 @@ export function ScrollStudio() {
   const lines = Array.from({ length: 24 }, (_, index) => `第 ${index + 1} 行 · 设计过的滚动，没有系统三角箭头`)
 
   return (
-    <Section id="scrolls" kicker="滚动" title="十条滚动，不再用系统箭头" note="左边目录和右边内容已经换成细滚动条。这里一次看一种，另外有右键菜单、应用菜单条、左右分栏和回到顶部。">
+    <>
       <div className="flex flex-wrap gap-1">
         {kinds.map((item) => (
           <Button key={item} size="sm" className="shrink-0" variant={item === kind ? "default" : "outline"} onClick={() => setKind(item)}>{item}</Button>
@@ -71,6 +71,6 @@ export function ScrollStudio() {
         <Button size="sm" variant="outline" onClick={() => box.current?.scrollTo({ top: 0, behavior: "smooth" })}>回到顶部</Button>
       </div>
       <p className="text-sm text-muted-foreground">菜单条停在「{bar}」。在滚动区域里右键可以打开菜单。</p>
-    </Section>
+    </>
   )
 }

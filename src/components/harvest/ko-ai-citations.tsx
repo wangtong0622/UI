@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery data
+ * @label 智能引文
+ * @source 椰壳
+ */
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 边缘模糊
+ * @source 群落
+ */
 interface EdgeBlurProps {
   position?: "top" | "bottom"
   height?: number

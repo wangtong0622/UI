@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 方盒轮播
+ * @source 花体
+ */
 import React, {
   forwardRef,
   memo,

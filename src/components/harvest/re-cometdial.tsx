@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 彗星旋钮
+ * @source 动效
+ */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { animate, useMotionValue, useReducedMotion } from 'motion/react';
 

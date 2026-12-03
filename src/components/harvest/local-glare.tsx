@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 眩光卡
+ * @source 本地
+ */
 import GlareHover from "@/components/novel/glare-hover"
 
 export default function Preview() {

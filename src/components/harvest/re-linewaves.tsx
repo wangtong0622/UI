@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 线条波浪
+ * @source 动效
+ */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 export interface LineWavesProps {

@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 弹跳卡
+ * @source 本地
+ */
 import BounceCards from "@/components/novel/bounce-cards"
 
 const swatch = (a: string, b: string, label: string) =>

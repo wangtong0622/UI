@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 环形打字
+ * @source 微光
+ */
 import { useEffect, useRef, type ReactNode } from "react";
 
 const HOVER = { none: 1, speedUp: 4, slowDown: 0.25, pause: 0, goBonkers: 14 } as const;

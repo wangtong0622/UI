@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 图像纹理
+ * @source 群落
+ */
 import type React from "react"
 
 import { cn } from "@/lib/utils"

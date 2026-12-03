@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 影像夹字
+ * @source 花体
+ */
 import { type ElementType, forwardRef, useImperativeHandle, useRef, useState } from "react"
 import { motion, useInView, type UseInViewOptions, type Variants } from "motion/react"
 

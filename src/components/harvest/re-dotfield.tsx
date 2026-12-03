@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 点阵力场
+ * @source 动效
+ */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Pattern = 'grid' | 'hex' | 'spiral' | 'scatter';

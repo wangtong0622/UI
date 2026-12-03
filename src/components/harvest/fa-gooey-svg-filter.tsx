@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 黏液滤镜
+ * @source 花体
+ */
 const GooeySvgFilter = ({
   id = "gooey-filter",
   strength = 10,

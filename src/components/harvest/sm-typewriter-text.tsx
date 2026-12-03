@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 打字机文字
+ * @source 顺滑
+ */
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 

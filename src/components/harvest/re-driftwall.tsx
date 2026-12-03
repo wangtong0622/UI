@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 漂移墙
+ * @source 动效
+ */
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 export interface DriftWallItem {

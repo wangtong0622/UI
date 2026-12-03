@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 评分
+ * @source 动效
+ */
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { FavouriteIcon, FlashIcon, StarIcon } from '@hugeicons/core-free-icons';

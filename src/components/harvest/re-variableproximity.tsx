@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 可变贴近
+ * @source 动效
+ */
 import {
   Fragment,
   forwardRef,

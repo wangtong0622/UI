@@ -10,6 +10,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery bg
+ * @label 点力场
+ * @source 椰壳
+ */
 import { type ReactNode, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 

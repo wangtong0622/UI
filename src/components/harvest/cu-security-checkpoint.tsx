@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 安检卡片
+ * @source 群落
+ */
 import * as React from "react"
 import { useCallback, useEffect, useRef, useState } from "react"
 

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 液态以太
+ * @source 动效
+ */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 export interface LiquidEtherProps {

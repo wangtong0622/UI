@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 验证码输入
+ * @source 设备
+ */
 import { useEffect, useState } from "react"
 import { motion } from "motion/react"
 

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 礼花
+ * @source 补间
+ */
 import { useEffect, useEffectEvent, useRef, type ReactNode, type RefObject } from "react"
 import { motion, useAnimate, type HTMLMotionProps } from "motion/react"
 import { cn } from "@/lib/utils"

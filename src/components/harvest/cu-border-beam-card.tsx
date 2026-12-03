@@ -11,6 +11,11 @@
  * `Card`’s `rounded-2xl`). Layered shadow on the card; `text-balance` / `text-pretty` on title and
  * description wrappers.
  */
+/**
+ * @gallery card
+ * @label 边框光束卡片
+ * @source 群落
+ */
 import type { ComponentProps, CSSProperties } from "react"
 import { forwardRef } from "react"
 import {

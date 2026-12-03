@@ -27,20 +27,15 @@ import LiveButton from "@/components/ui/live-button"
 import { MetalButton } from "@/components/ui/metal-button"
 import NeumorphButton from "@/components/ui/neumorph-button"
 import { ShinyButton } from "@/components/ui/shiny-button"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 export function ButtonsSection() {
   const [loading, setLoading] = useState(false)
 
   return (
-    <Section
-      id="buttons"
-      kicker="按钮"
-      title="按下、确认、弹出"
-      note="左边是 shadcn nova 的按钮，右边是 Cal.com 的 coss ui 按钮。下面两颗来自 Magic UI 和 Kokonut UI，手感不一样。"
-    >
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="shadcn / nova" source="shadcn-ui/ui">
+    <>
+      <div className="grid gap-4 md:grid-cols-2">
+        <PreviewCard title="shadcn / nova" source="shadcn-ui/ui">
           <div className="flex flex-wrap items-center gap-2">
             <Button>主要</Button>
             <Button variant="secondary">次要</Button>
@@ -95,9 +90,9 @@ export function ButtonsSection() {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-        </Panel>
+        </PreviewCard>
 
-        <Panel title="coss ui" source="cosscom/ui · Cal.com">
+        <PreviewCard title="coss ui" source="cosscom/ui · Cal.com">
           <div className="flex flex-wrap items-center gap-2">
             <CossButton>主要</CossButton>
             <CossButton variant="secondary">次要</CossButton>
@@ -125,14 +120,14 @@ export function ButtonsSection() {
             src/components/coss/button.tsx，加载圈换成了本地图标，避免盖掉
             shadcn 的按钮。
           </p>
-        </Panel>
+        </PreviewCard>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="扫光按钮" source="Magic UI">
+      <div className="grid gap-4 md:grid-cols-2">
+        <PreviewCard title="扫光按钮" source="Magic UI">
           <ShinyButton>开始使用</ShinyButton>
-        </Panel>
-        <Panel title="滑动确认" source="Kokonut UI">
+        </PreviewCard>
+        <PreviewCard title="滑动确认" source="Kokonut UI">
           <SlideToConfirm
             className="max-w-sm"
             label="滑动以支付 ¥48.00"
@@ -144,18 +139,18 @@ export function ButtonsSection() {
               })
             }
           />
-        </Panel>
+        </PreviewCard>
       </div>
       <ButtonFeels />
       <LibraryButtons />
-    </Section>
+    </>
   )
 }
 
 function LibraryButtons() {
   const [which, setWhich] = useState("金属")
   return (
-    <Panel title={which} source="已在仓库里的按钮">
+    <PreviewCard title={which} source="已在仓库里的按钮">
       <div className="mb-4 flex flex-wrap gap-2">
         {["金属", "新拟态", "宇宙", "直播", "家庭"].map((item) => (
           <Button key={item} size="sm" variant={which === item ? "default" : "outline"} onClick={() => setWhich(item)}>{item}</Button>
@@ -168,7 +163,7 @@ function LibraryButtons() {
         {which === "直播" && <LiveButton text="正在直播" url="#buttons" />}
         {which === "家庭" && <FamilyButton>打开</FamilyButton>}
       </div>
-    </Panel>
+    </PreviewCard>
   )
 }
 
@@ -177,7 +172,7 @@ function ButtonFeels() {
   const [pressed, setPressed] = useState(false)
   const [saved, setSaved] = useState(false)
   return (
-    <Panel title="玻璃、霓虹、果冻、复制" source="Buttonix / GodUI / Animata">
+    <PreviewCard title="玻璃、霓虹、果冻、复制" source="Buttonix / GodUI / Animata">
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className="rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm shadow-lg backdrop-blur">
           玻璃
@@ -218,6 +213,6 @@ function ButtonFeels() {
           {saved ? "已保存" : "保存"}
         </button>
       </div>
-    </Panel>
+    </PreviewCard>
   )
 }

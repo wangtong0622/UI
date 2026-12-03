@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 地图
+ * @source 设备
+ */
 import { motion } from "motion/react"
 
 function Marker({

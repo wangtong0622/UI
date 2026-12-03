@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 像素化滤镜
+ * @source 花体
+ */
 interface PixelateSvgFilterProps {
   id: string
   size?: number

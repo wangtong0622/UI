@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery media
+ * @label 碎纸机
+ * @source 动效
+ */
 import {
   useEffect,
   useLayoutEffect,

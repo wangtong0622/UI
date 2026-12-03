@@ -1,3 +1,9 @@
+/**
+ * @id ko-spoiler-text
+ * @gallery text
+ * @label 剧透字
+ * @source 椰壳
+ */
 "use client";
 
 /**

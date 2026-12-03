@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 极光背景
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import React, { type ReactNode } from "react";
 

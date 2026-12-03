@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery scroll
+ * @label 滚动显现
+ * @source 动效
+ */
 import React, {
   Children,
   useEffect,

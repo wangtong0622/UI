@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 标志循环
+ * @source 动效
+ */
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 export type LogoItem =

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Section } from "@/gallery/frame"
+
 
 const titles = ["折线", "环比", "三环", "液位", "可用性", "子弹", "目标", "对比", "迷你柱", "热力周", "仪表", "排行", "涨跌", "堆叠", "地区", "跳动", "燃尽", "队列", "火花", "日月"] as const
 
@@ -9,7 +9,7 @@ export function MetricStudio({ legacy }: { legacy?: React.ReactNode }) {
   const legacyOn = Boolean(legacy) && index === titles.length
   const title = titles[Math.min(index, titles.length - 1)]
   return (
-    <Section id="product-metrics" kicker="指标" title="二十张不同的指标卡" note={`每张版式不一样。共 ${titles.length + (legacy ? 1 : 0)} 种，原来的产品块在最后一项。`}>
+    <>
       <div className="flex flex-wrap gap-1">
         {titles.map((item, itemIndex) => (
           <Button key={item} size="sm" className="shrink-0" variant={itemIndex === index ? "default" : "outline"} onClick={() => setIndex(itemIndex)}>{item}</Button>
@@ -34,7 +34,7 @@ export function MetricStudio({ legacy }: { legacy?: React.ReactNode }) {
           </p>
         </div>
       </div>
-    </Section>
+    </>
   )
 }
 

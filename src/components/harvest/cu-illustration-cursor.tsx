@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 插画光标
+ * @source 群落
+ */
 import { useEffect, useMemo, useRef, useState } from "react"
 
 export type CursorSide = "left" | "right"

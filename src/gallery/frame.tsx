@@ -29,13 +29,14 @@ export class Guard extends Component<
  * 一张组件卡片。整站统一用这个外观：
  * 顶部标题 + 来源，中间预览区，底部可放按钮。
  */
-export function Card({
+export function PreviewCard({
   title,
   source,
   children,
   actions,
   previewClassName,
   className,
+  align = "center",
 }: {
   title: string
   source?: string
@@ -43,20 +44,28 @@ export function Card({
   actions?: ReactNode
   previewClassName?: string
   className?: string
+  /** center：内容居中；start：内容靠左（控件类面板用这个更自然） */
+  align?: "center" | "start"
 }) {
   return (
-    <div className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+    <div data-card className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
       <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
         <h3 className="truncate text-sm font-medium">{title}</h3>
         {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
       </div>
       <div
+        data-preview
         className={cn(
-          "relative mx-4 mt-3 flex min-h-40 items-center justify-center overflow-hidden rounded-xl border p-4",
+          "relative mx-4 mt-3 flex min-h-40 items-center overflow-hidden rounded-xl border p-4",
+          align === "center" ? "justify-center" : "justify-start",
           previewClassName,
         )}
       >
-        <div className="w-full">{children}</div>
+        {/* self-stretch + flex-1：让绝对定位的预览（canvas/svg）有可用的高度，
+            不然 h-full 解析成 0，整个预览塌掉 */}
+        <div className={cn("flex min-h-0 w-full flex-1 self-stretch", align === "center" ? "items-center justify-center" : "items-start justify-start")}>
+          {children}
+        </div>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-1.5 p-3">{actions}</div> : null}
     </div>
@@ -75,6 +84,41 @@ export type CardDef = {
 }
 
 /**
+ * 从 React children 里把卡片挑出来。
+ * 这样老页面不用改成数据数组，搜索/来源筛选也能用上。
+ *
+ * 只认「组件元素」上的 title（PreviewCard、HarvestCard 这类），
+ * 普通 DOM 元素上的 title 属性（HTML 原生提示）不算。
+ */
+export function collectCards(children: ReactNode): CardDef[] {
+  const out: CardDef[] = []
+  const seen = new Set<string>()
+  const walk = (node: ReactNode) => {
+    Children.forEach(node, (child) => {
+      if (!isValidElement(child)) return
+      // 跳过原生 DOM 元素：它们的 title 只是鼠标悬停提示
+      if (typeof child.type === "string") {
+        walk((child.props as { children?: ReactNode }).children)
+        return
+      }
+      const props = child.props as { title?: string; source?: string; children?: ReactNode }
+      if (typeof props.title === "string") {
+        const base = props.title.replace(/\s+/g, "-")
+        let id = base
+        let n = 2
+        while (seen.has(id)) id = `${base}-${n++}`
+        seen.add(id)
+        out.push({ id, label: props.title, source: props.source ?? "", node: child })
+        return
+      }
+      walk(props.children)
+    })
+  }
+  walk(children)
+  return out
+}
+
+/**
  * 统一页面：一个标题 + 搜索/来源筛选 + 卡片网格。
  * 所有页面都用它，格式就一致了。
  */
@@ -83,16 +127,17 @@ export function GalleryPage({
   kicker,
   title,
   note,
-  cards,
+  children,
   batch = 24,
 }: {
   id: string
   kicker: string
   title: string
   note: string
-  cards: CardDef[]
+  children: ReactNode
   batch?: number
 }) {
+  const cards = useMemo(() => collectCards(children), [children])
   const [query, setQuery] = useState("")
   const [source, setSource] = useState("全部")
   const [count, setCount] = useState(batch)

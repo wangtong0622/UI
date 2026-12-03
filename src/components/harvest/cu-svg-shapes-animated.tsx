@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 矢量形状动画
+ * @source 群落
+ */
 import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"

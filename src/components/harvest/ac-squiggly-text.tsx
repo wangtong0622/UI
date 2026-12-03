@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 扭曲线文字
+ * @source 聚光
+ */
 import React, { useId } from "react";
 import { motion, useTime, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";

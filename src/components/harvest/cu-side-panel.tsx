@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery nav
+ * @label 侧栏面板
+ * @source 群落
+ */
 import React, { forwardRef, type ReactNode } from "react"
 import { AnimatePresence, motion, MotionConfig } from "motion/react"
 import useMeasure from "react-use-measure"

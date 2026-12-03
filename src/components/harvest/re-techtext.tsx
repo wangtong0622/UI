@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 科技文字
+ * @source 动效
+ */
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 

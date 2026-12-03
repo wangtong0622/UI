@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 极简卡片
+ * @source 群落
+ */
 import {
   MinimalCard,
   MinimalCardDescription,

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 通告条
+ * @source 微光
+ */
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

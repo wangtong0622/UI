@@ -1,3 +1,9 @@
+/**
+ * @id ko-helpful-rating
+ * @gallery form
+ * @label 有用评分
+ * @source 椰壳
+ */
 "use client";
 
 /**

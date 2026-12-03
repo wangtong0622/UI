@@ -1,3 +1,9 @@
+/**
+ * @id ko-carousel-cards
+ * @gallery card
+ * @label 卡片转盘
+ * @source 椰壳
+ */
 "use client";
 
 /**

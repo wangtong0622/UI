@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 描迹光束
+ * @source 聚光
+ */
 import React, { useEffect, useRef, useState } from "react";
 import {
   motion,

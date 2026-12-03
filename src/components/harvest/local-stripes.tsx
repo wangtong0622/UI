@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 斜纹
+ * @source 本地
+ */
 import { StripedPattern } from "@/components/novel/striped-pattern"
 
 export default function Preview() {

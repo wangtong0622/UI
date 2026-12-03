@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 背景涟漪
+ * @source 聚光
+ */
 import React, { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 

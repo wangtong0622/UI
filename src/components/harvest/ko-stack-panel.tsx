@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery card
+ * @label 叠层面板
+ * @source 椰壳
+ */
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AnimatePresence,

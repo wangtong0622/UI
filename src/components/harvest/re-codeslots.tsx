@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery data
+ * @label 代码槽
+ * @source 动效
+ */
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   animate,

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery media
+ * @label 电脑屏幕
+ * @source 群落
+ */
 interface MacScreenProps {
   gifUrl?: string
   alt?: string

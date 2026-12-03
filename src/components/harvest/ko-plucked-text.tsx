@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery text
+ * @label 拨弦文字
+ * @source 椰壳
+ */
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -201,6 +206,8 @@ export default function PluckedText({
     };
 
     const draw = () => {
+      // 容器还没量出宽度时 length 是 0，sin(x/0) 会得到 NaN 路径
+      if (!(length > 0)) return;
       let d = "";
       for (let i = 0; i < pathBasis.length; i++) {
         const x = Math.min(i * STEP, length);

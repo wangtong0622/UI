@@ -11,7 +11,7 @@ import "@fontsource-variable/syne"
 import { Button } from "@/components/ui/button"
 import { DatePicker } from "@/components/ui/date-picker"
 import { NumberFlow } from "@/components/ui/number-flow"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const fonts = [
   { name: "Geist", family: '"Geist Variable", sans-serif', note: "现在界面用的" },
@@ -29,13 +29,8 @@ const fonts = [
 export function FontLabSection() {
   const [font, setFont] = useState(fonts[1])
   return (
-    <Section
-      id="fonts"
-      kicker="字体"
-      title="换一套字再看同一块界面"
-      note="字从 Fontsource 拉下来，只在这一页加载。点一个名字，这块示例里的标题、正文、数字和按钮一起换。"
-    >
-      <Panel title={font.name} source={font.note}>
+    <>
+      <PreviewCard title={font.name} source={font.note}>
         <div className="mb-4 flex flex-wrap gap-2">
           {fonts.map((item) => (
             <Button
@@ -64,7 +59,7 @@ export function FontLabSection() {
             继续
           </button>
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }

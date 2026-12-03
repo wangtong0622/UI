@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 波浪文字
+ * @source 顺滑
+ */
 import { motion, useReducedMotion } from "motion/react";
 import type React from "react";
 

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 聚光加载
+ * @source 聚光
+ */
 import { motion } from "motion/react";
 import React from "react";
 

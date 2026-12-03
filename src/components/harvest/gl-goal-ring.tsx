@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery scroll
+ * @label 进度圆环
+ * @source 微光
+ */
 import { MotionConfig, animate, motion, useInView, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";

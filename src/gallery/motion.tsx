@@ -16,28 +16,23 @@ import { NumberTicker } from "@/components/ui/number-ticker"
 import { TextEffect } from "@/components/ui/text-effect"
 import { TextShimmer } from "@/components/ui/text-shimmer"
 import { motion } from "motion/react"
-import { Focus, Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const chips = ["柱状图", "桑基图", "登录窗", "滑动确认", "折线图", "和弦图"]
 
 export function MotionSection() {
   return (
-    <Section
-      id="motion"
-      kicker="动效与特效"
-      title="文字、光边、跑马灯、程序坞"
-      note="Magic UI、Motion Primitives、React Bits 的动效一次只播一种。换位和光斑是新加的，用来看位移和鼠标跟随。"
-    >
-      <Focus>
-        <Panel title="拆字升起" source="React Bits · SplitText">
+    <>
+      
+        <PreviewCard title="拆字升起" source="React Bits · SplitText">
           <SplitText
             text="把句子拆开，再让它站起来"
             effect="rise"
             trigger="load"
             className="text-3xl font-medium tracking-tight"
           />
-        </Panel>
-        <Panel title="模糊入场" source="Motion Primitives">
+        </PreviewCard>
+        <PreviewCard title="模糊入场" source="Motion Primitives">
           <TextEffect per="char" preset="fade-in-blur" className="text-2xl font-medium tracking-tight">
             每个字自己走进来
           </TextEffect>
@@ -47,8 +42,8 @@ export function MotionSection() {
           <AnimatedShinyText className="mt-3 text-sm text-muted-foreground">
             Magic UI 的扫光句子
           </AnimatedShinyText>
-        </Panel>
-        <Panel title="光边卡片" source="Magic UI · Border Beam">
+        </PreviewCard>
+        <PreviewCard title="光边卡片" source="Magic UI · Border Beam">
           <div className="relative overflow-hidden rounded-xl border bg-background p-6">
             <p className="text-sm text-muted-foreground">本周活跃</p>
             <p className="mt-2 text-4xl font-medium tracking-tight tabular-nums">
@@ -59,8 +54,8 @@ export function MotionSection() {
             </p>
             <BorderBeam size={80} duration={8} />
           </div>
-        </Panel>
-        <Panel title="程序坞" source="Magic UI · Dock">
+        </PreviewCard>
+        <PreviewCard title="程序坞" source="Magic UI · Dock">
           <Dock>
             <DockIcon>
               <HouseIcon />
@@ -78,8 +73,8 @@ export function MotionSection() {
               <SettingsIcon />
             </DockIcon>
           </Dock>
-        </Panel>
-        <Panel title="跑马灯" source="Magic UI · Marquee">
+        </PreviewCard>
+        <PreviewCard title="跑马灯" source="Magic UI · Marquee">
         <Marquee pauseOnHover className="[--duration:28s]">
           {chips.map((chip) => (
             <Badge key={chip} variant="secondary" className="px-3">
@@ -87,15 +82,15 @@ export function MotionSection() {
             </Badge>
           ))}
         </Marquee>
-      </Panel>
-        <Panel title="换位" source="Motion">
+      </PreviewCard>
+        <PreviewCard title="换位" source="Motion">
           <SwapCards />
-        </Panel>
-        <Panel title="光斑" source="跟随鼠标">
+        </PreviewCard>
+        <PreviewCard title="光斑" source="跟随鼠标">
           <Spot />
-        </Panel>
-      </Focus>
-    </Section>
+        </PreviewCard>
+      
+    </>
   )
 }
 

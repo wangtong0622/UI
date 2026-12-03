@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 标志轮播
+ * @source 群落
+ */
 import React, {
   useCallback,
   useEffect,

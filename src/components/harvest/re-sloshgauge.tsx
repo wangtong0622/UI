@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery data
+ * @label 晃动仪表
+ * @source 动效
+ */
 import React, {
   useEffect,
   useLayoutEffect,

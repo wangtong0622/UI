@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 变形按钮
+ * @source 微光
+ */
 import type { ButtonHTMLAttributes } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 

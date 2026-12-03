@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery scroll
+ * @label 滚动展开
+ * @source 动效
+ */
 import { useCallback, useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 

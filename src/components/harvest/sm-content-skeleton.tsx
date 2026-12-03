@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 内容骨架
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 

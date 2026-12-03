@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 拉绳悬停
+ * @source 微光
+ */
 import { useEffect, useRef, type ReactNode } from "react";
 
 export interface PullHoverProps {

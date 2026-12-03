@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 语音球
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import {
   type MotionStyle,

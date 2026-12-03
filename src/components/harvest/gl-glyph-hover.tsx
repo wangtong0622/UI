@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 字形悬停
+ * @source 微光
+ */
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 
 const css = `

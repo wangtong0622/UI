@@ -1,3 +1,9 @@
+/**
+ * @id ko-spending-ring
+ * @gallery data
+ * @label 花费环
+ * @source 椰壳
+ */
 "use client";
 
 /**

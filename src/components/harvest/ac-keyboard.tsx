@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 虚拟键盘
+ * @source 聚光
+ */
 import React, {
   createContext,
   useContext,

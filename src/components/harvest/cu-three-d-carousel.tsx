@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 三维轮播
+ * @source 群落
+ */
 import { memo, useEffect, useLayoutEffect, useMemo, useState } from "react"
 import {
   AnimatePresence,

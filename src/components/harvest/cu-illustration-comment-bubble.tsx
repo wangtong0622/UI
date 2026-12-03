@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 批注气泡
+ * @source 群落
+ */
 type IconKey = "phone" | "compass" | "desktop" | "chrome"
 
 const icons: Record<IconKey, React.ReactNode> = {

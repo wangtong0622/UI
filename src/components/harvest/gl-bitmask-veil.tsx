@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 位罩薄纱
+ * @source 微光
+ */
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

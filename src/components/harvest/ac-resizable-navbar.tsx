@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery nav
+ * @label 可调导航
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import {

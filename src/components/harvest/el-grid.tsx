@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 弹性网格
+ * @source 设备
+ */
 import { type ReactNode, type SVGProps } from "react"
 
 import { cn } from "@/lib/utils"

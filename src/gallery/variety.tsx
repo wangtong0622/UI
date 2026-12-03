@@ -92,7 +92,7 @@ import { Toggle } from "@/components/ui/toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import ToolbarExpandable from "@/components/ui/toolbar-expandable"
 import { WavyText } from "@/components/ui/wavy-text"
-import { Focus, Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const quotes = [
   { quote: "控件要能改，不要锁在包里。", name: "shadcn", title: "界面底子" },
@@ -127,14 +127,9 @@ export function ChromeSection() {
   const [date, setDate] = useState<Date | undefined>(new Date("2026-12-02"))
 
   return (
-    <Section
-      id="chrome"
-      kicker="界面零件"
-      title="手风琴、日历、抽屉、验证码"
-      note="这些是 shadcn 里上次没装的零件：导航、反馈、选择、空状态。和按钮表单是同一套 nova 皮。"
-    >
-      <Focus>
-        <Panel title="手风琴" source="shadcn">
+    <>
+      
+        <PreviewCard title="手风琴" source="shadcn">
           <Accordion>
             <AccordionItem value="compare">
               <AccordionTrigger>比较类</AccordionTrigger>
@@ -145,8 +140,8 @@ export function ChromeSection() {
               <AccordionContent>桑基、漏斗、流程、和弦。</AccordionContent>
             </AccordionItem>
           </Accordion>
-        </Panel>
-        <Panel title="提示与空状态" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="提示与空状态" source="shadcn">
           <Alert>
             <AlertTitle>主题已经换过</AlertTitle>
             <AlertDescription>股价图不再使用 oklch，页面不会再被拆掉。</AlertDescription>
@@ -157,8 +152,8 @@ export function ChromeSection() {
               <EmptyDescription>空状态用来占住空白，而不是留一块白。</EmptyDescription>
             </EmptyHeader>
           </Empty>
-        </Panel>
-        <Panel title="面包屑、按键、加载" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="面包屑、按键、加载" source="shadcn">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -185,11 +180,11 @@ export function ChromeSection() {
             <Skeleton className="h-8 w-24" />
             <Skeleton className="h-8 w-40" />
           </div>
-        </Panel>
-        <Panel title="日历" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="日历" source="shadcn">
           <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-xl border" />
-        </Panel>
-        <Panel title="轮播" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="轮播" source="shadcn">
           <Carousel className="w-full">
             <CarouselContent>
               {["Cult UI", "Kibo UI", "Aceternity", "Smooth UI"].map((name) => (
@@ -205,8 +200,8 @@ export function ChromeSection() {
             <CarouselPrevious />
             <CarouselNext />
           </Carousel>
-        </Panel>
-        <Panel title="命令、弹出、抽屉、提示" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="命令、弹出、抽屉、提示" source="shadcn">
           <Command className="rounded-xl border">
             <CommandInput placeholder="搜索库" />
             <CommandList>
@@ -237,8 +232,8 @@ export function ChromeSection() {
               <TooltipContent>短说明</TooltipContent>
             </Tooltip>
           </div>
-        </Panel>
-        <Panel title="验证码、单选、滑杆、分页" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="验证码、单选、滑杆、分页" source="shadcn">
           <InputOTP maxLength={4}>
             <InputOTPGroup>
               <InputOTPSlot index={0} />
@@ -263,14 +258,14 @@ export function ChromeSection() {
               <PaginationItem><PaginationNext href="#chrome" onClick={(event) => event.preventDefault()} /></PaginationItem>
             </PaginationContent>
           </Pagination>
-        </Panel>
-        <Panel title="上传统计" source="Pace UI">
+        </PreviewCard>
+        <PreviewCard title="上传统计" source="Pace UI">
           <Stat1 title="本周试用" value="1,284" changeValue="+12%" />
-        </Panel>
-        <Panel title="骨架" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="骨架" source="shadcn">
           <SkeletonSwitch />
-        </Panel>
-        <Panel title="头像组" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="头像组" source="shadcn">
           <AvatarCircles
             avatarUrls={[
               { imageUrl: hero, profileUrl: "#chrome" },
@@ -278,25 +273,20 @@ export function ChromeSection() {
               { imageUrl: hero, profileUrl: "#chrome" },
             ]}
           />
-        </Panel>
-        <Panel title="滑杆" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="滑杆" source="shadcn">
           <Slider defaultValue={[40]} />
-        </Panel>
-      </Focus>
-    </Section>
+        </PreviewCard>
+      
+    </>
   )
 }
 
 export function LibrariesSection() {
   return (
-    <Section
-      id="libraries"
-      kicker="更多库"
-      title="Cult、Kibo、Aceternity、Fancy、Eldora、Smooth、Lucide、Pace"
-      note="这批和前面的 Magic、React Bits、Kokonut 不是同一类。有纹理按钮、评分、信用卡、贡献图、时间线、定价、问答、全息卡和动画图标。"
-    >
-      <Focus>
-        <Panel title="纹理、液体、翻面、家庭按钮" source="Cult / Animate UI">
+    <>
+      
+        <PreviewCard title="纹理、液体、翻面、家庭按钮" source="Cult / Animate UI">
           <div className="flex flex-wrap items-center gap-3">
             <TextureButton>纹理</TextureButton>
             <TextureButton variant="secondary">次要</TextureButton>
@@ -310,8 +300,8 @@ export function LibrariesSection() {
               <span className="text-sm">展开</span>
             </FamilyButton>
           </div>
-        </Panel>
-        <Panel title="动画图标" source="Lucide Animated">
+        </PreviewCard>
+        <PreviewCard title="动画图标" source="Lucide Animated">
           <div className="flex items-center gap-4 text-foreground">
             <BellIcon />
             <HeartIcon />
@@ -319,8 +309,8 @@ export function LibrariesSection() {
             <SearchIcon />
             <SparklesIcon />
           </div>
-        </Panel>
-        <Panel title="评分、标签、相对时间" source="Kibo UI">
+        </PreviewCard>
+        <PreviewCard title="评分、标签、相对时间" source="Kibo UI">
           <Rating defaultValue={4}>
             {Array.from({ length: 5 }, (_, index) => (
               <RatingButton key={index} />
@@ -344,8 +334,8 @@ export function LibrariesSection() {
           </Tags>
           <AnimatedTags className="mt-3" />
           <RelativeTime className="mt-3 text-sm text-muted-foreground" defaultTime={new Date("2026-11-28")} />
-        </Panel>
-        <Panel title="信用卡和二维码" source="Kibo UI">
+        </PreviewCard>
+        <PreviewCard title="信用卡和二维码" source="Kibo UI">
           <CreditCard className="max-w-sm">
             <CreditCardFlipper>
               <CreditCardFront>
@@ -357,8 +347,8 @@ export function LibrariesSection() {
             </CreditCardFlipper>
           </CreditCard>
           <QRCode className="mt-4 size-28" data="https://127.0.0.1:5173" />
-        </Panel>
-        <Panel title="上传" source="Kibo UI">
+        </PreviewCard>
+        <PreviewCard title="上传" source="Kibo UI">
           <Dropzone
             onDrop={(next) => {
               void next
@@ -367,8 +357,8 @@ export function LibrariesSection() {
             <DropzoneEmptyState />
             <DropzoneContent />
           </Dropzone>
-        </Panel>
-        <Panel title="贡献图" source="Kibo UI">
+        </PreviewCard>
+        <PreviewCard title="贡献图" source="Kibo UI">
           <ContributionGraph data={activities}>
             <ContributionGraphCalendar>
               {({ activity, dayIndex, weekIndex }) => (
@@ -380,15 +370,15 @@ export function LibrariesSection() {
               )}
             </ContributionGraphCalendar>
           </ContributionGraph>
-        </Panel>
-        <Panel title="对比滑块" source="Motion Primitives">
+        </PreviewCard>
+        <PreviewCard title="对比滑块" source="Motion Primitives">
           <ImageComparison className="aspect-video overflow-hidden rounded-xl border">
             <ImageComparisonImage src={hero} alt="左" position="left" />
             <ImageComparisonImage src={hero} alt="右" position="right" className="grayscale" />
             <ImageComparisonSlider className="bg-foreground" />
           </ImageComparison>
-        </Panel>
-        <Panel title="Kibo 对比" source="Kibo UI">
+        </PreviewCard>
+        <PreviewCard title="Kibo 对比" source="Kibo UI">
           <Comparison className="aspect-video">
             <ComparisonItem position="left">
               <img src={hero} alt="左" className="size-full object-cover" />
@@ -398,8 +388,8 @@ export function LibrariesSection() {
             </ComparisonItem>
             <ComparisonHandle />
           </Comparison>
-        </Panel>
-        <Panel title="步骤" source="Smooth UI">
+        </PreviewCard>
+        <PreviewCard title="步骤" source="Smooth UI">
           <AnimatedStepper
             steps={[
               { label: "选库" },
@@ -408,8 +398,8 @@ export function LibrariesSection() {
             ]}
             defaultStep={1}
           />
-        </Panel>
-        <Panel title="乱序、高亮、切开、漂浮" source="Fancy Components">
+        </PreviewCard>
+        <PreviewCard title="乱序、高亮、切开、漂浮" source="Fancy Components">
           <ScrambleHover text="把鼠标放上来" className="text-xl" />
           <p className="mt-3 text-lg">
             <TextHighlighter>这一句会被划出来</TextHighlighter>
@@ -418,15 +408,15 @@ export function LibrariesSection() {
           <Float className="mt-6">
             <MinimalCard className="w-40 p-4 text-sm">漂着的卡片</MinimalCard>
           </Float>
-        </Panel>
-        <Panel title="模糊、拉起、波浪、生成" source="Eldora / Aceternity">
+        </PreviewCard>
+        <PreviewCard title="模糊、拉起、波浪、生成" source="Eldora / Aceternity">
           <BlurInText text="先模糊再清楚" className="text-2xl" />
           <LetterPullUpText text="字母拉上来" className="text-2xl" />
           <WavyText text="波浪" className="text-2xl" />
           <TextGenerateEffect words="句子一个词一个词长出来" />
           <FlipWords words={["柱状图", "桑基图", "和弦图"]} className="text-2xl" />
-        </Panel>
-        <Panel title="3D 钉和全息卡" source="Aceternity / Eldora">
+        </PreviewCard>
+        <PreviewCard title="3D 钉和全息卡" source="Aceternity / Eldora">
           <PinContainer title="打开词典" href="#charts">
             <div className="flex h-32 w-48 items-center justify-center text-sm">图表词典</div>
           </PinContainer>
@@ -437,14 +427,14 @@ export function LibrariesSection() {
             topText="全息"
             bottomText="Eldora"
           />
-        </Panel>
-        <Panel title="磁吸和游走卡片" source="Motion / Aceternity">
+        </PreviewCard>
+        <PreviewCard title="磁吸和游走卡片" source="Motion / Aceternity">
           <Magnetic>
             <Button variant="outline">靠近我</Button>
           </Magnetic>
           <InfiniteMovingCards items={quotes} className="mt-4" />
-        </Panel>
-        <Panel title="时间线" source="Aceternity">
+        </PreviewCard>
+        <PreviewCard title="时间线" source="Aceternity">
           <Timeline
             data={[
               { title: "shadcn", content: <p>按钮、表单、登录。</p> },
@@ -452,16 +442,16 @@ export function LibrariesSection() {
               { title: "词典", content: <p>二十张图。</p> },
             ]}
           />
-        </Panel>
-        <Panel title="评价轮换" source="Aceternity">
+        </PreviewCard>
+        <PreviewCard title="评价轮换" source="Aceternity">
           <AnimatedTestimonials
             testimonials={[
               { quote: "纹理按钮更像实物。", name: "Cult", designation: "按钮", src: hero },
               { quote: "贡献图适合活跃度。", name: "Kibo", designation: "数据", src: hero },
             ]}
           />
-        </Panel>
-        <Panel title="浏览器框和圆形进度" source="Magic UI">
+        </PreviewCard>
+        <PreviewCard title="浏览器框和圆形进度" source="Magic UI">
           <Safari url="127.0.0.1:5173" imageSrc={hero} className="w-full" />
           <div className="mt-4 flex items-center gap-4">
             <AnimatedCircularProgressBar value={72} gaugePrimaryColor="var(--foreground)" gaugeSecondaryColor="var(--muted)" />
@@ -477,8 +467,8 @@ export function LibrariesSection() {
           <p className="mt-3">
             <Highlighter>划重点的一句</Highlighter>
           </p>
-        </Panel>
-        <Panel title="代码对比和光边" source="Magic UI">
+        </PreviewCard>
+        <PreviewCard title="代码对比和光边" source="Magic UI">
           <div className="relative overflow-hidden rounded-xl">
             <ShineBorder />
             <CodeComparison
@@ -490,8 +480,8 @@ export function LibrariesSection() {
               darkTheme="github-dark"
             />
           </div>
-        </Panel>
-        <Panel title="文件树" source="Magic UI">
+        </PreviewCard>
+        <PreviewCard title="文件树" source="Magic UI">
           <Tree className="h-48" initialExpandedItems={["src"]}>
             <Folder value="src" element="src">
               <Folder value="gallery" element="gallery">
@@ -500,38 +490,38 @@ export function LibrariesSection() {
               <File value="app">App.tsx</File>
             </Folder>
           </Tree>
-        </Panel>
-        <Panel title="方向标签" source="Cult UI">
+        </PreviewCard>
+        <PreviewCard title="方向标签" source="Cult UI">
           <DirectionAwareTabs
             tabs={[
               { id: 1, label: "比较", content: <p className="p-4 text-sm">柱状和雷达。</p> },
               { id: 2, label: "流程", content: <p className="p-4 text-sm">桑基和漏斗。</p> },
             ]}
           />
-        </Panel>
-        <Panel title="工具条" source="Motion Primitives">
+        </PreviewCard>
+        <PreviewCard title="工具条" source="Motion Primitives">
           <div className="relative h-40">
             <ToolbarExpandable />
           </div>
-        </Panel>
-      </Focus>
-      <Focus>
-        <Panel title="定价" source="Smooth UI">
+        </PreviewCard>
+      
+      
+        <PreviewCard title="定价" source="Smooth UI">
           <PricingSimple />
-        </Panel>
-        <Panel title="问答" source="Smooth UI">
+        </PreviewCard>
+        <PreviewCard title="问答" source="Smooth UI">
           <FaqsGrid />
-        </Panel>
-        <Panel title="数字" source="Smooth UI">
+        </PreviewCard>
+        <PreviewCard title="数字" source="Smooth UI">
           <StatsGrid />
-        </Panel>
-        <Panel title="评价墙" source="Smooth UI">
+        </PreviewCard>
+        <PreviewCard title="评价墙" source="Smooth UI">
           <TestimonialsSimple />
-        </Panel>
-        <Panel title="另一面评价" source="Pace UI">
+        </PreviewCard>
+        <PreviewCard title="另一面评价" source="Pace UI">
           <Testimonials1 />
-        </Panel>
-      </Focus>
-    </Section>
+        </PreviewCard>
+      
+    </>
   )
 }

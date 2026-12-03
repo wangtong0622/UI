@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 眩光卡片
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import { useRef } from "react";
 

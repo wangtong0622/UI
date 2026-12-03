@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 网丝
+ * @source 动效
+ */
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 
 export interface WebThreadsProps {

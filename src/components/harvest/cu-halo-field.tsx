@@ -4,6 +4,11 @@
  * slots for {@link HaloInput} / {@link HaloTextarea} (general-purpose; not tied to
  * search or composer).
  */
+/**
+ * @gallery bg
+ * @label 光环力场
+ * @source 群落
+ */
 import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/utils"

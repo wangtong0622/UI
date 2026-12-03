@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 扫光卡片
+ * @source 微光
+ */
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

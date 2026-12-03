@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 拖拽元素
+ * @source 花体
+ */
 import React, { useEffect, useRef, useState } from "react"
 import { type InertiaOptions, motion } from "motion/react"
 

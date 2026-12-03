@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 滚动叠卡
+ * @source 本地
+ */
 import ScrollStack, { ScrollStackItem } from "@/components/novel/scroll-stack"
 
 export default function Preview() {

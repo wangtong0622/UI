@@ -1,3 +1,9 @@
+/**
+ * @id ko-morph-popover
+ * @gallery overlay
+ * @label 变形气泡
+ * @source 椰壳
+ */
 "use client";
 
 /**

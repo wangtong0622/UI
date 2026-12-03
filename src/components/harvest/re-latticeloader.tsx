@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery loader
+ * @label 网格加载
+ * @source 动效
+ */
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 export type LatticeStatus = 'working' | 'done' | 'error';

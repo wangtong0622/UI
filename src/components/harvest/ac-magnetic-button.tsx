@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 磁吸按钮
+ * @source 聚光
+ */
 import React, { useRef, useState } from "react";
 import { motion } from "motion/react";
 

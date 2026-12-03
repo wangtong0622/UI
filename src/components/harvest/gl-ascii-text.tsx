@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label ASCII 字符画
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export interface AsciiTextProps {

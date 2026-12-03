@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 彗星卡片
+ * @source 聚光
+ */
 import React, { useRef } from "react";
 import {
   motion,

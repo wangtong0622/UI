@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 漂浮面板
+ * @source 群落
+ */
 import React from "react"
 import { Image as ImageIcon, Paintbrush, Plus, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"

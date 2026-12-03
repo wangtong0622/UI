@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 布线框
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export interface ClothWireProps {

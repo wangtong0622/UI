@@ -1,3 +1,9 @@
+/**
+ * @id ko-activity-terrain
+ * @gallery bg
+ * @label 活动地形
+ * @source 椰壳
+ */
 "use client";
 
 /**

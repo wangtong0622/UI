@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 新拟态眉标
+ * @source 群落
+ */
 import type React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 

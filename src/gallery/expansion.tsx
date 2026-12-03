@@ -85,7 +85,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { WavyText } from "@/components/ui/wavy-text"
 import StarBorder from "@/components/StarBorder"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const rows = [
   { name: "支付超时", level: "严重", service: "支付", users: 128, age: "2 分钟" },
@@ -100,14 +100,9 @@ export function ButtonLabSection() {
   const [density, setDensity] = useState("comfortable")
 
   return (
-    <Section
-      id="button-lab"
-      kicker="按钮"
-      title="状态、密度、确认"
-      note="同一颗按钮要能切换加载、密度和危险确认。纹理、液体、翻面、游走边框、按住和撕下是不同手感，不是同一种缩放。"
-    >
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Panel title="加载和密度" align="start" source="shadcn">
+    <>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <PreviewCard title="加载和密度" align="start" source="shadcn">
           <ToggleGroup
             value={[density]}
             onValueChange={(next) => {
@@ -148,8 +143,8 @@ export function ButtonLabSection() {
               </DialogContent>
             </Dialog>
           </div>
-        </Panel>
-        <Panel title="几种不同的按法" source="Cult / Animate / Magic / Kokonut">
+        </PreviewCard>
+        <PreviewCard title="几种不同的按法" source="Cult / Animate / Magic / Kokonut">
           <div className="flex flex-wrap items-center gap-3">
             <TextureButton variant="accent">纹理</TextureButton>
             <TextureButton variant="minimal">极简</TextureButton>
@@ -199,9 +194,9 @@ export function ButtonLabSection() {
             <ParticleButton>粒子</ParticleButton>
             <TearButton label="撕下作废" />
           </div>
-        </Panel>
+        </PreviewCard>
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -217,14 +212,9 @@ export function FormLabSection() {
   const strength = Math.min(4, [/.{8,}/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((rule) => rule.test(password)).length)
 
   return (
-    <Section
-      id="form-lab"
-      kicker="表单"
-      title="分步、筛选、密码强度"
-      note="短表单上面已经有了。这里是会改数据的表单：三步向导、能筛告警的过滤条，以及密码强度。"
-    >
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Panel title="三步向导" align="start" source="shadcn">
+    <>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <PreviewCard title="三步向导" align="start" source="shadcn">
           <p className="mb-3 text-xs text-muted-foreground">第 {step + 1} / 3 步</p>
           <div className="mb-4 h-1 overflow-hidden rounded-full bg-muted">
             <div className="h-full bg-foreground" style={{ width: `${((step + 1) / 3) * 100}%` }} />
@@ -275,8 +265,8 @@ export function FormLabSection() {
               下一步
             </Button>
           </div>
-        </Panel>
-        <Panel title="筛选告警" align="start" source="表单驱动表格">
+        </PreviewCard>
+        <PreviewCard title="筛选告警" align="start" source="表单驱动表格">
           <div className="mb-2 flex flex-wrap gap-2">
             {["支付", "登录", "搜索", "推送"].map((service) => (
               <Button key={service} size="sm" variant={query === service ? "default" : "outline"} onClick={() => setQuery(query === service ? "" : service)}>
@@ -308,8 +298,8 @@ export function FormLabSection() {
             ))}
             {filtered.length === 0 && <li className="py-3 text-muted-foreground">没有匹配的告警</li>}
           </ul>
-        </Panel>
-        <Panel title="密码强度" align="start" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="密码强度" align="start" source="shadcn">
           <Field>
             <FieldLabel htmlFor="pw">密码</FieldLabel>
             <Input
@@ -330,15 +320,15 @@ export function FormLabSection() {
               {["太短", "再加长度", "加大写或数字", "还差一个符号", "可以"][strength]}
             </FieldDescription>
           </Field>
-        </Panel>
-        <Panel title="备注" align="start" source="shadcn">
+        </PreviewCard>
+        <PreviewCard title="备注" align="start" source="shadcn">
           <Field>
             <FieldLabel htmlFor="note-lab">给值班的话</FieldLabel>
             <Textarea id="note-lab" rows={4} placeholder="先看支付，再看登录" />
           </Field>
-        </Panel>
+        </PreviewCard>
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -347,12 +337,7 @@ export function LoginLabSection() {
   const [code, setCode] = useState("")
 
   return (
-    <Section
-      id="login-lab"
-      kicker="登录窗"
-      title="密码、验证码、单点登录"
-      note="三种登录放在同一个窗口里切换。验证码要输满 6 位才能继续，魔法链接会换成已发送状态。"
-    >
+    <>
       <div className="mx-auto max-w-md rounded-2xl border bg-card p-6">
         <Tabs defaultValue="password">
           <TabsList>
@@ -404,7 +389,7 @@ export function LoginLabSection() {
           </TabsContent>
         </Tabs>
       </div>
-    </Section>
+    </>
   )
 }
 
@@ -415,13 +400,8 @@ export function TextLabSection() {
   const sentence = "把这句话换成不同的出场"
 
   return (
-    <Section
-      id="text-lab"
-      kicker="文字"
-      title="同一句，换一种出场"
-      note="上面已经铺了很多文字组件。这里用一排按钮切换，一次只播一种，方便比较，也少占动画。"
-    >
-      <Panel title={mode} source="Fancy / Eldora / Aceternity">
+    <>
+      <PreviewCard title={mode} source="Fancy / Eldora / Aceternity">
         <div className="mb-4 flex flex-wrap gap-2">
           {textModes.map((item) => (
             <Button
@@ -452,8 +432,8 @@ export function TextLabSection() {
             </UnderlineToBackground>
           )}
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }
 
@@ -463,13 +443,8 @@ export function EffectLabSection() {
   const [mode, setMode] = useState<(typeof effectModes)[number]>("流星")
 
   return (
-    <Section
-      id="effect-lab"
-      kicker="特效"
-      title="一次只放一种背景"
-      note="特效叠在一起会卡。这里选中才挂载。光边、流星、网格、点阵、轨道来自已经拉下来的 Magic UI。"
-    >
-      <Panel title={mode} source="Magic UI">
+    <>
+      <PreviewCard title={mode} source="Magic UI">
         <div className="mb-4 flex flex-wrap gap-2">
           {effectModes.map((item) => (
             <Button
@@ -508,8 +483,8 @@ export function EffectLabSection() {
             </WarpBackground>
           )}
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }
 
@@ -527,13 +502,8 @@ export function AlertDeskSection() {
   )
 
   return (
-    <Section
-      id="alerts"
-      kicker="产品块"
-      title="告警列表和数据窗口"
-      note="点一条告警，右边打开明细：人数、时间和一小时计数。严重程度可以筛。这是值班台，不是一条静态提示。"
-    >
-      <Panel title="值班台" align="start" source="列表 + 通知 + 明细">
+    <>
+      <PreviewCard title="值班台" align="start" source="列表 + 通知 + 明细">
         {banner && (
           <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm">
             <span>{banner.level} · {banner.name}</span>
@@ -613,8 +583,8 @@ export function AlertDeskSection() {
             </div>
           )}
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }
 
@@ -624,13 +594,8 @@ export function DataWindowSection() {
   const current = rows.find((row) => row.name === selected) ?? rows[0]
 
   return (
-    <Section
-      id="data-window"
-      kicker="界面零件"
-      title="可点的数据表"
-      note="表头可以看，行可以选。选中后从右侧抽屉看这条告警的数字，而不是只停在一行文字上。"
-    >
-      <Panel title="告警表" align="start" source="本地表格 + 抽屉">
+    <>
+      <PreviewCard title="告警表" align="start" source="本地表格 + 抽屉">
         <Table>
           <TableHeader>
             <TableRow>
@@ -672,7 +637,7 @@ export function DataWindowSection() {
             </div>
           </DrawerContent>
         </Drawer>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }

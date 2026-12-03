@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 撕裂票据
+ * @source 动效
+ */
 import React, {
   useEffect,
   useLayoutEffect,

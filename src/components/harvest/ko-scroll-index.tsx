@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery scroll
+ * @label 滚动序号
+ * @source 椰壳
+ */
 import {
   type KeyboardEvent,
   type ReactNode,

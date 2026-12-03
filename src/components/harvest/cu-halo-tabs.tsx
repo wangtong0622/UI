@@ -3,6 +3,11 @@
  * Tabs aligned with `HaloCardPolished` rim language: gradient indicator (underline or pill)
  * using the magenta / violet / cyan family from the card border trails.
  */
+/**
+ * @gallery nav
+ * @label 光环标签页
+ * @source 群落
+ */
 import type { ComponentProps } from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 

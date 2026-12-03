@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 立体倾斜卡
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import {
   motion,

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 液态金属
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "motion/react";
 import {

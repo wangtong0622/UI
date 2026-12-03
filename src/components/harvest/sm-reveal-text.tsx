@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 显现文字
+ * @source 顺滑
+ */
 import { motion, useInView, useReducedMotion } from "motion/react";
 import React from "react";
 

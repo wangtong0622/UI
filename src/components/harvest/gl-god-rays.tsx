@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 神光射线
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export type GodRaysOrigin =

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 网格背景
+ * @source 聚光
+ */
 import React from "react";
 
 const GridBackgroundPreview = () => {

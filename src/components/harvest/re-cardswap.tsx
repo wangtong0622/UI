@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 换位卡片
+ * @source 动效
+ */
 import {
   Children,
   forwardRef,

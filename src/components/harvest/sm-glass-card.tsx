@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 玻璃卡片
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion, useSpring } from "motion/react";
 import {

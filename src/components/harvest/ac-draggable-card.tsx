@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 拖拽卡片
+ * @source 聚光
+ */
 import { cn } from "@/lib/utils";
 import React, { useRef, useState, useEffect } from "react";
 import {

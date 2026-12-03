@@ -2,7 +2,7 @@ import { useState } from "react"
 import { BellIcon, HouseIcon, SearchIcon, SettingsIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const pages = ["概览", "告警", "图表", "设置"]
 
@@ -11,15 +11,10 @@ const sides = ["只留图标", "分组", "子菜单", "当前项", "底部账号
 
 export function MenuLabSection() {
   return (
-    <Section
-      id="menus"
-      kicker="菜单"
-      title="顶栏十种，侧栏十种"
-      note="画在这一页里，不替换左边的总目录。点菜单里的一项，下面的句子会跟着变。对照过 shadcn、Origin、Mantine、Ant Design、Arco 和 React Bits 的导航。"
-    >
+    <>
       <TopBars />
       <SideBars />
-    </Section>
+    </>
   )
 }
 
@@ -30,7 +25,7 @@ function TopBars() {
   const [solid, setSolid] = useState(false)
   const [query, setQuery] = useState("")
   return (
-    <Panel title="顶部菜单" source={kind}>
+    <PreviewCard title="顶部菜单" source={kind}>
       <div className="mb-3 flex flex-wrap gap-2">
         {tops.map((item) => (
           <Button key={item} size="sm" variant={item === kind ? "default" : "outline"} onClick={() => { setKind(item); setOpen(false) }}>
@@ -89,7 +84,7 @@ function TopBars() {
         )}
       </div>
       <p className="mt-3 text-sm text-muted-foreground">当前：{page}{query ? ` · 搜索「${query}」` : ""}</p>
-    </Panel>
+    </PreviewCard>
   )
 }
 
@@ -101,7 +96,7 @@ function SideBars() {
   const items = pages.filter((item) => item.includes(query))
   const dark = kind === "深色栏"
   return (
-    <Panel title="左侧菜单" source={kind}>
+    <PreviewCard title="左侧菜单" source={kind}>
       <div className="mb-3 flex flex-wrap gap-2">
         {sides.map((item) => (
           <Button key={item} size="sm" variant={item === kind ? "default" : "outline"} onClick={() => setKind(item)}>
@@ -150,6 +145,6 @@ function SideBars() {
           <BellIcon className="size-4" />
         </div>
       </div>
-    </Panel>
+    </PreviewCard>
   )
 }

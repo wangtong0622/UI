@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 刮擦力场
+ * @source 动效
+ */
 import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   animate,

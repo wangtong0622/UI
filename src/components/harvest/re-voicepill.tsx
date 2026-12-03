@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery form
+ * @label 语音输入
+ * @source 动效
+ */
 import React, {
   useEffect,
   useRef,

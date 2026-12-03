@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 变形字
+ * @source 本地
+ */
 import { useEffect, useState } from "react"
 import { TextMorph } from "@/components/novel/text-morph"
 

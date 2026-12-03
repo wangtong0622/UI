@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery data
+ * @label 断点指示器
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";

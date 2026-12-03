@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 流体渲染
+ * @source 群落
+ */
 import type * as React from "react"
 import type { ReactNode } from "react"
 import { useId } from "react"

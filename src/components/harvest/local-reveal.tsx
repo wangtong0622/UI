@@ -1,3 +1,8 @@
+/**
+ * @gallery scroll
+ * @label 滚动显字
+ * @source 本地
+ */
 import { TextReveal } from "@/components/novel/text-reveal"
 
 export default function Preview() {

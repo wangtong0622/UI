@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 魔法环
+ * @source 动效
+ */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Motion = 'pulse' | 'ripple' | 'breathe';

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 矢量形状
+ * @source 群落
+ */
 import { cn } from "@/lib/utils"
 
 const shapeSvgClass = "w-full  text-foreground stroke-2"

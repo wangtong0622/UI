@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/gallery-sync.mjs --check && tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gallery:sync": "node scripts/gallery-sync.mjs",
+    "check:gallery": "node scripts/gallery-sync.mjs --check"
   },
   "dependencies": {
     "@animate-ui/react": "^2.4.6",

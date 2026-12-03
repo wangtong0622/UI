@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 模糊上升
+ * @source 顺滑
+ */
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 

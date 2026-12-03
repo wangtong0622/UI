@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 毛躁文字
+ * @source 动效
+ */
 import React, { useEffect, useRef } from 'react';
 
 const INTRO_PEAK = 2;

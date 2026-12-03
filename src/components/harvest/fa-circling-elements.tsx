@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 环绕元素
+ * @source 花体
+ */
 import { Children } from "react"
 import { motion } from "motion/react"
 

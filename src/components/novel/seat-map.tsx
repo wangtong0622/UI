@@ -1,3 +1,9 @@
+/**
+ * @id ko-seat-map
+ * @gallery card
+ * @label 座位图
+ * @source 椰壳
+ */
 "use client";
 
 /**

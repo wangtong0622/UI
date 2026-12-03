@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 背景动画渐变
+ * @source 群落
+ */
 import React, { useEffect } from "react"
 import { motion, useAnimation } from "motion/react"
 

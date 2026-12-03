@@ -1,3 +1,9 @@
+/**
+ * @id ko-currency-transfer
+ * @gallery card
+ * @label 转账卡片
+ * @source 椰壳
+ */
 "use client";
 
 /**

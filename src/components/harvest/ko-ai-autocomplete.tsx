@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery form
+ * @label 智能补全
+ * @source 椰壳
+ */
 import {
   type ChangeEvent,
   type KeyboardEvent,

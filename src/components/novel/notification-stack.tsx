@@ -1,3 +1,9 @@
+/**
+ * @id ko-notification-stack
+ * @gallery overlay
+ * @label 通知叠层
+ * @source 椰壳
+ */
 "use client";
 
 /**

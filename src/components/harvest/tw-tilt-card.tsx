@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 倾斜卡片
+ * @source 补间
+ */
 import { useRef } from "react"
 import {
   motion,

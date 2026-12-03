@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 微光文字
+ * @source 补间
+ */
 import { useEffect } from "react"
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 import { cn } from "@/lib/utils"

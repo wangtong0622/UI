@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Section } from "@/gallery/frame"
+
 
 const groups = {
   反馈: ["横幅", "角标", "空状态", "骨架", "吐司", "进度", "结果", "徽标", "状态点", "行内提示"],
@@ -17,7 +17,7 @@ export function ChromeStudio({ legacy }: { legacy?: React.ReactNode }) {
   const [group, setGroup] = useState<Group | "原来的">("反馈")
   const [item, setItem] = useState<string>(groups.反馈[0])
   return (
-    <Section id="chrome-studio" kicker="零件" title="每一类十种样子" note="反馈、导航、弹层、选择、展示各自十个。原来的零件在「原来的」里，不再铺在下面。">
+    <>
       <div className="flex flex-wrap gap-2">
         {(Object.keys(groups) as Group[]).map((name) => (
           <Button key={name} size="sm" className="shrink-0" variant={name === group ? "default" : "outline"} onClick={() => { setGroup(name); setItem(groups[name][0]) }}>{name}</Button>
@@ -34,7 +34,7 @@ export function ChromeStudio({ legacy }: { legacy?: React.ReactNode }) {
       <div className="min-h-48 rounded-2xl border bg-card p-5">
         {group === "原来的" ? legacy : <Piece name={item} />}
       </div>
-    </Section>
+    </>
   )
 }
 

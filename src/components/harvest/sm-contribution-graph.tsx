@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery data
+ * @label 贡献图
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
 import type React from "react";

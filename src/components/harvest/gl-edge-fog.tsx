@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 边缘雾
+ * @source 微光
+ */
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 

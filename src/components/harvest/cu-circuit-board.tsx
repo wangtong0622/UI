@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 电路板
+ * @source 群落
+ */
 import { useId } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { motion, type Variants } from "motion/react"

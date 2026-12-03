@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery nav
+ * @label 标签页
+ * @source 群落
+ */
 import {
   useCallback,
   useEffect,

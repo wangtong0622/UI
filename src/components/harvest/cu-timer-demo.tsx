@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery data
+ * @label 计时器
+ * @source 群落
+ */
 import { Pause, Play, RotateCcw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"

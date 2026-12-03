@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 追视小脸
+ * @source 微光
+ */
 import { useEffect, useId, useRef } from "react";
 
 export interface FacescapeProps {

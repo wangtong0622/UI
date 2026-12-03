@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 字符画
+ * @source 动效
+ */
 import React, { useEffect, useRef, useState } from 'react';
 
 export type ASCIITextProps = {

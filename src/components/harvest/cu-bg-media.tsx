@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 背景影像
+ * @source 群落
+ */
 import React, { useRef, useState } from "react"
 import { cva } from "class-variance-authority"
 

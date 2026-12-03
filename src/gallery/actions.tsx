@@ -39,7 +39,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 type Row = { id: string; name: string; level: string; service: string; users: number }
 type PageStyle = "numbers" | "mini" | "simple" | "jumper" | "total" | "edges" | "dots" | "more"
@@ -319,13 +319,8 @@ export function FileActionsSection() {
   }
 
   return (
-    <Section
-      id="files"
-      kicker="导入导出"
-      title="导入、导出、下载、分页"
-      note="拖进文件会先预览前 5 行，确认后才替换表格。格式不对不会动表现有的数据。导出、复制和八种分页都作用在同一份数据上。"
-    >
-      <Panel title="表格工具栏" source="Ant Design · Arco · Mantine · MUI">
+    <>
+      <PreviewCard title="表格工具栏" source="Ant Design · Arco · Mantine · MUI">
         <div
           className="rounded-xl border border-dashed p-3"
           onDragOver={(event) => event.preventDefault()}
@@ -593,8 +588,8 @@ export function FileActionsSection() {
             />
           )}
         </div>
-      </Panel>
-    </Section>
+      </PreviewCard>
+    </>
   )
 }
 
@@ -655,93 +650,88 @@ const swatches = ["#0f172a", "#1d4ed8", "#0f766e", "#b45309", "#be123c", "#6d28d
 
 export function MarketPiecesSection() {
   return (
-    <Section
-      id="market"
-      kicker="市面常见"
-      title="以前没放进来的那些"
-      note="对照 Ant Design、Arco、Mantine、MUI 和 shadcn。下面每块都能点，点了会换内容、改数字或真正下载。"
-    >
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="穿梭框" source="Ant Design Transfer">
+    <>
+      <div className="grid gap-4 md:grid-cols-2">
+        <PreviewCard title="穿梭框" source="Ant Design Transfer">
           <TransferBox />
-        </Panel>
-        <Panel title="级联选择" source="Ant Design Cascader">
+        </PreviewCard>
+        <PreviewCard title="级联选择" source="Ant Design Cascader">
           <CascaderBox />
-        </Panel>
-        <Panel title="描述列表" source="Ant Design Descriptions">
+        </PreviewCard>
+        <PreviewCard title="描述列表" source="Ant Design Descriptions">
           <DescriptionBox />
-        </Panel>
-        <Panel title="结果页" source="Ant Design Result">
+        </PreviewCard>
+        <PreviewCard title="结果页" source="Ant Design Result">
           <ResultBox />
-        </Panel>
-        <Panel title="图片预览" source="Ant Design Image">
+        </PreviewCard>
+        <PreviewCard title="图片预览" source="Ant Design Image">
           <ImageBox />
-        </Panel>
-        <Panel title="水印" source="Ant Design Watermark">
+        </PreviewCard>
+        <PreviewCard title="水印" source="Ant Design Watermark">
           <WatermarkBox />
-        </Panel>
-        <Panel title="锚点" source="Ant Design Anchor">
+        </PreviewCard>
+        <PreviewCard title="锚点" source="Ant Design Anchor">
           <div className="flex flex-wrap gap-3 text-sm">
             <a className="underline" href="#files">导入导出</a>
             <a className="underline" href="#market">这一栏</a>
             <a className="underline" href="#top">回到顶部</a>
           </div>
-        </Panel>
-        <Panel title="分段选择" source="Ant Design Segmented">
+        </PreviewCard>
+        <PreviewCard title="分段选择" source="Ant Design Segmented">
           <SegmentBox />
-        </Panel>
-        <Panel title="数字输入" source="Ant Design InputNumber">
+        </PreviewCard>
+        <PreviewCard title="数字输入" source="Ant Design InputNumber">
           <NumberBox />
-        </Panel>
-        <Panel title="时间选择" source="Ant Design TimePicker">
+        </PreviewCard>
+        <PreviewCard title="时间选择" source="Ant Design TimePicker">
           <TimeBox />
-        </Panel>
-        <Panel title="自动完成" source="Ant Design AutoComplete">
+        </PreviewCard>
+        <PreviewCard title="自动完成" source="Ant Design AutoComplete">
           <CompleteBox />
-        </Panel>
-        <Panel title="提及" source="Ant Design Mentions">
+        </PreviewCard>
+        <PreviewCard title="提及" source="Ant Design Mentions">
           <MentionBox />
-        </Panel>
-        <Panel title="树选择" source="Ant Design TreeSelect">
+        </PreviewCard>
+        <PreviewCard title="树选择" source="Ant Design TreeSelect">
           <TreeBox />
-        </Panel>
-        <Panel title="颜色" source="Ant Design ColorPicker">
+        </PreviewCard>
+        <PreviewCard title="颜色" source="Ant Design ColorPicker">
           <ColorBox />
-        </Panel>
-        <Panel title="气泡确认" source="Ant Design Popconfirm">
+        </PreviewCard>
+        <PreviewCard title="气泡确认" source="Ant Design Popconfirm">
           <ConfirmBox />
-        </Panel>
-        <Panel title="评论" source="Ant Design Comment">
+        </PreviewCard>
+        <PreviewCard title="评论" source="Ant Design Comment">
           <CommentBox />
-        </Panel>
-        <Panel title="操作列表" source="Ant Design List">
+        </PreviewCard>
+        <PreviewCard title="操作列表" source="Ant Design List">
           <ActionListBox />
-        </Panel>
-        <Panel title="分割条" source="Arco ResizeBox" className="lg:col-span-2">
+        </PreviewCard>
+        <PreviewCard title="分割条" source="Arco ResizeBox" className="lg:col-span-2">
           <SplitPane />
-        </Panel>
-        <Panel title="侧栏菜单" source="Ant Design Menu">
+        </PreviewCard>
+        <PreviewCard title="侧栏菜单" source="Ant Design Menu">
           <SideMenu />
-        </Panel>
-        <Panel title="底部导航" source="MUI BottomNavigation">
+        </PreviewCard>
+        <PreviewCard title="底部导航" source="MUI BottomNavigation">
           <BottomNav />
-        </Panel>
-        <Panel title="速度拨盘" source="MUI SpeedDial">
+        </PreviewCard>
+        <PreviewCard title="速度拨盘" source="MUI SpeedDial">
           <SpeedDial />
-        </Panel>
-        <Panel title="引导" source="Ant Design Tour">
+        </PreviewCard>
+        <PreviewCard title="引导" source="Ant Design Tour">
           <p className="text-sm text-muted-foreground">三步高亮导入、导出和下载。可以下一步，也可以跳过。</p>
           <Button className="mt-3" variant="outline" onClick={() => requestFileAction("tour")}>开始引导</Button>
-        </Panel>
-        <Panel title="徽标数" source="Ant Design Badge">
+        </PreviewCard>
+        <PreviewCard title="徽标数" source="Ant Design Badge">
           <BadgeBox />
-        </Panel>
-        <Panel title="头像组" source="MUI AvatarGroup">
+        </PreviewCard>
+        <PreviewCard title="头像组" source="MUI AvatarGroup">
           <AvatarBox />
-        </Panel>
+        </PreviewCard>
       </div>
       <BackTop />
-    </Section>
+    </>
   )
 }
 

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery text
+ * @label 乱序入场
+ * @source 花体
+ */
 import {
   forwardRef,
   useCallback,

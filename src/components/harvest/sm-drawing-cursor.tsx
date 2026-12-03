@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery cursor
+ * @label 手绘光标
+ * @source 顺滑
+ */
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "motion/react";
 import type { ReactNode, Ref } from "react";

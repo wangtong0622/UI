@@ -9,6 +9,11 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
+/**
+ * @gallery text
+ * @label AI 打码
+ * @source 椰壳
+ */
 import {
   ArrowUp,
   CreditCard,

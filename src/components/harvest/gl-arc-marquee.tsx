@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 弧线跑马灯
+ * @source 微光
+ */
 import { useEffect, useId, useRef, useState } from "react";
 
 export interface ArcMarqueeProps {

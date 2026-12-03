@@ -1,3 +1,9 @@
+/**
+ * @id ko-boarding-pass
+ * @gallery card
+ * @label 登机牌
+ * @source 椰壳
+ */
 "use client";
 
 /**

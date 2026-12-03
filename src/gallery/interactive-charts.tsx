@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { EChart, axisStyle, tooltip, useInk } from "@/charts/host"
 import { BrushFilter, DualRadar, PlayLine, TreeDrill } from "@/gallery/chart-more"
-import { Focus, Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 const services = ["支付", "登录", "搜索", "推送"] as const
 type Service = (typeof services)[number]
@@ -40,12 +40,7 @@ export function InteractiveChartsSection() {
   const options = useMemo(() => (ink ? build(ink, service, hour) : null), [ink, service, hour])
 
   return (
-    <Section
-      id="charts-live"
-      kicker="交互图表"
-      title="能点、能缩放、能下钻"
-      note="点服务，柱状图和告警窗口一起变。下面的图一次只画一张，包括可暂停的条形竞赛，和点一块就能下钻的环形图。"
-    >
+    <>
       <div className="charts-tinted flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {services.map((name) => (
@@ -62,7 +57,7 @@ export function InteractiveChartsSection() {
           ))}
         </div>
         <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <Panel title={`${service} · 按小时`} source="ECharts · 点击小时看明细">
+          <PreviewCard title={`${service} · 按小时`} source="ECharts · 点击小时看明细">
             <div className="mb-3 flex flex-wrap gap-1">
               {hours.map((label, index) => (
                 <button
@@ -78,8 +73,8 @@ export function InteractiveChartsSection() {
               ))}
             </div>
             {options ? <EChart option={options.bars} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="告警窗口" source="和图表联动">
+          </PreviewCard>
+          <PreviewCard title="告警窗口" source="和图表联动">
             <p className="text-sm text-muted-foreground">
               {service} · {hours[hour]}:00 · 计数 {series[service][hour]}
             </p>
@@ -93,54 +88,54 @@ export function InteractiveChartsSection() {
                 </li>
               ))}
             </ul>
-          </Panel>
+          </PreviewCard>
         </div>
-        <Focus>
-          <Panel title="可缩放折线" source="ECharts · 拖动底部缩放">
+        
+          <PreviewCard title="可缩放折线" source="ECharts · 拖动底部缩放">
             {options ? <EChart option={options.zoom} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="仪表" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="仪表" source="ECharts">
             {options ? <EChart option={options.gauge} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="南丁格尔玫瑰" source="ECharts · 点图例隐藏">
+          </PreviewCard>
+          <PreviewCard title="南丁格尔玫瑰" source="ECharts · 点图例隐藏">
             {options ? <EChart option={options.rose} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="瀑布" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="瀑布" source="ECharts">
             {options ? <EChart option={options.waterfall} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="河流图" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="河流图" source="ECharts">
             {options ? <EChart option={options.river} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="关系图" source="ECharts · 可拖拽">
+          </PreviewCard>
+          <PreviewCard title="关系图" source="ECharts · 可拖拽">
             {options ? <EChart option={options.graph} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="日历热力" source="ECharts">
+          </PreviewCard>
+          <PreviewCard title="日历热力" source="ECharts">
             {options ? <EChart option={options.calendar} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="平行坐标" source="ECharts · 拖轴刷选">
+          </PreviewCard>
+          <PreviewCard title="平行坐标" source="ECharts · 拖轴刷选">
             {options ? <EChart option={options.parallel} /> : <div className="h-64" />}
-          </Panel>
-          <Panel title="条形竞赛" source="ECharts · 可暂停">
+          </PreviewCard>
+          <PreviewCard title="条形竞赛" source="ECharts · 可暂停">
             <RaceChart />
-          </Panel>
-          <Panel title="下钻环形" source="ECharts · 点一块看明细">
+          </PreviewCard>
+          <PreviewCard title="下钻环形" source="ECharts · 点一块看明细">
             <DrillChart />
-          </Panel>
-          <Panel title="人数过滤" source="拖动下限，柱子跟着少">
+          </PreviewCard>
+          <PreviewCard title="人数过滤" source="拖动下限，柱子跟着少">
             <BrushFilter />
-          </Panel>
-          <Panel title="双系列雷达" source="ECharts · 图例可点">
+          </PreviewCard>
+          <PreviewCard title="双系列雷达" source="ECharts · 图例可点">
             <DualRadar />
-          </Panel>
-          <Panel title="播放折线" source="ECharts · 可暂停">
+          </PreviewCard>
+          <PreviewCard title="播放折线" source="ECharts · 可暂停">
             <PlayLine />
-          </Panel>
-          <Panel title="树图下钻" source="ECharts · 点一块">
+          </PreviewCard>
+          <PreviewCard title="树图下钻" source="ECharts · 点一块">
             <TreeDrill />
-          </Panel>
-        </Focus>
+          </PreviewCard>
+        
       </div>
-    </Section>
+    </>
   )
 }
 

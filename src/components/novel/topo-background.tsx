@@ -1,4 +1,10 @@
 // biome-ignore-all lint/suspicious/noBitwiseOperators: the noise hash and the marching-squares case index are bit arithmetic.
+/**
+ * @id ko-topo-background
+ * @gallery bg
+ * @label 等高线
+ * @source 椰壳
+ */
 "use client";
 
 /**

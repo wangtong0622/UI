@@ -1,3 +1,9 @@
+/**
+ * @id ko-caustics-background
+ * @gallery bg
+ * @label 焦散
+ * @source 椰壳
+ */
 "use client";
 
 /**

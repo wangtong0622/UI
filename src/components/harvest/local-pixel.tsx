@@ -1,3 +1,8 @@
+/**
+ * @gallery media
+ * @label 像素切换
+ * @source 本地
+ */
 import PixelTransition from "@/components/novel/pixel-transition"
 
 export default function Preview() {

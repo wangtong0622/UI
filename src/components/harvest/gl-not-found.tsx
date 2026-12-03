@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 未找到
+ * @source 微光
+ */
 import { useId, type PointerEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 

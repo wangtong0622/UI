@@ -19,17 +19,12 @@ import {
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { Panel, Section } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 export function FormsSection() {
   return (
-    <Section
-      id="forms"
-      kicker="表单"
-      title="字段、选择、开关"
-      note="全部是 shadcn nova 拉下来的 Field、Input、Select、Checkbox、Switch。错误态写在字段下面。"
-    >
-      <Panel title="一份短表单" source="shadcn-ui/ui">
+    <>
+      <PreviewCard title="一份短表单" source="shadcn-ui/ui">
         <FieldGroup className="max-w-xl">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field>
@@ -80,10 +75,10 @@ export function FormsSection() {
           <FieldSeparator>或者</FieldSeparator>
           <Button className="w-fit">保存</Button>
         </FieldGroup>
-      </Panel>
+      </PreviewCard>
       <FormExtras />
       <RicherForms />
-    </Section>
+    </>
   )
 }
 
@@ -99,8 +94,8 @@ function FormExtras() {
   const matches = cities.filter((city) => city.includes(query))
   const mailBad = mail.length > 0 && !mail.includes("@")
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="显隐、校验、标签" source="常见表单交互">
+    <div className="grid gap-4 md:grid-cols-2">
+      <PreviewCard title="显隐、校验、标签" source="常见表单交互">
         <div className="grid gap-3">
           <div className="relative">
             <Input
@@ -142,8 +137,8 @@ function FormExtras() {
             <Button type="submit" variant="outline">添加</Button>
           </form>
         </div>
-      </Panel>
-      <Panel title="边输入边找" source="自动完成">
+      </PreviewCard>
+      <PreviewCard title="边输入边找" source="自动完成">
         <Input value={query} placeholder="搜城市" aria-label="城市" onChange={(event) => setQuery(event.target.value)} />
         <div className="mt-2 grid gap-1">
           {matches.map((city) => (
@@ -159,7 +154,7 @@ function FormExtras() {
           {matches.length === 0 && <p className="text-sm text-muted-foreground">没有这座城市</p>}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">选中 {picked}</p>
-      </Panel>
+      </PreviewCard>
     </div>
   )
 }
@@ -174,8 +169,8 @@ function RicherForms() {
   const [mail, setMail] = useState("")
   const [checking, setChecking] = useState<"idle" | "wait" | "ok" | "bad">("idle")
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="手机分段" source="常见输入">
+    <div className="grid gap-4 md:grid-cols-2">
+      <PreviewCard title="手机分段" source="常见输入">
         <div className="flex gap-2">
           {phone.map((part, index) => (
             <Input
@@ -192,8 +187,8 @@ function RicherForms() {
           ))}
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{phone.join("-")}</p>
-      </Panel>
-      <Panel title="联系人可以增减" source="动态表单">
+      </PreviewCard>
+      <PreviewCard title="联系人可以增减" source="动态表单">
         <div className="grid gap-2">
           {people.map((person) => (
             <div key={person.id} className="flex gap-2">
@@ -207,8 +202,8 @@ function RicherForms() {
           ))}
           <Button variant="outline" onClick={() => setPeople((current) => [...current, { id: Date.now(), name: "" }])}>加一行</Button>
         </div>
-      </Panel>
-      <Panel title="省市区联动" source="级联表单">
+      </PreviewCard>
+      <PreviewCard title="省市区联动" source="级联表单">
         <div className="flex flex-wrap gap-2">
           {Object.keys(cities).map((name) => (
             <Button key={name} size="sm" variant={region === name ? "default" : "outline"} onClick={() => { setRegion(name); setCity(cities[name][0]) }}>{name}</Button>
@@ -220,8 +215,8 @@ function RicherForms() {
           ))}
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{region} / {city}</p>
-      </Panel>
-      <Panel title="范围和异步邮箱" source="滑块 + 校验">
+      </PreviewCard>
+      <PreviewCard title="范围和异步邮箱" source="滑块 + 校验">
         <label className="text-xs text-muted-foreground">从 {span[0]} 到 {span[1]}</label>
         <input className="mt-2 w-full" type="range" min={0} max={100} value={span[0]} onChange={(event) => setSpan([Math.min(Number(event.target.value), span[1]), span[1]])} />
         <input className="mt-2 w-full" type="range" min={0} max={100} value={span[1]} onChange={(event) => setSpan([span[0], Math.max(Number(event.target.value), span[0])])} />
@@ -242,7 +237,7 @@ function RicherForms() {
           {checking === "bad" && "邮箱里要有 @"}
           {checking === "idle" && "停下来再点校验"}
         </p>
-      </Panel>
+      </PreviewCard>
     </div>
   )
 }

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 弹弓按钮
+ * @source 动效
+ */
 import React, { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   animate,

@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 等距脉冲
+ * @source 微光
+ */
 import type { CSSProperties } from "react";
 
 export interface IsoPulseProps {

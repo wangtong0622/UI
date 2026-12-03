@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery card
+ * @label 便当格
+ * @source 微光
+ */
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { BarChart3, LayoutDashboard, Plug, ShieldCheck, Users, Workflow } from "lucide-react";
 

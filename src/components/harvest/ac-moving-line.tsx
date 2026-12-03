@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 移动线条
+ * @source 聚光
+ */
 import React, { useRef } from "react";
 import {
   motion,

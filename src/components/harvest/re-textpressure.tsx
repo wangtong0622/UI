@@ -1,5 +1,10 @@
 // @ts-nocheck
 // Component ported from https://codepen.io/JuanFuentes/full/rgXKGQ
+/**
+ * @gallery text
+ * @label 压感字
+ * @source 动效
+ */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 type IdleMode = 'none' | 'wave' | 'pulse';

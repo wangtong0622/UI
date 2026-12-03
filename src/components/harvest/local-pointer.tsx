@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 跟随指针
+ * @source 本地
+ */
 import { Pointer } from "@/components/novel/pointer-follow"
 
 export default function Preview() {

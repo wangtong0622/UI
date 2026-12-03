@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 色团灯
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 

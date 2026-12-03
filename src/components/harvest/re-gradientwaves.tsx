@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 渐变波浪
+ * @source 动效
+ */
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 
 export interface GradientWavesProps {

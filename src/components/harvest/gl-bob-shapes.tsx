@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery bg
+ * @label 浮动形状
+ * @source 微光
+ */
 import { useEffect, useRef } from "react";
 
 export type BobShapesShape = "mixed" | "circle" | "square" | "triangle";

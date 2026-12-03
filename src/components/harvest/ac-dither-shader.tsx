@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery fx
+ * @label 抖动着色
+ * @source 聚光
+ */
 import React, { useEffect, useRef, useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
 

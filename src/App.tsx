@@ -1,12 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import {
-  AppWindowIcon,
   BarChart3Icon,
-  BoxIcon,
   LayoutGridIcon,
   LogInIcon,
   MoonIcon,
-  PanelsTopLeftIcon,
   SearchIcon,
   SparklesIcon,
   SunIcon,
@@ -20,68 +17,36 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Guard } from "@/gallery/frame"
 
 const pages = {
-  buttons: lazy(() => import("@/gallery/buttons").then((mod) => ({ default: mod.ButtonsSection }))),
-  "button-lab": lazy(() => import("@/gallery/expansion").then((mod) => ({ default: mod.ButtonLabSection }))),
-  "more-buttons": lazy(() => import("@/gallery/catalog").then((mod) => ({ default: mod.MoreButtonsSection }))),
-  forms: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.FormsPage }))),
-  "form-lab": lazy(() => import("@/gallery/expansion").then((mod) => ({ default: mod.FormLabSection }))),
-  login: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.LoginPage }))),
-  "login-lab": lazy(() => import("@/gallery/expansion").then((mod) => ({ default: mod.LoginLabSection }))),
-  "login-stage": lazy(() => import("@/gallery/login-stage").then((mod) => ({ default: mod.LoginStageSection }))),
-  motion: lazy(() => import("@/gallery/motion").then((mod) => ({ default: mod.MotionSection }))),
-  text: lazy(() => import("@/gallery/catalog").then((mod) => ({ default: mod.TextSection }))),
-  "text-lab": lazy(() => import("@/gallery/expansion").then((mod) => ({ default: mod.TextLabSection }))),
-  surfaces: lazy(() => import("@/gallery/catalog").then((mod) => ({ default: mod.SurfaceSection }))),
-  "effect-lab": lazy(() => import("@/gallery/expansion").then((mod) => ({ default: mod.EffectLabSection }))),
-  product: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.ProductPage }))),
-  alerts: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.AlertsPage }))),
-  chrome: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.ChromePage }))),
-  "data-window": lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.TablePage }))),
-  menus: lazy(() => import("@/gallery/studios").then((mod) => ({ default: mod.MenuHierarchy }))),
-  files: lazy(() => import("@/gallery/actions").then((mod) => ({ default: mod.FileActionsSection }))),
-  market: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.MarketPage }))),
-  libraries: lazy(() => import("@/gallery/wrap").then((mod) => ({ default: mod.LibraryPage }))),
-  colors: lazy(() => import("@/gallery/studios").then((mod) => ({ default: mod.ColorStudio }))),
-  video: lazy(() => import("@/gallery/studios").then((mod) => ({ default: mod.VideoStudio }))),
-  filewin: lazy(() => import("@/gallery/studios").then((mod) => ({ default: mod.FileStudio }))),
-  imagewin: lazy(() => import("@/gallery/studios").then((mod) => ({ default: mod.ImageStudio }))),
-  scrolls: lazy(() => import("@/gallery/scrolls").then((mod) => ({ default: mod.ScrollStudio }))),
-  charts: lazy(() => import("@/gallery/dictionary").then((mod) => ({ default: mod.DictionarySection }))),
-  "charts-live": lazy(() => import("@/gallery/interactive-charts").then((mod) => ({ default: mod.InteractiveChartsSection }))),
-  engines: lazy(() => import("@/gallery/fresh").then((mod) => ({ default: mod.EngineChartsSection }))),
-  particles: lazy(() => import("@/gallery/particles").then((mod) => ({ default: mod.ParticleLabSection }))),
-  fonts: lazy(() => import("@/gallery/fonts").then((mod) => ({ default: mod.FontLabSection }))),
-  "new-button": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewButtonSection }))),
-  "new-form": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewFormSection }))),
-  "new-text": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewTextSection }))),
-  "new-card": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewCardSection }))),
-  "new-overlay": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewOverlaySection }))),
-  "new-nav": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewNavSection }))),
-  "new-data": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewDataSection }))),
-  "new-bg": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewBgSection }))),
-  "new-fx": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewFxSection }))),
-  "new-cursor": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewCursorSection }))),
-  "new-loader": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewLoaderSection }))),
-  "new-media": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewMediaSection }))),
-  "new-scroll": lazy(() => import("@/gallery/harvest-pages").then((mod) => ({ default: mod.NewScrollSection }))),
+  button: lazy(() => import("@/gallery/pages/button").then((mod) => ({ default: mod.ButtonPage }))),
+  form: lazy(() => import("@/gallery/pages/form").then((mod) => ({ default: mod.FormPage }))),
+  card: lazy(() => import("@/gallery/pages/card").then((mod) => ({ default: mod.CardPage }))),
+  chrome: lazy(() => import("@/gallery/pages/chrome").then((mod) => ({ default: mod.ChromePage }))),
+  "overlay-nav": lazy(() => import("@/gallery/pages/overlay-nav").then((mod) => ({ default: mod.OverlayNavPage }))),
+  data: lazy(() => import("@/gallery/pages/data").then((mod) => ({ default: mod.DataPage }))),
+  chart: lazy(() => import("@/gallery/pages/chart").then((mod) => ({ default: mod.ChartPage }))),
+  login: lazy(() => import("@/gallery/pages/login").then((mod) => ({ default: mod.LoginPage }))),
+  text: lazy(() => import("@/gallery/pages/text").then((mod) => ({ default: mod.TextPage }))),
+  effect: lazy(() => import("@/gallery/pages/effect").then((mod) => ({ default: mod.EffectPage }))),
+  cursor: lazy(() => import("@/gallery/pages/cursor").then((mod) => ({ default: mod.CursorPage }))),
+  loader: lazy(() => import("@/gallery/pages/loader").then((mod) => ({ default: mod.LoaderPage }))),
+  scroll: lazy(() => import("@/gallery/pages/scroll").then((mod) => ({ default: mod.ScrollPage }))),
+  background: lazy(() => import("@/gallery/pages/background").then((mod) => ({ default: mod.BackgroundPage }))),
+  media: lazy(() => import("@/gallery/pages/media").then((mod) => ({ default: mod.MediaPage }))),
 } as const
 type PageId = keyof typeof pages
 
 const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[PageId, string]> }> = [
-  { name: "控件", icon: LayoutGridIcon, items: [["buttons", "按钮"], ["new-button", "新按钮"], ["button-lab", "按钮手感"], ["more-buttons", "更多按钮"], ["forms", "表单"], ["new-form", "新表单"], ["form-lab", "筛选表单"]] },
-  { name: "登录", icon: LogInIcon, items: [["login", "登录窗"], ["login-lab", "多种登录"], ["login-stage", "登录页"]] },
-  { name: "卡片", icon: BoxIcon, items: [["product", "产品块"], ["new-card", "新卡片"], ["alerts", "告警台"], ["chrome", "界面零件"], ["menus", "菜单栏"], ["data-window", "数据表"], ["files", "导入导出"], ["market", "市面常见"], ["libraries", "更多库"]] },
-  { name: "浮层导航", icon: PanelsTopLeftIcon, items: [["new-overlay", "浮层"], ["new-nav", "导航"], ["new-data", "数据"]] },
-  { name: "动效", icon: SparklesIcon, items: [["motion", "动效"], ["text", "文字"], ["new-text", "新文字"], ["text-lab", "文字切换"], ["surfaces", "特效"], ["new-fx", "新特效"], ["new-cursor", "光标"], ["new-loader", "加载"], ["effect-lab", "特效切换"]] },
-  { name: "窗口", icon: AppWindowIcon, items: [["colors", "颜色"], ["video", "视频窗"], ["filewin", "文件窗"], ["imagewin", "图片窗"], ["new-scroll", "滚动"]] },
-  { name: "图表", icon: BarChart3Icon, items: [["charts", "图表词典"], ["charts-live", "交互图表"], ["engines", "多引擎图表"]] },
-  { name: "氛围", icon: WavesIcon, items: [["particles", "粒子"], ["new-bg", "背景光效"], ["new-media", "媒体"], ["fonts", "字体"]] },
+  { name: "控件", icon: LayoutGridIcon, items: [["button", "按钮"], ["form", "表单"], ["card", "卡片"], ["overlay-nav", "浮层与导航"]] },
+  { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["chrome", "界面零件"]] },
+  { name: "登录", icon: LogInIcon, items: [["login", "登录"]] },
+  { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
+  { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"]] },
 ]
 
 function readPage(): PageId {
   const id = window.location.hash.replace("#", "")
   if (id in pages) return id as PageId
-  return "buttons"
+  return "button"
 }
 
 function ThemeButton() {
@@ -144,7 +109,7 @@ export default function App() {
       <div className="flex h-dvh min-h-0 overflow-hidden bg-background text-foreground">
         <aside className="flex h-dvh w-60 shrink-0 flex-col overflow-hidden border-r bg-muted/40">
           <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4">
-            <button type="button" className="flex min-w-0 items-center gap-2 text-sm font-medium" onClick={() => open("buttons")}>
+            <button type="button" className="flex min-w-0 items-center gap-2 text-sm font-medium" onClick={() => open("button")}>
               <span className="grid size-6 shrink-0 place-items-center rounded-md bg-foreground text-[11px] text-background">陈</span>
               <span className="truncate">组件陈列</span>
             </button>

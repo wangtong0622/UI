@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery button
+ * @label 在 v0 打开
+ * @source 椰壳
+ */
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

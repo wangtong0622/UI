@@ -1,4 +1,9 @@
 // @ts-nocheck
+/**
+ * @gallery overlay
+ * @label 提示条
+ * @source 动效
+ */
 import React, {
   isValidElement,
   useCallback,
