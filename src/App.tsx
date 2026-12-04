@@ -41,6 +41,7 @@ const pages = {
   "gpu-canvas": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.GpuCanvasPage }))),
   "code-art": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.CodeArtPage }))),
   "experimental": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.ExperimentalPage }))),
+  icons: lazy(() => import("@/gallery/icons-page").then((mod) => ({ default: mod.IconPage }))),
 } as const
 type PageId = keyof typeof pages
 
@@ -49,7 +50,7 @@ const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[P
   { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["chrome", "界面零件"]] },
   { name: "登录", icon: LogInIcon, items: [["login", "登录"]] },
   { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
-  { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"]] },
+  { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"], ["icons", "图标"]] },
   { name: "设计", icon: SparklesIcon, items: [["color-scheme", "配色方案"], ["selection-guide", "选型指南"], ["motion-spec", "动效规范"], ["design-spec", "设计规范"], ["brand-ref", "品牌参考"], ["brand-guide", "品牌指南"]] },
   { name: "计算美学", icon: SparklesIcon, items: [["gpu-canvas", "GPU 画布"], ["code-art", "代码艺术"], ["experimental", "实验美学"]] },
 ]
