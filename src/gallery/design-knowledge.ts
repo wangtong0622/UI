@@ -633,3 +633,286 @@ export const spatialConcepts: SpatialConcept[] = [
   { name: "Aurora", source: "sxuff/aurora", concept: "2040 年空间 OS：可拖拽玻璃面板编织在一起、命令透镜 ⌘K、程序化摄影、生成音频、响应式环境天空" },
   { name: "F.W.D", source: "vignesh2027/F.W.D", concept: "电影级 3D 界面：液态铬球 GLSL 噪声、五个空间领域、GSAP ScrollTrigger + Lenis 惯性滚动、真 3D 卡片倾斜 + 磁吸光标" },
 ]
+
+// ── 产品契约（第十轮） ────────────────────────────────
+
+export type ButtonContract = {
+  variant: string
+  fill: string
+  text: string
+  border: string
+  radius: string
+  height: string
+  hover: string
+  pressed: string
+  note: string
+}
+
+export const buttonContracts: ButtonContract[] = [
+  {
+    variant: "Primary (Gray Pill)",
+    fill: "#e5e5e5 / #3c3c3a",
+    text: "#262626 / #d4d4d4",
+    border: "同填充",
+    radius: "9999px",
+    height: "32px (md) / 36px (lg)",
+    hover: "静息填充向文字色混 8%（换色不用透明度）",
+    pressed: "hover 再向文字色混 10%",
+    note: "低调、灰阶、永远是药丸",
+  },
+  {
+    variant: "Secondary (White Pill)",
+    fill: "#ffffff / #2c2c2a",
+    text: "#262626 / #d4d4d4",
+    border: "#d7d7d4 / #3c3c3a",
+    radius: "9999px",
+    height: "32px (md) / 36px (lg)",
+    hover: "静息填充向文字色混 8%",
+    pressed: "hover 再向文字色混 10%",
+    note: "视觉上比 primary 轻",
+  },
+  {
+    variant: "CTA (Black Pill)",
+    fill: "#000000 / #ffffff",
+    text: "#ffffff / #000000",
+    border: "—",
+    radius: "9999px",
+    height: "32px (md) / 36px (lg)",
+    hover: "换色，不用透明度",
+    pressed: "hover 再混 10%",
+    note: "纯黑配白（深色反相），每屏最多一个",
+  },
+]
+
+export type RadiusTierStrict = {
+  tier: string
+  value: string
+  use: string
+  note: string
+}
+
+export const radiusTiersStrict: RadiusTierStrict[] = [
+  { tier: "Pill", value: "9999px", use: "按钮、标签页、单行输入、标签、徽章", note: "每个按钮都是药丸，唯一豁免是登记的裸文字按钮" },
+  { tier: "Container", value: "12px", use: "代码块、卡片、面板、对话框", note: "Tailwind rounded-xl" },
+  { tier: "Inner control", value: "8px", use: "多行输入、下拉行高亮、嵌套小块", note: "Tailwind rounded-lg，必须小于容器才能嵌套" },
+]
+
+export type SlopSignal = {
+  signal: string
+  why: string
+}
+
+export const slopSignals: SlopSignal[] = [
+  { signal: "transition-all", why: "所有属性都动，包括不该动的（visibility、display、focus ring）" },
+  { signal: "万能 hover:scale-105", why: "每个卡片都浮起，没阴影变化，没缓动，没目的" },
+  { signal: "弹性过冲缓动", why: "cubic-bezier(0.34,1.56,0.64,1) 在 UI 元素上，2018 年风格" },
+  { signal: "多重 hover 效果", why: "卡片同时位移+缩放+阴影+变色+旋转" },
+  { signal: "hover 渐变背景", why: "渐变色在色空间滑动，分散注意力" },
+  { signal: "文字辉光", why: "重 text-shadow 做「霓虹」，毁对比度" },
+  { signal: "光标跟随点", why: "滞后于指针的拖尾点，触发眩晕" },
+  { signal: "自动轮播无控件", why: "WCAG 2.2.2 违规" },
+  { signal: "滚动视差", why: "不同层不同速度，眩晕触发器" },
+  { signal: "transition 用在布局属性", why: "width/height/padding/margin，每帧触发重排" },
+  { signal: "万能滚动渐入", why: "每个 section 都 fade-up-stagger，页面永远不安定" },
+  { signal: "庆祝式成功 toast", why: "「Done!」当用户刚保存了一个看得见的东西" },
+  { signal: "可逆操作的确认对话框", why: "「确定要删除吗？」换成乐观删除+撤销" },
+  { signal: "没有最小显示时间的 spinner", why: "80ms 就完成的操作闪一下 spinner" },
+  { signal: "hover 和 focus 同样延迟", why: "hover 该延迟 800-1000ms，focus 该立即" },
+  { signal: "聚焦环动画入场", why: "键盘用户在动画开始时就没了指示器" },
+  { signal: "只用颜色传达状态", why: "字段变红但没图标/文字/边框变化" },
+  { signal: "toast 推移现有内容", why: "新 toast 把页面往下推" },
+  { signal: "触摸端不可达的 hover", why: "触摸用户永远到不了 :hover" },
+  { signal: "自定义光标", why: "和 OS 约定冲突，用户学不到什么可点" },
+]
+
+export type MicroTiming = {
+  bucket: string
+  use: string
+}
+
+export const microTimings: MicroTiming[] = [
+  { bucket: "80-120ms", use: "即时反馈（按压、勾选、按键回显）" },
+  { bucket: "150-200ms", use: "hover 过渡、聚焦环、单属性淡入" },
+  { bucket: "250-300ms", use: "弹窗/下拉/面板打开、内容淡入" },
+  { bucket: "400-500ms", use: "toast 滑入、页面加载揭示" },
+  { bucket: "0ms", use: "正确答案出现得惊人的频繁——聚焦、键盘导航、错误出现" },
+]
+
+export type SpringConfig = {
+  stiffness: string
+  damping: string
+  feel: string
+  use: string
+}
+
+export const springConfigs: SpringConfig[] = [
+  { stiffness: "50", damping: "20", feel: "温和无过冲", use: "平静揭示；几乎是一个缓动" },
+  { stiffness: "180", damping: "22", feel: "利落微过冲", use: "拖拽释放；开关手柄" },
+  { stiffness: "280", damping: "26", feel: "硬微弹", use: "选择器吸附；触觉式按钮按压" },
+  { stiffness: "400", damping: "40", feel: "很硬无弹", use: "位置修正；不算弹簧" },
+]
+
+export type LoginGeometry = {
+  element: string
+  value: string
+}
+
+export const loginGeometry: LoginGeometry[] = [
+  { element: "面板", value: "680×500，r36" },
+  { element: "输入框/主按钮", value: "540×80，r40" },
+  { element: "方式行", value: "540×100，r60" },
+  { element: "返回钮", value: "60×60，r40" },
+  { element: "第三方圆钮", value: "80×80，r50，icon 48，gap 70" },
+  { element: "协议行", value: "680×40" },
+  { element: "标题", value: "32px Bold，y=31" },
+  { element: "副标题", value: "20px Regular，x=70 w=540，≤2 行顶对齐" },
+]
+
+export type LoginColorPair = {
+  token: string
+  light: string
+  dark: string
+}
+
+export const loginColors: LoginColorPair[] = [
+  { token: "面板底", light: "#FBFBFB", dark: "#312F2F" },
+  { token: "控件底", light: "#EEEEEE", dark: "#2C2A2A" },
+  { token: "主按钮底", light: "#2A2828", dark: "#EEEEEE" },
+  { token: "主按钮字", light: "#D4D4D4", dark: "#2A2828" },
+  { token: "品牌红", light: "#DF0C27", dark: "#DF0C27" },
+  { token: "错误红", light: "#D91F37", dark: "#D91F37" },
+  { token: "占位符", light: "#D4D4D4", dark: "#6F6F6F" },
+  { token: "标题字", light: "#252222", dark: "#D4D4D4" },
+]
+
+// ── 科技感 / 3D / 大屏（第十一轮） ─────────────────────
+
+export type HudPrinciple = {
+  principle: string
+  detail: string
+}
+
+export const hudPrinciples: HudPrinciple[] = [
+  { principle: "Wireframe and Outlines", detail: "界面几乎全部由细线构成，不是实心填充框" },
+  { principle: "Circular Arrays & Radars", detail: "大量同心圆、雷达扫描、弧形进度条" },
+  { principle: "Monochrome + Warning", detail: "通常单色（纯青/纯绿/纯琥珀），红色只用于警报" },
+]
+
+export type HudColor = {
+  role: string
+  value: string
+  use: string
+}
+
+export const hudColors: HudColor[] = [
+  { role: "背景", value: "#000b18", use: "深空海军蓝，页面底" },
+  { role: "UI 主色", value: "#4df", use: "全息青，线框/文字/数值" },
+  { role: "警报", value: "#ff3333", use: "只用于警报" },
+  { role: "备选-翠绿", value: "#0affb0", use: "单色主题（像经典单色显示器）" },
+  { role: "备选-琥珀", value: "#ffb020", use: "单色主题" },
+]
+
+export type ObservatoryElement = {
+  element: string
+  implementation: string
+  dataSource: string
+}
+
+export const observatoryElements: ObservatoryElement[] = [
+  { element: "人体线框", implementation: "COCO 17 关键点骨架，CylinderGeometry 管状骨骼 + SphereGeometry 关节 + 辉光晕", dataSource: "persons[].position" },
+  { element: "点阵雾", implementation: "800 Points + 逐粒子 alpha ShaderMaterial，身体形状分布", dataSource: "persons[].motion_score" },
+  { element: "粒子轨迹", implementation: "200 Points + 年龄衰减，从移动人体发射", dataSource: "persons[].position" },
+  { element: "信号场", implementation: "400 地板级 Points + 绿→琥珀色渐变", dataSource: "signal_field.values（20×20 网格）" },
+  { element: "WiFi 波", implementation: "5 个线框球壳，AdditiveBlending，脉冲向外", dataSource: "路由器位置" },
+  { element: "路由器", implementation: "BoxGeometry 主体 + 3 个天线 + 脉冲 LED + PointLight", dataSource: "静态场景" },
+]
+
+export type PostProcess = {
+  pass: string
+  params: string
+}
+
+export const postProcessing: PostProcess[] = [
+  { pass: "UnrealBloom", params: "强度 1.0，半径 0.5，阈值 0.25" },
+  { pass: "VignetteShader", params: "暖色阴影偏移 + 边缘色差 + 胶片颗粒" },
+  { pass: "自适应质量", params: "FPS <25 自动降级，FPS >55 恢复" },
+]
+
+export type D3To3D = {
+  chart2d: string
+  chart3d: string
+}
+
+export const d3To3d: D3To3D[] = [
+  { chart2d: "cluster dendrogram", chart3d: "锥形树" },
+  { chart2d: "tidy tree", chart3d: "放射扇形平面" },
+  { chart2d: "edge bundling", chart3d: "球面" },
+  { chart2d: "force-directed graph", chart3d: "d3-force-3d" },
+  { chart2d: "circle packing", chart3d: "球体堆积" },
+  { chart2d: "sunburst", chart3d: "扁平（可轨道旋转）" },
+  { chart2d: "treemap", chart3d: "扁平" },
+  { chart2d: "tree of life", chart3d: "圆柱" },
+  { chart2d: "chord diagram", chart3d: "扁平" },
+  { chart2d: "scatterplot matrix", chart3d: "一个 3D 散点" },
+  { chart2d: "grouped bar chart", chart3d: "条形矩阵" },
+  { chart2d: "spike map", chart3d: "尖刺站立" },
+  { chart2d: "radial stacked bars", chart3d: "堆叠提升" },
+  { chart2d: "ridgeline plot", chart3d: "系列沿 z 轴" },
+  { chart2d: "sankey", chart3d: "扁平" },
+  { chart2d: "world choropleth", chart3d: "地球" },
+]
+
+export type TechTheme = {
+  name: string
+  color: string
+}
+
+export const techThemes: TechTheme[] = [
+  { name: "赛博蓝", color: "#00d4ff" },
+  { name: "霓虹绿", color: "#0affb0" },
+  { name: "极光紫", color: "#a855f7" },
+  { name: "落日橙", color: "#ff6b35" },
+  { name: "赤焰红", color: "#ff4757" },
+  { name: "暗黑深渊", color: "#64748b" },
+]
+
+export type TechComponent = {
+  name: string
+  purpose: string
+}
+
+export const techComponents: TechComponent[] = [
+  { name: "ScreenAdapter", purpose: "大屏适配器：等比缩放/宽度缩放/全屏，1920×1080 设计稿" },
+  { name: "DataCard", purpose: "数据卡片" },
+  { name: "DigitalNumber", purpose: "数字翻牌" },
+  { name: "TechBorder", purpose: "科技边框（corner 角括号变体）" },
+  { name: "FlowLight", purpose: "流光背景：aurora/grid/particle/wave 四种变体" },
+]
+
+export type PhoriaFeature = {
+  feature: string
+  detail: string
+}
+
+export const phoriaFeatures: PhoriaFeature[] = [
+  { feature: "按需加载", detail: "阴影/HDR 环境/面光源/玻璃/高级材质/标签/bloom/GPU 拾取——只在场景使用时加载" },
+  { feature: "内置交互", detail: "tooltip、hover 高亮、点击拖拽——每个都是选项不是层" },
+  { feature: "空闲不绘制", detail: "只有变化时才绘制，仪表盘多视图只更新需要的" },
+  { feature: "多视图", detail: "前 4 个 WebGL 上下文各自独立，其余共享一个上下文" },
+  { feature: "错误提示", detail: "传 colour 会报 Material: use 'color'——为 AI agent 写的" },
+  { feature: "着色器钩子", detail: "material.shader 里一两行 GLSL 就能让旗帜波动/部件溶解/线条脉冲" },
+  { feature: "产品查看器", detail: "ambientOcclusion 遮蔽褶皱、groundShadow 软阴影、fxaa 平滑边缘" },
+  { feature: "工作室质量", detail: "折射玻璃、色散、彩色阴影、焦散、clearcoat、sheen、虹彩、拉丝金属、半透明、面光源软阴影、HDR 环境、bloom、雾" },
+]
+
+export type DemoScenario = {
+  name: string
+  description: string
+}
+
+export const demoScenarios: DemoScenario[] = [
+  { name: "empty_room", description: "低方差，无存在，平坦振幅" },
+  { name: "single_breathing", description: "1 人，呼吸 16 BPM，心率 72 BPM，正弦子载波调制" },
+  { name: "two_walking", description: "2 人，高运动，多普勒频移，移动信号场峰值" },
+  { name: "fall_event", description: "t=5s 方差尖峰 2s，然后静止，跌倒标志" },
+]

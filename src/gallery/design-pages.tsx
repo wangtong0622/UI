@@ -25,6 +25,22 @@ import {
   ittenContrasts,
   delightMoments,
   delightDonts,
+  buttonContracts,
+  radiusTiersStrict,
+  slopSignals,
+  microTimings,
+  springConfigs,
+  loginGeometry,
+  loginColors,
+  hudPrinciples,
+  hudColors,
+  observatoryElements,
+  postProcessing,
+  d3To3d,
+  techThemes,
+  techComponents,
+  phoriaFeatures,
+  demoScenarios,
 } from "@/gallery/design-knowledge"
 
 function Swatch({ hex, label }: { hex: string; label: string }) {
@@ -369,6 +385,107 @@ export function DesignSpecPage() {
           <p className="text-muted-foreground">只有用户消息、代码块、表格、产物才上浮</p>
         </div>
       </PreviewCard>
+
+      {/* 按钮契约 */}
+      <PreviewCard title="按钮契约" source="三种药丸，Cindy §4" align="start">
+        <div className="grid gap-3">
+          {buttonContracts.map((b) => (
+            <div key={b.variant} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{b.variant}</p>
+              <div className="mt-1 grid gap-0.5 text-xs text-muted-foreground">
+                <p>填充：{b.fill}</p>
+                <p>文字：{b.text}</p>
+                <p>边框：{b.border}</p>
+                <p>圆角：{b.radius} · 高度：{b.height}</p>
+                <p>hover：{b.hover}</p>
+                <p>pressed：{b.pressed}</p>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">{b.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-destructive">hover/pressed 是推导不是别名——从自己的静息填充向自己的前景混色</p>
+      </PreviewCard>
+
+      {/* 圆角三级 */}
+      <PreviewCard title="圆角三级" source="只有三级，4px 禁止" align="start">
+        <div className="grid gap-1">
+          {radiusTiersStrict.map((r) => (
+            <div key={r.tier} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="font-mono text-sm font-medium">{r.value}</span>
+              <span className="text-sm">{r.tier}</span>
+              <span className="text-xs text-muted-foreground">{r.use}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-destructive">没有 4px 这一级——现有 30 处是登记债务，新代码禁止引入</p>
+      </PreviewCard>
+
+      {/* 登录几何 */}
+      <PreviewCard title="登录几何" source="Cindy §16，逐像素" align="start">
+        <div className="grid gap-1">
+          {loginGeometry.map((g) => (
+            <div key={g.element} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="text-sm">{g.element}</span>
+              <span className="font-mono text-xs text-muted-foreground">{g.value}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">面板高度对全步骤恒定——步骤间不得跳变</p>
+      </PreviewCard>
+
+      {/* 登录黑白反色 */}
+      <PreviewCard title="登录黑白反色" source="亮/暗镜像同构" align="start">
+        <div className="grid gap-1">
+          {loginColors.map((c) => (
+            <div key={c.token} className="flex items-center gap-3 rounded-lg border px-3 py-2">
+              <span className="w-20 text-sm">{c.token}</span>
+              <span className="inline-block size-5 rounded border" style={{ background: c.light }} />
+              <span className="font-mono text-xs">{c.light}</span>
+              <span className="inline-block size-5 rounded border" style={{ background: c.dark }} />
+              <span className="font-mono text-xs">{c.dark}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">两模式都不出现纯黑 #000 或纯白 #fff（细描边例外）</p>
+      </PreviewCard>
+
+      {/* 微交互时长法典 */}
+      <PreviewCard title="微交互时长法典" source="5 档，不发明新的" align="start">
+        <div className="grid gap-1">
+          {microTimings.map((t) => (
+            <div key={t.bucket} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="font-mono text-sm font-medium">{t.bucket}</span>
+              <span className="text-sm text-muted-foreground">{t.use}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">退出时长 = 入场的 60-75%</p>
+      </PreviewCard>
+
+      {/* 弹簧配置 */}
+      <PreviewCard title="弹簧配置" source="只用于物理交互" align="start">
+        <div className="grid gap-1">
+          {springConfigs.map((s) => (
+            <div key={s.stiffness} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">stiffness {s.stiffness} / damping {s.damping} <span className="text-xs text-muted-foreground">{s.feel}</span></p>
+              <p className="text-xs text-muted-foreground">{s.use}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 20 个 Slop 信号 */}
+      <PreviewCard title="20 个 Slop 信号" source="AI 生成代码的签名" align="start">
+        <div className="grid gap-1">
+          {slopSignals.map((s) => (
+            <div key={s.signal} className="rounded-lg border border-destructive/30 px-3 py-2">
+              <p className="text-sm font-medium text-destructive">❌ {s.signal}</p>
+              <p className="text-xs text-muted-foreground">{s.why}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
     </GalleryPage>
   )
 }
@@ -695,6 +812,154 @@ export function ExperimentalPage() {
           ))}
         </div>
       </PreviewCard>
+
+      {/* 科技感 HUD */}
+      <PreviewCard title="HUD 三原则" source="Sci-Fi Interface Design" align="start">
+        <div className="grid gap-2">
+          {hudPrinciples.map((p) => (
+            <div key={p.principle} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{p.principle}</p>
+              <p className="text-xs text-muted-foreground">{p.detail}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="HUD 色彩" source="单色 + 警报" align="start">
+        <div className="grid gap-1">
+          {hudColors.map((c) => (
+            <div key={c.role} className="flex items-center gap-3 rounded-lg border px-3 py-2">
+              <span className="inline-block size-6 rounded" style={{ background: c.value }} />
+              <span className="w-20 text-sm">{c.role}</span>
+              <span className="font-mono text-xs">{c.value}</span>
+              <span className="text-xs text-muted-foreground">{c.use}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">字体：Share Tech Mono / VT323 / Space Mono——严格等宽，全大写</p>
+      </PreviewCard>
+
+      <PreviewCard title="HUD CSS 配方" source="角括号 + 辉光" align="start">
+        <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">{`.hud-container {
+  border: 1px solid rgba(68, 221, 255, 0.3);
+  position: relative; padding: 30px;
+}
+.hud-container::before {
+  content: ''; position: absolute;
+  top: -2px; left: -2px;
+  width: 20px; height: 20px;
+  border-top: 2px solid #4df;
+  border-left: 2px solid #4df;
+}
+.hud-container::after {
+  content: ''; position: absolute;
+  bottom: -2px; right: -2px;
+  width: 20px; height: 20px;
+  border-bottom: 2px solid #4df;
+  border-right: 2px solid #4df;
+}
+.hud-value {
+  font-size: 3rem;
+  text-shadow: 0 0 10px rgba(68, 221, 255, 0.8);
+}`}</pre>
+      </PreviewCard>
+
+      <PreviewCard title="大屏 7 套主题" source="react-tech-ui" align="start">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {techThemes.map((t) => (
+            <div key={t.name} className="flex items-center gap-3 rounded-lg border px-3 py-2">
+              <span className="inline-block size-6 rounded" style={{ background: t.color }} />
+              <span className="text-sm">{t.name}</span>
+              <span className="font-mono text-xs text-muted-foreground">{t.color}</span>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="大屏组件" source="react-tech-ui，20 个核心" align="start">
+        <div className="grid gap-1">
+          {techComponents.map((c) => (
+            <div key={c.name} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">{c.name}</p>
+              <p className="text-xs text-muted-foreground">{c.purpose}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="phoria2 业务 3D" source="90KB gzipped" align="start">
+        <div className="grid gap-1">
+          {phoriaFeatures.map((f) => (
+            <div key={f.feature} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">{f.feature}</p>
+              <p className="text-xs text-muted-foreground">{f.detail}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 3D 可视化 */}
+      <PreviewCard title="Observatory 场景元素" source="RuView，Three.js r160" align="start">
+        <div className="grid gap-2">
+          {observatoryElements.map((e) => (
+            <div key={e.element} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{e.element}</p>
+              <p className="text-xs text-muted-foreground">{e.implementation}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{e.dataSource}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="后处理管线" source="EffectComposer 链" align="start">
+        <div className="grid gap-1">
+          {postProcessing.map((p) => (
+            <div key={p.pass} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">{p.pass}</p>
+              <p className="text-xs text-muted-foreground">{p.params}</p>
+            </div>
+          ))}
+        </div>
+        <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-2 text-xs">RenderPass → UnrealBloomPass → VignetteShader</pre>
+      </PreviewCard>
+
+      <PreviewCard title="4 个演示场景" source="自动循环 + 2s 余弦交叉淡入" align="start">
+        <div className="grid gap-1">
+          {demoScenarios.map((s) => (
+            <div key={s.name} className="rounded-lg border px-3 py-2">
+              <p className="font-mono text-sm font-medium">{s.name}</p>
+              <p className="text-xs text-muted-foreground">{s.description}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="d3 → 3D 映射" source="18 图，布局保留 DOM 替换" align="start">
+        <div className="grid gap-1">
+          {d3To3d.map((d) => (
+            <div key={d.chart2d} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="text-sm">{d.chart2d}</span>
+              <span className="text-xs text-muted-foreground">→ {d.chart3d}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">第三个轴有帮助就升到 3D，没帮助就扁平画在 3D 世界里但仍然可以轨道旋转</p>
+      </PreviewCard>
+
+      <PreviewCard title="phoria2 图表" source="mark + data + channels" align="start">
+        <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">{`import { chart } from 'phoria2/charts'
+
+chart({
+  mark: 'bar',           // bar | point | line | area
+                         // surface | curve | vector | network
+  data: rows,
+  x: 'month', z: 'region', y: 'sales',
+  color: 'region',
+  tooltip: true,
+})`}</pre>
+        <p className="mt-2 text-xs text-muted-foreground">支持函数绘图——曲面、参数形状、曲线、向量场，四种坐标系</p>
+      </PreviewCard>
     </GalleryPage>
   )
 }
+
