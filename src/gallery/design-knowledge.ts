@@ -523,3 +523,113 @@ export const delightDonts: DelightDont[] = [
   { rule: "牺牲性能" },
   { rule: "不看场合（银行不能搞怪）" },
 ]
+
+// ── 计算美学（第九轮） ────────────────────────────────
+
+export type GpuCanvasFeature = {
+  name: string
+  capability: string
+  detail: string
+}
+
+export const gpuCanvasFeatures: GpuCanvasFeature[] = [
+  { name: "GPU 绘制活 DOM", capability: "WebGPU 单次实例化", detail: "平移缩放不碰 DOM，点击/输入/状态仍然到达真实元素" },
+  { name: "编辑器", capability: "选中/深入/拖拽/吸附", detail: "点击选中、双击深入图层、拖拽移动、吸附参考线" },
+  { name: "着色器效果", capability: "WGSL 跑在活组件上", detail: "玻璃透镜、霜冻、冲击波、故障、VHS" },
+  { name: "快照", capability: "节点导出图片", detail: "版本间像素 diff、历史胶片带" },
+  { name: "Agent 视图", capability: "画布内容 JSON 树", detail: "35 条目 / 3.5KB / 3ms，AI 可读可指" },
+  { name: "过渡", capability: "GPU 溶解/擦除/淡入淡出", detail: "两个节点都保持活的" },
+  { name: "标记", capability: "箭头/评论钉/笔记/活光标", detail: "跟随相机的实时标记" },
+]
+
+export type DwitterExample = {
+  name: string
+  size: string
+  effect: string
+  technique: string
+}
+
+export const dwitterExamples: DwitterExample[] = [
+  { name: "Ants!", size: "140 字符", effect: "蚁群模拟", technique: "eval(unescape(escape(...))) 极限压缩" },
+  { name: "Stargate", size: "140 字符", effect: "星际之门事件视界", technique: "正交射线步进，意外发现的反射流体效果" },
+  { name: "Solar Orbit", size: "140 字符", effect: "整个太阳系", technique: "数个字节表达行星轨道" },
+  { name: "Parallax Forest", size: "140 字符", effect: "视差滚动森林", technique: "多层深度 + 时间驱动" },
+  { name: "Mini Maze", size: "64 字节", effect: "迷宫", technique: "极限压缩的迷宫生成" },
+  { name: "1Keys", size: "1KB", effect: "完整钢琴", technique: "emoji 字符串转数组 + map 遍历 + 谐波正弦波" },
+]
+
+export type DitherLesson = {
+  rule: string
+  detail: string
+}
+
+export const ditherLessons: DitherLesson[] = [
+  { rule: "抖动网格必须固定在屏幕上", detail: "BLINK FIX — 加每帧偏移（u_offset, grain breathing）会导致闪烁，永远不要加" },
+  { rule: "管线：高斯模糊 + 蓝噪声阈值", detail: "Canvas2D → GPU 模糊 → 蓝噪声阈值 → 1-bit/像素" },
+  { rule: "三色循环", detail: "黑/灰/红，每次点击循环" },
+  { rule: "声音序列", detail: "正弦波钟声 2×6 序列 + 环境雨声" },
+  { rule: "倒带", detail: "结束时溶解回起点" },
+]
+
+export type GenerativeUIModel = {
+  name: string
+  source: string
+  capability: string
+  score: string
+}
+
+export const generativeUIModels: GenerativeUIModel[] = [
+  { name: "Macaron-A2UI", source: "arXiv 2605.24830", capability: "个人 agent 的生成式 UI——不是生成文本，是生成界面", score: "A2UI 75.6" },
+  { name: "GemDesign", source: "gemcoder.com", capability: "MCP server 连接设计稿和 AI 编程助手，设计→代码", score: "—" },
+  { name: "GenUI", source: "ACL 2026 Findings", capability: "LLM 为每条查询生成可交互界面，交互流图 + FSM 脚手架", score: "5 轮循环" },
+]
+
+export type AestheticPrinciple = {
+  name: string
+  principle: string
+  example: string
+}
+
+export const retromorphismPrinciples: AestheticPrinciple[] = [
+  { name: "Matter over shadow", principle: "深度来自表面层级 + 1px 边框 + 内凹，不是投影", example: "两个表面微差明度 + 1px 框 = 两个层级" },
+  { name: "Registers of type", principle: "无衬线体阅读 + 小号大写等宽体标注", example: "grotesque 读，small-caps monospace 标注" },
+  { name: "Radii by position", principle: "左侧模块和右侧模块的圆角不同——按位置 moulded", example: "999px 999px 14px 999px 不对称" },
+  { name: "Status before text", principle: "二极管先读，标签只是解释", example: "12px 圆点 + 同色辉光，先读颜色再读文字" },
+]
+
+export type CathodeToken = {
+  category: string
+  tokens: string
+}
+
+export const cathodeTokens: CathodeToken[] = [
+  { category: "色彩（深色）", tokens: "bg #000 / panel #121212 / border #2E2E2E / text #EAEAEA / accent #EB73C7 / teal #3AD6C7" },
+  { category: "字体（6 级等宽）", tokens: "caption 9 / readout 11 / label 13 / number 16 / display 24 / hero 36" },
+  { category: "动效（4 档）", tokens: "instant 80ms / quick 150ms / settled 300ms / slow 500ms" },
+  { category: "缓动（3 种）", tokens: "snap cubic-bezier(0.4,0,0.2,1) / gentle cubic-bezier(0.25,0.1,0.25,1) / overshoot cubic-bezier(0.34,1.56,0.64,1)" },
+  { category: "缩放", tokens: "press 0.97 / pop 1.03" },
+]
+
+export type NeubrutalismTrait = {
+  trait: string
+  detail: string
+}
+
+export const neubrutalismTraits: NeubrutalismTrait[] = [
+  { trait: "粗黑边框", detail: "2-4px 实线，不是 1px 细线" },
+  { trait: "硬阴影", detail: "box-shadow: 4px 4px 0 #000，无模糊" },
+  { trait: "高饱和原色", detail: "红/黄/蓝直接上，不调和" },
+  { trait: "无圆角或极大圆角", detail: "要么 0 要么 pill，没有中间态" },
+  { trait: "原始视觉张力", detail: "反极简，故意「未修饰」" },
+]
+
+export type SpatialConcept = {
+  name: string
+  source: string
+  concept: string
+}
+
+export const spatialConcepts: SpatialConcept[] = [
+  { name: "Aurora", source: "sxuff/aurora", concept: "2040 年空间 OS：可拖拽玻璃面板编织在一起、命令透镜 ⌘K、程序化摄影、生成音频、响应式环境天空" },
+  { name: "F.W.D", source: "vignesh2027/F.W.D", concept: "电影级 3D 界面：液态铬球 GLSL 噪声、五个空间领域、GSAP ScrollTrigger + Lenis 惯性滚动、真 3D 卡片倾斜 + 磁吸光标" },
+]

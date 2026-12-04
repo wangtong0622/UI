@@ -523,3 +523,178 @@ export function BrandGuidePage() {
     </GalleryPage>
   )
 }
+
+// ── 计算美学页面 ──────────────────────────────────────
+
+import {
+  gpuCanvasFeatures,
+  dwitterExamples,
+  ditherLessons,
+  generativeUIModels,
+  retromorphismPrinciples,
+  cathodeTokens,
+  neubrutalismTraits,
+  spatialConcepts,
+} from "@/gallery/design-knowledge"
+
+export function GpuCanvasPage() {
+  return (
+    <GalleryPage
+      id="gpu-canvas"
+      kicker="计算美学"
+      title="GPU 画布"
+      note="5000 个活的 React 组件画在 WebGPU 无限画布上。GPU 绘制，DOM 仍然可交互。Agent 视图让 AI 看到和人一样的画布。"
+    >
+      {gpuCanvasFeatures.map((f) => (
+        <PreviewCard key={f.name} title={f.name} source={f.capability} align="start">
+          <p className="text-sm text-muted-foreground">{f.detail}</p>
+        </PreviewCard>
+      ))}
+
+      <PreviewCard title="Agent 视图" source="AI 读画布的 JSON 格式" align="start">
+        <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">{`const view = createAgentView(canvas);
+view.describe();
+// [{ id: 'e35', tag: 'div', rect: {...}, children: [
+//   { id: 'e6', tag: 'h1', role: 'heading', text: 'Welcome back' },
+//   { id: 'e25', tag: 'button', role: 'button', text: 'Sign in' }] }]
+
+view.element('e25');        // 取 id 对应的元素
+await view.capture('e6');   // 截图`}</pre>
+        <p className="mt-2 text-xs text-muted-foreground">35 个条目 / 3.5KB / 3ms——AI 看到的画布和人看到的一样</p>
+      </PreviewCard>
+
+      <PreviewCard title="着色器效果" source="WGSL 跑在活组件上" align="start">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {["玻璃透镜", "霜冻", "冲击波", "故障", "VHS"].map((e) => (
+            <div key={e} className="rounded-lg border px-3 py-2 text-sm">{e}</div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">任何效果以 progress 为首参数就能做 transitions：溶解/擦除/淡入淡出</p>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function CodeArtPage() {
+  return (
+    <GalleryPage
+      id="code-art"
+      kicker="计算美学"
+      title="代码艺术"
+      note="140 字符生成整个宇宙。极限约束产生极限创意。Dwitter / Nima / 1-bit 抖动。"
+    >
+      <PreviewCard title="Dwitter" source="140 字符 JavaScript" align="start">
+        <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">{`function u(t) {
+  // 140 字符以内
+  // t = 经过秒数
+  // S=sin  C=cos  T=tan
+  // c = 1920x1080 画布
+  // x = 2D 上下文
+}`}</pre>
+        <p className="mt-2 text-xs text-muted-foreground">u(t) 每秒调用 60 次。t 是唯一输入，一切从时间推导</p>
+      </PreviewCard>
+
+      {dwitterExamples.map((d) => (
+        <PreviewCard key={d.name} title={d.name} source={d.size} align="start">
+          <p className="text-sm">{d.effect}</p>
+          <p className="mt-1 font-mono text-xs text-muted-foreground">{d.technique}</p>
+        </PreviewCard>
+      ))}
+
+      <PreviewCard title="Nima 1-bit 抖动" source="WebGL 蓝噪声管线" align="start">
+        <div className="grid gap-2">
+          {ditherLessons.map((l) => (
+            <div key={l.rule} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{l.rule}</p>
+              <p className="text-xs text-muted-foreground">{l.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-destructive">BLINK FIX：抖动网格必须固定在屏幕上，加每帧偏移会导致闪烁</p>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function ExperimentalPage() {
+  return (
+    <GalleryPage
+      id="experimental"
+      kicker="计算美学"
+      title="实验美学"
+      note="Retromorphism 仪器美学 / Cathode 终端美学 / Neobrutalism 粗野主义 / 空间 OS / 生成式 UI。和现有库完全不同的设计语言。"
+    >
+      <PreviewCard title="Retromorphism 四原则" source="UI 像设备不像纸张" align="start">
+        <div className="grid gap-2">
+          {retromorphismPrinciples.map((p) => (
+            <div key={p.name} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{p.name}</p>
+              <p className="text-xs text-muted-foreground">{p.principle}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{p.example}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">外壳浅色 + 屏幕深色——搞反了就是完全不同的语言</p>
+      </PreviewCard>
+
+      <PreviewCard title="Retromorphism 关键规则" source="17 条中的精华" align="start">
+        <div className="grid gap-2 text-sm">
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">规则 9：主色永远不是文字色</p>
+            <p className="text-xs text-muted-foreground">保持色相和饱和度，只降明度。测最深真实表面，不测白底</p>
+          </div>
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">规则 12：一个接缝一条线</p>
+            <p className="text-xs text-muted-foreground">另一条用 width: 0 取消，不是 border: none</p>
+          </div>
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">规则 17：太矮的盒子不能继承家族圆角</p>
+            <p className="text-xs text-muted-foreground">4px 高的条给 22px 圆角 → 浏览器压缩成 ~4px，两端溢出</p>
+          </div>
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="Cathode UI Token" source="终端美学 + AI 原生" align="start">
+        <div className="grid gap-2">
+          {cathodeTokens.map((t) => (
+            <div key={t.category} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{t.category}</p>
+              <p className="font-mono text-xs text-muted-foreground">{t.tokens}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">45 个组件 + MCP server + 机器可读 manifest + AI-enabled 组件</p>
+      </PreviewCard>
+
+      <PreviewCard title="Neobrutalism" source="新粗野主义" align="start">
+        <div className="grid gap-1">
+          {neubrutalismTraits.map((t) => (
+            <div key={t.trait} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="text-sm font-medium">{t.trait}</span>
+              <span className="text-xs text-muted-foreground">{t.detail}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">20+ 组件：Accordion / Alert / Button / Card / Dialog / Input / Tabs / Toast…</p>
+      </PreviewCard>
+
+      {spatialConcepts.map((s) => (
+        <PreviewCard key={s.name} title={s.name} source={s.source} align="start">
+          <p className="text-sm text-muted-foreground">{s.concept}</p>
+        </PreviewCard>
+      ))}
+
+      <PreviewCard title="生成式 UI" source="不是生成文本，是生成界面" align="start">
+        <div className="grid gap-2">
+          {generativeUIModels.map((m) => (
+            <div key={m.name} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{m.name} <span className="text-xs text-muted-foreground">{m.source}</span></p>
+              <p className="text-xs text-muted-foreground">{m.capability}</p>
+              <p className="font-mono text-xs text-muted-foreground">{m.score}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
