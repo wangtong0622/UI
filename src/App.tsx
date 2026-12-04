@@ -48,15 +48,17 @@ const pages = {
   "login-universe": lazy(() => import("@/gallery/login-universe").then((mod) => ({ default: mod.LoginUniversePage }))),
   chaos: lazy(() => import("@/gallery/chaos-page").then((mod) => ({ default: mod.ChaosPage }))),
   "data-art": lazy(() => import("@/gallery/data-art-page").then((mod) => ({ default: mod.DataArtPage }))),
+  kpi: lazy(() => import("@/gallery/kpi-page").then((mod) => ({ default: mod.KpiPage }))),
+  "chart-3d": lazy(() => import("@/gallery/chart3d-page").then((mod) => ({ default: mod.Chart3DPage }))),
 } as const
 type PageId = keyof typeof pages
 
 const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[PageId, string]> }> = [
   { name: "控件", icon: LayoutGridIcon, items: [["button", "按钮"], ["form", "表单"], ["card", "卡片"], ["overlay-nav", "浮层与导航"]] },
-  { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["dashboard", "大屏可视化"], ["data-art", "数据艺术"], ["chrome", "界面零件"]] },
+  { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["dashboard", "大屏可视化"], ["kpi", "KPI 卡片"], ["data-art", "数据艺术"], ["chrome", "界面零件"]] },
   { name: "登录", icon: LogInIcon, items: [["login", "登录"], ["login-universe", "登录三方向"]] },
   { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
-  { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"], ["three", "3D"], ["chaos", "混沌吸引子"], ["shader", "Shader 实验"], ["icons", "图标"]] },
+  { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"], ["three", "3D"], ["chaos", "混沌吸引子"], ["chart-3d", "3D 图表"], ["shader", "Shader 实验"], ["icons", "图标"]] },
   { name: "设计", icon: SparklesIcon, items: [["color-scheme", "配色方案"], ["selection-guide", "选型指南"], ["motion-spec", "动效规范"], ["design-spec", "设计规范"], ["brand-ref", "品牌参考"], ["brand-guide", "品牌指南"]] },
   { name: "计算美学", icon: SparklesIcon, items: [["gpu-canvas", "GPU 画布"], ["code-art", "代码艺术"], ["experimental", "实验美学"]] },
 ]
