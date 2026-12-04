@@ -1,38 +1,116 @@
 # 组件陈列 · UI 组件库
 
-一个中文 UI 组件画廊，用 Vite + React 19 + Tailwind CSS 4 + shadcn 构建。
+中文 UI 组件画廊，Vite + React 19 + Tailwind CSS 4 + shadcn 构建。
 
-## 内容
+**在线预览**：https://wangtong0622.github.io/UI/
 
-**402 个组件**，分 15 个页面：
+---
 
-- 控件：按钮、表单、卡片、浮层与导航
-- 数据：数据展示、图表、界面零件
-- 登录
-- 动效：文字、特效、光标、加载、滚动
-- 外观：背景光效、媒体
+## 内容规模
 
-**设计知识**，6 个页面 89 张卡片：
+**28 个页面，1,183 个可交互条目**
 
-- 配色方案：现成配色套件、中性色阶、强调色库、情绪配色
-- 选型指南：行业栈、行业反模式、通用误区
-- 动效规范：按性格的按压配方、时长五档、缓动 token、微交互
-- 设计规范：字号、圆角、token 分层、按钮契约、登录几何、slop 信号
-- 品牌参考：真实品牌的设计系统
-- 品牌指南：Logo 变体、色彩四通道、对比度矩阵、Itten 七对比
+| 分类 | 页面 | 数量 |
+|---|---|---|
+| 控件 | 按钮 / 表单 / 卡片 / 浮层与导航 | 67 + 40 + 56 + 25 |
+| 数据 | 数据展示 / 图表 / 大屏可视化 / 界面零件 | 87 + 49 + 12 + 60 |
+| 登录 | 登录 | 38 |
+| 动效 | 文字 / 特效 / 光标 / 加载 / 滚动 | 100 + 46 + 10 + 6 + 11 |
+| 外观 | 背景光效 / 媒体 / 3D / Shader 实验 / 图标 | 150 + 12 + 8 + 8 + 291 |
+| 设计 | 配色方案 / 选型指南 / 动效规范 / 设计规范 / 品牌参考 / 品牌指南 | 9 + 14 + 8 + 13 + 20 + 8 |
+| 计算美学 | GPU 画布 / 代码艺术 / 实验美学 | 9 + 8 + 18 |
 
-**计算美学**，3 个页面 24 张卡片：
+---
 
-- GPU 画布：WebGPU 无限画布、Agent 视图
-- 代码艺术：140 字符美学、1-bit 抖动
-- 实验美学：仪器美学、终端美学、粗野主义、生成式 UI
+## 三大板块
+
+### 组件（402 个登记组件）
+
+按用途分 13 类：button / form / text / card / overlay / nav / data / bg / fx / cursor / loader / media / scroll。
+
+组件通过文件头 front-matter 登记：
+
+```tsx
+/**
+ * @gallery button
+ * @label 按钮名
+ * @source 来源
+ */
+```
+
+`npm run gallery:sync` 扫描 `src/components` 生成目录，`npm run check:gallery` 校验完整性（未知分类、重复 label、缺默认导出、生成文件过期都会报错）。校验已接入 `npm run build` 和 git pre-commit hook。
+
+### 设计知识（72 张卡片）
+
+七轮调研的结构化结果，覆盖配色、选型、动效、规范、品牌五个维度：
+
+- **配色方案** — 6 套现成配色 + 5 套中性色阶（Cool Slate / True Neutral / Warm Stone / Sage / Lilac）+ 16 个强调色 + 5 种情绪配色
+- **选型指南** — 10 个行业栈 + 3 个行业反模式 + 5 条通用误区
+- **动效规范** — 3 种性格按压配方 + hover 状态 + 时长时间五档 + 5 个缓动 token + 环境动效 + 16 种微交互
+- **设计规范** — 五档字号 + 七级圆角 + 四层 token + 按钮契约 + 登录几何 + 20 个 slop 信号
+- **品牌参考** — 20 个真实品牌（Claude / OpenAI / Vercel / Stripe / Linear / Apple / Spotify / BMW…）
+- **品牌指南** — Logo 变体网格 + 色彩四通道 + 对比度矩阵 + Itten 七对比 + Delight 微交互
+
+### 计算美学（35 张卡片）
+
+- **GPU 画布** — WebGPU 无限画布、Agent 视图 JSON、6 种着色器效果
+- **代码艺术** — Dwitter 140 字符美学、Nima 1-bit 抖动管线
+- **实验美学** — Retromorphism 仪器美学（17 条规则）、Cathode 终端美学、Neobrutalism、空间 OS、生成式 UI、科幻 HUD、phoria2 业务 3D、d3→3D 映射
+
+---
+
+## 3D 与 Shader
+
+20 个实时图形场景：
+
+**3D（8 个，Three.js + React Three Fiber）**
+旋转立方体 / 环形结 / 3D 文字 / 粒子星球 / 3D 数据柱状图 / 3D 曲面 / 3D 地球 / 产品展示台
+
+**Shader 实验（8 个，手写 GLSL 片元着色器）**
+
+| 名称 | 技术内核 |
+|---|---|
+| 体积光束 | Beer-Lambert 衰减 + Henyey-Greenstein 相位函数 |
+| 星舰曲速 | exp(sin()) 42 步累积，向心拉伸隧道 |
+| 1-bit 抖动 | 标准 8×8 Bayer 有序抖动 |
+| SDF 梦想景 | Julia 集合折叠 32 步递归 |
+| 等离子网格 | 四波叠加 + 交点发光 |
+| 流体涡旋 | 三层颜料域扭曲 |
+| 放射性圆环 | 7 环极角门控 |
+| 频谱波形 | 8 条堆叠谐波 |
+
+**大屏可视化（12 个）**
+KPI 指标卡 / 环形仪表 / 数字翻牌 / 实时日志流 / 排行榜 / 热力日历 / 趋势折线 / 面积趋势 / 柱状对比 / 雷达图 / 构成条 / 综合看板
+
+**图标（291 个 Tabler 图标）**
+12 个分组，5 档尺寸，点击复制组件名。
+
+---
 
 ## 每张卡片
+
+所有卡片统一提供：
 
 - 浅色底 / 深色底切换
 - 复制用法
 - 复制源码
 - 全屏
+
+---
+
+## 性能设计
+
+1,183 个条目不可能同时挂载。采用三层降载：
+
+| 手段 | 做法 |
+|---|---|
+| **懒挂载** | IntersectionObserver，进视口 150px 才挂载，出 700px 才卸载（迟滞防抖） |
+| **挂载削峰** | 全局队列每 70ms 放行一个，同时存活 canvas 上限 8 个（浏览器 WebGL 上下文约 16 个上限） |
+| **像素预算** | 画布超过预算就压 DPR 而不是关效果——`min(devicePixelRatio, sqrt(budget / 面积), 1.5)` |
+
+着色器本身不做任何简化：42 步累积、32 步递归、8×8 Bayer 矩阵全部保留，只降采样。
+
+---
 
 ## 快速开始
 
@@ -49,20 +127,6 @@ npm run dev
 npm run build
 ```
 
-## 组件登记
-
-组件通过文件头的 front-matter 登记：
-
-```tsx
-/**
- * @gallery button
- * @label 按钮名
- * @source 来源
- */
-```
-
-`npm run gallery:sync` 扫描 `src/components` 生成目录，`npm run check:gallery` 校验登记完整性。校验已接入 `npm run build` 和 git pre-commit hook。
-
 ## 技术栈
 
 | | |
@@ -72,22 +136,35 @@ npm run build
 | 样式 | Tailwind CSS 4 |
 | 组件 | shadcn/ui + Base UI |
 | 动画 | Motion |
-| 图表 | Nivo / Unovis / Chart.js / AntV G2 / Observable Plot |
+| 3D | Three.js 0.187 + React Three Fiber 9.8 + drei 10.7 |
+| 图表 | Nivo / Unovis / Chart.js / AntV G2 / Observable Plot / Recharts / ECharts |
+| 图标 | Tabler Icons / Lucide / Radix Icons / HugeIcons |
+| 代码高亮 | Shiki |
 
 ## 目录
 
 ```
 src/
-  components/         402 个组件
-    harvest/          Motiq 等第三方接入
-    motiq/
+  components/         402 个登记组件
+    harvest/          第三方库接入（Aceternity / Motion Primitives / Kokonut / Cult / Smooth / Fancy / Eldora …）
+    motiq/            73 个产品级交互组件
     ui/               shadcn 基础组件
   gallery/
     pages/            15 个组件页
-    design-pages.tsx  9 个设计知识页
-    design-knowledge.ts  结构化调研数据
-    frame.tsx         卡片基座
-    card-actions.tsx  操作栏
+    design-pages.tsx  6 个设计知识页（72 卡）
+    design-knowledge.ts  七轮调研结构化数据
+    icons-page.tsx    图标页（291 个）
+    three-page.tsx    3D 页（8 个场景）
+    shader-page.tsx   Shader 页（8 个着色器）
+    dashboard-page.tsx 大屏页（12 个组件）
+    frame.tsx         卡片基座 + 页面骨架
+    card-actions.tsx  操作栏（浅深底 / 复制 / 全屏）
+  lib/
+    motiq.ts          Motiq 共享原语
 scripts/
-  gallery-sync.mjs    登记校验
+  gallery-sync.mjs    组件登记校验
 ```
+
+## 许可
+
+第三方组件遵循各自原始许可（见各组件的 `@source` 标注）。本项目自身代码 MIT。
