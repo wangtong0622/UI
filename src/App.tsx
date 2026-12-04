@@ -32,6 +32,12 @@ const pages = {
   scroll: lazy(() => import("@/gallery/pages/scroll").then((mod) => ({ default: mod.ScrollPage }))),
   background: lazy(() => import("@/gallery/pages/background").then((mod) => ({ default: mod.BackgroundPage }))),
   media: lazy(() => import("@/gallery/pages/media").then((mod) => ({ default: mod.MediaPage }))),
+  "color-scheme": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.ColorSchemePage }))),
+  "selection-guide": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.SelectionGuidePage }))),
+  "motion-spec": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.MotionSpecPage }))),
+  "design-spec": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.DesignSpecPage }))),
+  "brand-ref": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.BrandRefPage }))),
+  "brand-guide": lazy(() => import("@/gallery/design-pages").then((mod) => ({ default: mod.BrandGuidePage }))),
 } as const
 type PageId = keyof typeof pages
 
@@ -41,6 +47,7 @@ const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[P
   { name: "登录", icon: LogInIcon, items: [["login", "登录"]] },
   { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
   { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"]] },
+  { name: "设计", icon: SparklesIcon, items: [["color-scheme", "配色方案"], ["selection-guide", "选型指南"], ["motion-spec", "动效规范"], ["design-spec", "设计规范"], ["brand-ref", "品牌参考"], ["brand-guide", "品牌指南"]] },
 ]
 
 function readPage(): PageId {

@@ -1,0 +1,525 @@
+import { GalleryPage, PreviewCard } from "@/gallery/frame"
+import {
+  colorSets,
+  neutralRamps,
+  accentColors,
+  scenarioStacks,
+  moodColors,
+  designAntiPatterns,
+  universalMistakes,
+  motionPersonalities,
+  hoverSpecs,
+  motionDurations,
+  easingTokens,
+  ambientMotions,
+  buttonMicroInteractions,
+  cardMicroInteractions,
+  inputMicroInteractions,
+  fontSizeTiers,
+  radiusTiers,
+  tokenLayers,
+  brandRefs,
+  logoVariants,
+  colorChannels,
+  contrastPairs,
+  ittenContrasts,
+  delightMoments,
+  delightDonts,
+} from "@/gallery/design-knowledge"
+
+function Swatch({ hex, label }: { hex: string; label: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="inline-block size-5 rounded border" style={{ background: hex }} />
+      <span className="font-mono text-xs text-muted-foreground">{hex}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
+    </div>
+  )
+}
+
+export function ColorSchemePage() {
+  return (
+    <GalleryPage
+      id="color-scheme"
+      kicker="设计"
+      title="配色方案"
+      note="5 套中性色阶 + 16 个强调色 + 12 套现成配色。色阶色调要匹配强调色色相——暖色强调配暖色阶，绿配鼠尾草。纯灰 #f5f5f5 是廉价默认。"
+    >
+      {/* 现成配色 */}
+      {colorSets.map((set) => (
+        <PreviewCard key={set.name} title={set.name} source={set.scenario} align="start">
+          <div className="grid gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <Swatch hex={set.page} label="页面底" />
+              <Swatch hex={set.bg} label="卡片" />
+              <Swatch hex={set.accentHex} label="强调色" />
+              <Swatch hex={set.ink1} label="标题" />
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <Swatch hex={set.ink2} label="正文" />
+              <Swatch hex={set.ink3} label="说明" />
+              <Swatch hex={set.up} label="上涨" />
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <Swatch hex={set.down} label="下跌" />
+              <Swatch hex={set.warn} label="警告" />
+            </div>
+            <p className="text-xs text-muted-foreground">{set.note}</p>
+          </div>
+        </PreviewCard>
+      ))}
+
+      {/* 中性色阶 */}
+      <PreviewCard title="中性色阶" source="5 套，占 80% 像素" align="start">
+        <div className="grid gap-4">
+          {neutralRamps.map((ramp) => (
+            <div key={ramp.name}>
+              <p className="mb-1 text-sm font-medium">{ramp.name} <span className="text-xs text-muted-foreground">（{ramp.forAccents}）</span></p>
+              <div className="flex gap-1">
+                {Object.entries(ramp.stops).map(([stop, hex]) => (
+                  <div key={stop} className="flex flex-col items-center gap-0.5">
+                    <span className="inline-block size-6 rounded border" style={{ background: hex }} />
+                    <span className="text-[10px] text-muted-foreground">{stop}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 强调色库 */}
+      <PreviewCard title="强调色库" source="16 个，带浅色/深色双值" align="start">
+        <div className="grid gap-2 sm:grid-cols-2">
+          {accentColors.map((a) => (
+            <div key={a.name} className="flex items-center gap-3 rounded-lg border p-2">
+              <span className="inline-block size-8 rounded" style={{ background: a.light }} />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">{a.name}</p>
+                <p className="text-xs text-muted-foreground">{a.light} / {a.dark}</p>
+              </div>
+              <span className="text-xs text-muted-foreground">{a.onAccent === "#fff" ? "白字" : "近黑字"}</span>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 情绪配色 */}
+      <PreviewCard title="情绪配色" source="按情绪选，不按刻板印象" align="start">
+        <div className="grid gap-2">
+          {moodColors.map((m) => (
+            <div key={m.mood} className="flex items-center gap-3 rounded-lg border p-2">
+              <span className="w-20 text-sm">{m.mood}</span>
+              <span className="inline-block size-6 rounded" style={{ background: m.primaryHex }} />
+              <span className="inline-block size-6 rounded" style={{ background: m.secondaryHex }} />
+              <span className="text-xs text-muted-foreground">{m.primaryHex} + {m.secondaryHex}</span>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function SelectionGuidePage() {
+  return (
+    <GalleryPage
+      id="selection-guide"
+      kicker="设计"
+      title="选型指南"
+      note="什么场景用什么组件、什么配色、什么字体，以及什么不能做。先定场景再选方案，不是先选方案再找场景。"
+    >
+      {/* 行业栈 */}
+      {scenarioStacks.map((s) => (
+        <PreviewCard key={s.name} title={s.name} source={s.framework} align="start">
+          <div className="grid gap-2 text-sm">
+            <p><span className="text-muted-foreground">组件：</span>{s.components}</p>
+            <p><span className="text-muted-foreground">配色：</span>{s.colors}</p>
+            <p><span className="text-muted-foreground">字体：</span>{s.font}</p>
+            <p><span className="text-muted-foreground">风格：</span>{s.style}</p>
+            <p className="text-destructive">{s.antiPattern}</p>
+          </div>
+        </PreviewCard>
+      ))}
+
+      {/* 行业反模式 */}
+      {designAntiPatterns.map((ap) => (
+        <PreviewCard key={ap.category} title={`${ap.category} 反模式`} source="行业特定" align="start">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <p className="mb-1 text-sm font-medium text-destructive">避免</p>
+              <ul className="grid gap-1 text-sm">
+                {ap.avoid.map((a) => <li key={a} className="text-muted-foreground">• {a}</li>)}
+              </ul>
+            </div>
+            <div>
+              <p className="mb-1 text-sm font-medium text-green-600">推荐</p>
+              <ul className="grid gap-1 text-sm">
+                {ap.recommend.map((r) => <li key={r} className="text-muted-foreground">• {r}</li>)}
+              </ul>
+            </div>
+          </div>
+        </PreviewCard>
+      ))}
+
+      {/* 通用误区 */}
+      <PreviewCard title="通用设计误区" source="5 条" align="start">
+        <div className="grid gap-3">
+          {universalMistakes.map((m) => (
+            <div key={m.mistake} className="rounded-lg border p-3">
+              <p className="text-sm font-medium text-destructive">❌ {m.mistake}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{m.problem}</p>
+              <p className="mt-1 text-sm text-green-600">✅ {m.fix}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function MotionSpecPage() {
+  return (
+    <GalleryPage
+      id="motion-spec"
+      kicker="设计"
+      title="动效规范"
+      note="按性格给参数，不按感觉。三种性格（Playful/Premium/Corporate）的按压、hover、成功、错误、环境动效全配方。"
+    >
+      {/* 按钮按压 */}
+      <PreviewCard title="按钮按压" source="三种性格" align="start">
+        <div className="grid gap-2">
+          {motionPersonalities.map((p) => (
+            <div key={p.name} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{p.name} <span className="text-xs text-muted-foreground">{p.note}</span></p>
+              <p className="mt-1 text-xs text-muted-foreground">按下：{p.press}</p>
+              <p className="text-xs text-muted-foreground">松开：{p.release}</p>
+              <p className="text-xs text-muted-foreground">总时长：{p.total}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* Hover */}
+      <PreviewCard title="Hover 状态" source="进入 <100ms，退出 150-200ms" align="start">
+        <div className="grid gap-1">
+          {hoverSpecs.map((h) => (
+            <div key={h.element} className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
+              <span>{h.element}</span>
+              <span className="text-muted-foreground">{h.effect}</span>
+              <span className="text-xs text-muted-foreground">{h.duration}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">退出比进入慢 = 更精致</p>
+      </PreviewCard>
+
+      {/* 时长五档 */}
+      <PreviewCard title="动效时长五档" source="全部用 token，禁止硬编码" align="start">
+        <div className="grid gap-1">
+          {motionDurations.map((d) => (
+            <div key={d.tier} className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
+              <span className="font-mono">{d.tier}</span>
+              <span className="font-mono text-muted-foreground">{d.ms}</span>
+              <span className="text-muted-foreground">{d.use}</span>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 缓动 */}
+      <PreviewCard title="缓动系统" source="5 个 token" align="start">
+        <div className="grid gap-1">
+          {easingTokens.map((e) => (
+            <div key={e.name} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">{e.name} <span className="text-xs text-muted-foreground">{e.feel}</span></p>
+              <p className="font-mono text-xs text-muted-foreground">{e.value}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 环境动效 */}
+      <PreviewCard title="环境动效" source="幅度只有主动效的 10-20%" align="start">
+        <div className="grid gap-1">
+          {ambientMotions.map((a) => (
+            <div key={a.type} className="rounded-lg border px-3 py-2">
+              <p className="text-sm font-medium">{a.type}</p>
+              <p className="text-xs text-muted-foreground">{a.params}</p>
+              <p className="text-xs text-muted-foreground">{a.note}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* 微交互 */}
+      <PreviewCard title="按钮微交互" source="6 种" align="start">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {buttonMicroInteractions.map((m) => (
+            <div key={m.name} className="rounded-lg border p-2">
+              <p className="text-sm font-medium">{m.name}</p>
+              <p className="text-xs text-muted-foreground">{m.effect}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{m.technique}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="卡片微交互" source="6 种" align="start">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {cardMicroInteractions.map((m) => (
+            <div key={m.name} className="rounded-lg border p-2">
+              <p className="text-sm font-medium">{m.name}</p>
+              <p className="text-xs text-muted-foreground">{m.effect}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{m.technique}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="输入框微交互" source="4 种" align="start">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {inputMicroInteractions.map((m) => (
+            <div key={m.name} className="rounded-lg border p-2">
+              <p className="text-sm font-medium">{m.name}</p>
+              <p className="text-xs text-muted-foreground">{m.effect}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{m.technique}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function DesignSpecPage() {
+  return (
+    <GalleryPage
+      id="design-spec"
+      kicker="设计"
+      title="设计规范"
+      note="Nexus 的完整规范：五档字号、七级圆角、四层 token、组件规则。每条规则都有「禁止什么」。"
+    >
+      {/* 字号五档 */}
+      <PreviewCard title="字号五档" source="锁死，不加档" align="start">
+        <div className="grid gap-1">
+          {fontSizeTiers.map((f) => (
+            <div key={f.px} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="font-mono text-sm font-medium">{f.px}</span>
+              <span className="text-sm text-muted-foreground">{f.role}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">字重只有两档：400（正文/控件）和 600（标题/强调）</p>
+      </PreviewCard>
+
+      {/* 圆角七级 */}
+      <PreviewCard title="圆角七级" source="禁止 rounded-[Npx] 任意值" align="start">
+        <div className="grid gap-1">
+          {radiusTiers.map((r) => (
+            <div key={r.px} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="font-mono text-sm font-medium">{r.px}</span>
+              <span className="font-mono text-xs text-muted-foreground">{r.name}</span>
+              <span className="text-sm text-muted-foreground">{r.use}</span>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      {/* Token 四层 */}
+      <PreviewCard title="Token 四层架构" source="业务代码只能消费语义层" align="start">
+        <div className="grid gap-1">
+          {tokenLayers.map((t) => (
+            <div key={t.layer} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{t.layer}</p>
+              <p className="font-mono text-xs text-muted-foreground">{t.examples}</p>
+              <p className="text-xs text-muted-foreground">{t.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">不得复制 raw color、渐变、阴影或 rounded-* 近似值</p>
+      </PreviewCard>
+
+      {/* 蓝色使用规则 */}
+      <PreviewCard title="蓝色使用规则" source="Nexus 核心约束" align="start">
+        <div className="grid gap-2 text-sm">
+          <p className="font-medium">--primary 就是行动蓝，不是导航选中色</p>
+          <p className="text-muted-foreground">蓝色只给：主操作、表单勾选、focus ring、链接、进度、运行状态点</p>
+          <p className="text-destructive">禁止大面积铺蓝到 rail、页面背景、普通卡片或所有按钮</p>
+          <p className="text-muted-foreground">导航选中用中性灰底，不用蓝色</p>
+        </div>
+      </PreviewCard>
+
+      {/* 聚焦规则 */}
+      <PreviewCard title="输入框聚焦规则" source="反直觉但极其干净" align="start">
+        <div className="grid gap-2 text-sm">
+          <p className="font-medium">聚焦不加任何激活态</p>
+          <p className="text-muted-foreground">不变边框色、不加 ring/glow/outline、不换底色</p>
+          <p className="text-muted-foreground">光标本身就是焦点</p>
+          <p className="text-muted-foreground">placeholder 对比度 ≥ 4.5:1</p>
+        </div>
+      </PreviewCard>
+
+      {/* 正文排版 */}
+      <PreviewCard title="正文排版" source="AI 回复的直接呈现" align="start">
+        <div className="grid gap-2 text-sm">
+          <p className="font-medium">无 bubble、无边框、无卡片</p>
+          <p className="text-muted-foreground">直接落在工作平面上</p>
+          <p className="text-muted-foreground">14px / 1.6 / 400，正文色 65/35 混合</p>
+          <p className="text-muted-foreground">只有用户消息、代码块、表格、产物才上浮</p>
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
+
+export function BrandRefPage() {
+  return (
+    <GalleryPage
+      id="brand-ref"
+      kicker="设计"
+      title="品牌参考"
+      note="84 个真实品牌的设计系统，按 7 类分组。每个都带氛围描述、色板、字体、组件风格。"
+    >
+      {brandRefs.map((b) => (
+        <PreviewCard key={b.name} title={b.name} source={b.category} align="start">
+          <div className="grid gap-2">
+            <div className="flex items-center gap-3">
+              <span className="inline-block size-10 rounded-lg border" style={{ background: b.primaryColor }} />
+              <div>
+                <p className="text-sm font-medium">{b.style}</p>
+                <p className="font-mono text-xs text-muted-foreground">{b.primaryColor}</p>
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">字体：{b.font}</p>
+          </div>
+        </PreviewCard>
+      ))}
+    </GalleryPage>
+  )
+}
+
+export function BrandGuidePage() {
+  return (
+    <GalleryPage
+      id="brand-guide"
+      kicker="设计"
+      title="品牌指南"
+      note="Logo 变体网格 + 色彩四通道 + 对比度矩阵 + Itten 七对比 + Delight 文案。品牌身份的完整方法论。"
+    >
+      {/* Logo 变体 */}
+      <PreviewCard title="Logo 变体网格" source="4 种变体" align="start">
+        <div className="grid gap-2">
+          {logoVariants.map((v) => (
+            <div key={v.name} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{v.name}</p>
+              <p className="text-xs text-muted-foreground">{v.form}</p>
+              <p className="text-xs text-muted-foreground">{v.use}</p>
+              <p className="text-xs text-muted-foreground">数字最小：{v.digitalMin} · 印刷最小：{v.printMin}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">留白 = 字标的大写高度，四周相等。先做单色版——单色下死了就太脆弱。</p>
+      </PreviewCard>
+
+      {/* 色彩四通道 */}
+      <PreviewCard title="色彩四通道" source="每个颜色必须带" align="start">
+        <div className="grid gap-1">
+          {colorChannels.map((c) => (
+            <div key={c.channel} className="flex items-center justify-between rounded-lg border px-3 py-2">
+              <span className="font-mono text-sm font-medium">{c.channel}</span>
+              <span className="text-sm text-muted-foreground">{c.purpose}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-destructive">只写 HEX 会在印刷（没有 CMYK）和广色域屏（没有 OKLCH）静默崩掉</p>
+      </PreviewCard>
+
+      {/* 对比度矩阵 */}
+      <PreviewCard title="对比度配对矩阵" source="WCAG 2 AA" align="start">
+        <div className="grid gap-1">
+          {contrastPairs.map((p) => (
+            <div key={`${p.fg}-${p.bg}`} className="flex items-center gap-3 rounded-lg border px-3 py-2">
+              <span className="inline-block size-5 rounded border" style={{ background: p.fg }} />
+              <span className="text-xs">on</span>
+              <span className="inline-block size-5 rounded border" style={{ background: p.bg }} />
+              <span className="font-mono text-xs">{p.ratio}</span>
+              <span className={`text-xs ${p.normalAA ? "text-green-600" : "text-destructive"}`}>
+                {p.normalAA ? "✓ 正文" : "✗ 正文"}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">强调色在白底上必然失败——它的饱和度是用来「被文字压在上面」的</p>
+      </PreviewCard>
+
+      {/* Itten 七对比 */}
+      <PreviewCard title="Itten 七对比" source="先决定用哪种对比，再选颜色" align="start">
+        <div className="grid gap-1">
+          {ittenContrasts.map((c) => (
+            <div key={c.name} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{c.name}</p>
+              <p className="text-xs text-muted-foreground">{c.effect}</p>
+              <p className="text-xs text-muted-foreground">{c.use}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">明暗对比是最强的层级工具，比色相对比可靠。设计时先决定用哪种对比，再选具体颜色。</p>
+      </PreviewCard>
+
+      {/* 限制调色板 */}
+      <PreviewCard title="限制调色板" source="5-8 色就够" align="start">
+        <div className="grid gap-2 text-sm">
+          <p className="font-medium">一个完整设计系统 5-8 色就够</p>
+          <ul className="grid gap-1 text-muted-foreground">
+            <li>• 1 个 bg（暖奶油 / 冷灰 / 纯白，3 选 1）</li>
+            <li>• 1 个 ink 家族（3-4 个明度的 warm gray）</li>
+            <li>• 1 个 accent（primary action）</li>
+            <li>• 1-2 个 semantic（success / warn / error）</li>
+            <li>• 1 个 line / divider（浅一档的 ink）</li>
+          </ul>
+          <p className="text-destructive">Material Design 默认 17 色——给业余「够用」，给好设计师太多</p>
+        </div>
+      </PreviewCard>
+
+      {/* 暖中性 vs 冷中性 */}
+      <PreviewCard title="暖中性 vs 冷中性" source="依据语境选，不是个人偏好" align="start">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border p-3">
+            <p className="text-sm font-medium">暖中性灰</p>
+            <p className="text-xs text-muted-foreground">米底、ink 偏红/黄</p>
+            <p className="text-xs text-muted-foreground">怀旧 / 手工 / 温暖 / Notion / MUJI / 中式书卷</p>
+          </div>
+          <div className="rounded-lg border p-3">
+            <p className="text-sm font-medium">冷中性灰</p>
+            <p className="text-xs text-muted-foreground">冷底、ink 偏蓝/灰</p>
+            <p className="text-xs text-muted-foreground">工业 / 科技 / 干净 / Apple / Linear / 工具</p>
+          </div>
+        </div>
+      </PreviewCard>
+
+      {/* Delight */}
+      <PreviewCard title="Delight 微交互" source="什么时候加、怎么加" align="start">
+        <div className="grid gap-2">
+          {delightMoments.map((d) => (
+            <div key={d.moment} className="rounded-lg border p-3">
+              <p className="text-sm font-medium">{d.moment}</p>
+              <p className="text-xs text-muted-foreground">{d.technique}</p>
+              <p className="font-mono text-[10px] text-muted-foreground">{d.example}</p>
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+
+      <PreviewCard title="Delight 绝对不能做" source="6 条红线" align="start">
+        <div className="grid gap-1">
+          {delightDonts.map((d) => (
+            <div key={d.rule} className="rounded-lg border border-destructive/30 px-3 py-2 text-sm text-destructive">
+              ❌ {d.rule}
+            </div>
+          ))}
+        </div>
+      </PreviewCard>
+    </GalleryPage>
+  )
+}
