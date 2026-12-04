@@ -32,8 +32,9 @@ jobs:
           GITHUB_PAGES: "true"
         run: npm run build
 
-      - uses: actions/configure-pages@v5
-
+      # 不加 configure-pages：它要求仓库设置里已启用 Pages，
+      # 没启用时会直接失败，把整个部署卡死。
+      # upload + deploy 两步自己就能工作。
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
