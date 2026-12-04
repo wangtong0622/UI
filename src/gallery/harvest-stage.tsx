@@ -110,20 +110,36 @@ function Fit({ children }: { children: ReactNode }) {
 const mountQueue: Array<() => void> = []
 let draining = false
 
+// 全局同时存活的 canvas / WebGL 组件上限。
+// 浏览器一般只允许 ~16 个 WebGL 上下文，超了最早的那个会被杀掉（画面变空白）。
+// 留余量取 8，剩下的排队等前面的卸载。
+const MAX_ACTIVE = 8
+let activeCount = 0
+
 function enqueueMount(fn: () => void) {
   mountQueue.push(fn)
   if (draining) return
   draining = true
   const step = () => {
+    if (activeCount >= MAX_ACTIVE) {
+      // 满了就等下一轮，让已挂载的先渲染完
+      window.setTimeout(step, 120)
+      return
+    }
     const next = mountQueue.shift()
     if (next) {
+      activeCount += 1
       next()
-      window.setTimeout(step, 50)
+      window.setTimeout(step, 70)
     } else {
       draining = false
     }
   }
-  window.setTimeout(step, 50)
+  window.setTimeout(step, 70)
+}
+
+function releaseMount() {
+  activeCount = Math.max(0, activeCount - 1)
 }
 
 function LazyMount({ id, children }: { id: string; children: ReactNode }) {
@@ -145,16 +161,19 @@ function LazyMount({ id, children }: { id: string; children: ReactNode }) {
           enqueueMount(() => setShow(true))
         }
       },
-      { rootMargin: "400px" },
+      { rootMargin: "150px" },
     )
     const unmountIO = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
           queued = false
-          setShow(false)
+          setShow((prev) => {
+            if (prev) releaseMount()
+            return false
+          })
         }
       },
-      { rootMargin: "1400px" },
+      { rootMargin: "700px" },
     )
     mountIO.observe(node)
     unmountIO.observe(node)

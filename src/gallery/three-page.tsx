@@ -26,7 +26,7 @@ function LazyCanvas({ children, camera, height = "h-64" }: { children: React.Rea
         <Canvas
           camera={camera ?? { position: [3, 3, 3], fov: 45 }}
           gl={{ antialias: true, alpha: true }}
-          dpr={[1, 1.5]}
+          dpr={[1, 1]}
         >
           <ambientLight intensity={0.5} />
           <directionalLight position={[5, 6, 4]} intensity={1.4} />

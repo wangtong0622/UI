@@ -342,10 +342,14 @@ export const DitherShader: React.FC<DitherShaderProps> = ({
     const processImage = (img: HTMLImageElement) => {
       if (isCancelled) return;
 
-      const dpr =
-        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
       const displayWidth = dimensions.width;
       const displayHeight = dimensions.height;
+      // 抖动是逐像素处理的：DPR 2 就翻 4 倍计算量，必须夹住。
+      const dpr = Math.min(
+        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
+        2,
+        Math.sqrt(2_000_000 / Math.max(1, displayWidth * displayHeight)),
+      );
 
       canvas.width = Math.floor(displayWidth * dpr);
       canvas.height = Math.floor(displayHeight * dpr);
