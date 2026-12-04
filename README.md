@@ -37,16 +37,16 @@
 ## 快速开始
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
-打开 `http://127.0.0.1:5199`。
+打开终端打印的本地地址。
 
 ## 构建
 
 ```bash
-pnpm build
+npm run build
 ```
 
 ## 组件登记
@@ -61,7 +61,7 @@ pnpm build
  */
 ```
 
-`pnpm gallery:sync` 扫描 `src/components` 生成目录，`pnpm gallery:check` 校验登记完整性。校验已接入 `pnpm build` 和 git pre-commit hook。
+`npm run gallery:sync` 扫描 `src/components` 生成目录，`npm run check:gallery` 校验登记完整性。校验已接入 `npm run build` 和 git pre-commit hook。
 
 ## 技术栈
 
