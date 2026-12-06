@@ -10,7 +10,7 @@ interface MacScreenProps {
 }
 
 export function MacScreen({
-  gifUrl = "https://media.giphy.com/media/sIIhZliB2McAo/giphy.gif",
+  gifUrl = "/ph/photo-3.svg",
   alt = "Screen content",
 }: MacScreenProps) {
   return (

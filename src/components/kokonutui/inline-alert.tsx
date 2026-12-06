@@ -1,3 +1,8 @@
+/**
+ * @gallery overlay
+ * @label 内联提示
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

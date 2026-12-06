@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 环形文字
+ * @source React Bits
+ */
 'use client';
 
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';

@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 苹果活动卡片
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

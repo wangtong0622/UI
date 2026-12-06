@@ -1,3 +1,8 @@
+/**
+ * @gallery overlay
+ * @label 状态岛
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

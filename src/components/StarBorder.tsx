@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 星边框
+ * @source React Bits
+ */
 'use client';
 
 import React, { useEffect, useRef } from 'react';

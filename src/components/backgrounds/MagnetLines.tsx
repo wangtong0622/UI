@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 磁吸线条
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';

@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 垂直切割揭示
+ * @source Fancy
+ */
 import { motion, type AnimationOptions } from "motion/react"
 import {
   forwardRef,

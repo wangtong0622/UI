@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 雷达
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, type HTMLAttributes } from 'react';

@@ -31,7 +31,7 @@ export interface RainGlassBackgroundProps {
 }
 
 const DEFAULT_SRC =
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=80&auto=format&fit=crop";
+  "/ph/photo-2.svg";
 
 // The drop map is drawn at three quarter size, the fog map at half.
 const WATER_SCALE = 0.75;

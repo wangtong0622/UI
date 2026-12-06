@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 色度网格
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 
@@ -72,37 +77,37 @@ const THEMES: Record<'dark' | 'light', Record<string, string>> = {
 
 const DEFAULT_ITEMS: ChromaItem[] = [
   {
-    image: 'https://images.unsplash.com/photo-1514519334989-3d5c8b1a9f91?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-2.svg',
     title: 'Golden Hour',
     subtitle: 'Sky study',
     accent: '#ff8a4c'
   },
   {
-    image: 'https://images.unsplash.com/photo-1520930528075-4ea5ead759f5?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-3.svg',
     title: 'Steel Arches',
     subtitle: 'Sculpture',
     accent: '#ff5a36'
   },
   {
-    image: 'https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-4.svg',
     title: 'Black Beach',
     subtitle: 'Landscape',
     accent: '#a98bff'
   },
   {
-    image: 'https://images.unsplash.com/photo-1524400968894-6e997a66e03f?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-5.svg',
     title: 'Cloud Front',
     subtitle: 'Weather',
     accent: '#ffb27a'
   },
   {
-    image: 'https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-6.svg',
     title: 'Pink Drift',
     subtitle: 'Sky study',
     accent: '#ff7eb6'
   },
   {
-    image: 'https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?w=800&q=80&auto=format&fit=crop',
+    image: '/ph/photo-1.svg',
     title: 'Cumulus',
     subtitle: 'Weather',
     accent: '#7cc4ff'

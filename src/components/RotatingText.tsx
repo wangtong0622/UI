@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 旋转文字
+ * @source React Bits
+ */
 'use client';
 
 import React, {

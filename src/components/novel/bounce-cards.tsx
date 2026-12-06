@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 弹跳
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 

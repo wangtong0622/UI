@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 闪光文字
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef } from 'react';

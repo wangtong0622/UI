@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 文件夹卡片
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 

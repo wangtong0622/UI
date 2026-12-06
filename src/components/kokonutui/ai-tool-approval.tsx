@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label AI工具审批
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

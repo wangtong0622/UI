@@ -1,3 +1,8 @@
+/**
+ * @gallery button
+ * @label 滑动文字按钮
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

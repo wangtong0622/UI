@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label Lightfall
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';

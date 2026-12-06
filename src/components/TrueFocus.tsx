@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 真焦点
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type FC } from 'react';

@@ -6,7 +6,7 @@ import { castAnimals, castPeople } from "./cast";
  * Original registry and URLs are kept in docs/contributing/media-provenance/.
  * Request rendered dimensions with `?tr=w-640,f-auto`.
  */
-const BASE = "https://ik.imagekit.io/16u211libb/smoothui/scenes";
+const BASE = "/ph/photo-2.svg";
 
 export interface Scene {
   /** Descriptive, and usable verbatim as alt text. */
@@ -140,7 +140,7 @@ export const scenes: Scene[] = approvedAbstracts;
  * face — holographic foil above all. The artwork carries the whole card, so a
  * demo needs no fake name, HP or rarity block built around it.
  */
-const CARD_BASE = "https://ik.imagekit.io/16u211libb/smoothui/cards";
+const CARD_BASE = "/ph/photo-3.svg";
 
 export const cards: Scene[] = [
   {
@@ -158,7 +158,7 @@ export const landscapes: Scene[] = [
     alt: "Black-sand volcanic coast with low cliffs and foaming surf in warm late-afternoon light",
     id: "volcanic-coast",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/volcanic-coast.webp",
+    src: "/ph/photo-4.svg",
     title: "Volcanic coast",
     tone: "dark",
   },
@@ -166,7 +166,7 @@ export const landscapes: Scene[] = [
     alt: "Wind-shaped terracotta dunes in warm late-afternoon light under a pale blue sky",
     id: "terracotta-dunes",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/terracotta-dunes.webp",
+    src: "/ph/photo-5.svg",
     title: "Terracotta dunes",
     tone: "dark",
   },
@@ -174,7 +174,7 @@ export const landscapes: Scene[] = [
     alt: "Rice terraces in muted olive and warm gold light under a pale blue sky",
     id: "emerald-terraces",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/emerald-terraces.webp",
+    src: "/ph/photo-6.svg",
     title: "Emerald terraces",
     tone: "light",
   },
@@ -182,7 +182,7 @@ export const landscapes: Scene[] = [
     alt: "Pale icebergs in a calm lagoon, with snowy mountains in warm late light",
     id: "glacial-lagoon",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/glacial-lagoon.webp",
+    src: "/ph/photo-1.svg",
     title: "Glacial lagoon",
     tone: "light",
   },
@@ -190,7 +190,7 @@ export const landscapes: Scene[] = [
     alt: "Sandstone canyon and a dusty blue-green river in warm late-afternoon light",
     id: "turquoise-canyon",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/turquoise-canyon.webp",
+    src: "/ph/photo-2.svg",
     title: "Turquoise canyon",
     tone: "light",
   },
@@ -198,7 +198,7 @@ export const landscapes: Scene[] = [
     alt: "Alpine peaks in warm late light above a muted grass valley and a pale blue sky",
     id: "alpine-dawn",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/alpine-dawn.webp",
+    src: "/ph/photo-3.svg",
     title: "Alpine dawn",
     tone: "light",
   },
@@ -206,7 +206,7 @@ export const landscapes: Scene[] = [
     alt: "Rocky cove with warm sandstone cliffs and a calm dusty-blue sea",
     id: "tidal-cove",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/tidal-cove.webp",
+    src: "/ph/photo-4.svg",
     title: "Tidal cove",
     tone: "light",
   },
@@ -214,7 +214,7 @@ export const landscapes: Scene[] = [
     alt: "Evergreen forest with warm sunbeams, muted moss and a pale sky between the trunks",
     id: "emerald-forest",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/landscapes-v2/emerald-forest.webp",
+    src: "/ph/photo-5.svg",
     title: "Emerald forest",
     tone: "dark",
   },
@@ -225,7 +225,7 @@ export const events: Scene[] = [
     alt: "Generated outdoor cinema in a garden at dusk, with a glowing screen, rows of chairs and string lights",
     id: "open-air-cinema",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/events/open-air-cinema.webp",
+    src: "/ph/photo-6.svg",
     title: "Open-Air Cinema",
     tone: "dark",
   },
@@ -233,7 +233,7 @@ export const events: Scene[] = [
     alt: "Generated surfers carrying boards toward ocean waves under a peach sunrise",
     id: "dawn-patrol",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/events/dawn-patrol.webp",
+    src: "/ph/photo-1.svg",
     title: "Dawn Patrol",
     tone: "light",
   },
@@ -241,7 +241,7 @@ export const events: Scene[] = [
     alt: "Generated candlelit supper gathering around a long table in a courtyard",
     id: "supper-club",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/events/supper-club.webp",
+    src: "/ph/photo-2.svg",
     title: "Supper Club",
     tone: "dark",
   },
@@ -249,7 +249,7 @@ export const events: Scene[] = [
     alt: "Generated group practicing yoga on a terrace overlooking the sea at sunrise",
     id: "sunrise-yoga",
     kind: "photo",
-    src: "https://ik.imagekit.io/16u211libb/smoothui/events/sunrise-yoga.webp",
+    src: "/ph/photo-3.svg",
     title: "Sunrise Yoga",
     tone: "dark",
   },

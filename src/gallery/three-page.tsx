@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, Suspense, useMemo } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { OrbitControls, Environment, ContactShadows, Float, Text } from "@react-three/drei"
+import { OrbitControls, Environment, ContactShadows, Float } from "@react-three/drei"
 import * as THREE from "three"
 import { PreviewCard, GalleryPage } from "@/gallery/frame"
 
@@ -76,21 +76,52 @@ function TorusKnot() {
   )
 }
 
-// ── 3. 3D 文字
-function ThreeText() {
+// ── 3. 文字面板（canvas 纹理，零外部字体依赖）
+function TextPanel() {
+  const geom = useMemo(() => {
+    // 把文字画到 canvas 上，再贴成纹理 —— 不依赖任何字体文件
+    const c = document.createElement("canvas")
+    c.width = 1024
+    c.height = 320
+    const ctx = c.getContext("2d")
+    if (!ctx) return null
+    ctx.fillStyle = "#0b1020"
+    ctx.fillRect(0, 0, c.width, c.height)
+    // 描边发光
+    ctx.font = "600 120px system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    ctx.textAlign = "center"
+    ctx.textBaseline = "middle"
+    ctx.shadowColor = "rgba(99,102,241,0.9)"
+    ctx.shadowBlur = 40
+    ctx.fillStyle = "#eef2ff"
+    ctx.fillText("组件陈列", 512, 150)
+    ctx.shadowBlur = 0
+    ctx.font = "400 34px system-ui, -apple-system, sans-serif"
+    ctx.fillStyle = "rgba(148,163,184,0.85)"
+    ctx.fillText("402 COMPONENTS", 512, 244)
+
+    const tex = new THREE.CanvasTexture(c)
+    // three 0.187 的 CanvasTexture 类型没带 colorSpace，运行时支持
+    ;(tex as unknown as { colorSpace: string }).colorSpace = "srgb"
+    tex.anisotropy = 4
+    return { tex }
+  }, [])
+
+  const ref = useRef<THREE.Mesh>(null)
+  useFrame((s) => {
+    if (ref.current) {
+      ref.current.rotation.y = Math.sin(s.clock.elapsedTime * 0.5) * 0.35
+    }
+  })
+
+  if (!geom) return null
   return (
     <Float speed={1.2} floatIntensity={0.3}>
-      <Text
-        font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff"
-        fontSize={0.7}
-        color="#f8fafc"
-        anchorX="center"
-        anchorY="middle"
-        letterSpacing={-0.02}
-      >
-        组件陈列
-      </Text>
-      <ContactShadows position={[0, -0.6, 0]} opacity={0.3} blur={2} />
+      <mesh ref={ref}>
+        <planeGeometry args={[3.2, 1]} />
+        <meshBasicMaterial map={geom.tex} transparent />
+      </mesh>
+      <ContactShadows position={[0, -0.62, 0]} opacity={0.3} blur={2} />
     </Float>
   )
 }
@@ -247,7 +278,7 @@ export function ThreePage() {
       </PreviewCard>
 
       <PreviewCard title="3D 文字" source="drei Text" previewClassName="h-64 p-0" fullWidth>
-        <LazyCanvas height="h-64" camera={{ position: [0, 0, 3.2], fov: 45 }}><ThreeText /></LazyCanvas>
+        <LazyCanvas height="h-64" camera={{ position: [0, 0, 3.2], fov: 45 }}><TextPanel /></LazyCanvas>
       </PreviewCard>
 
       <PreviewCard title="粒子星球" source="Points · 1600 粒子" previewClassName="h-64 p-0" fullWidth>

@@ -3,11 +3,13 @@ import {
   BarChart3Icon,
   LayoutGridIcon,
   LogInIcon,
+  MenuIcon,
   MoonIcon,
   SearchIcon,
   SparklesIcon,
   SunIcon,
   WavesIcon,
+  XIcon,
 } from "lucide-react"
 import { useTheme } from "@/lib/theme"
 import { Toaster } from "@/components/ui/sonner"
@@ -15,6 +17,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Guard } from "@/gallery/frame"
+import { buildIndex, searchEntries, type SearchEntry } from "@/gallery/search-index"
 
 const pages = {
   button: lazy(() => import("@/gallery/pages/button").then((mod) => ({ default: mod.ButtonPage }))),
@@ -64,7 +67,9 @@ const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[P
 ]
 
 function readPage(): PageId {
-  const id = window.location.hash.replace("#", "")
+  const raw = window.location.hash.replace(/^#/, "")
+  // 支持 #page 和 #page/组件名 两种
+  const id = raw.split("/")[0]
   if (id in pages) return id as PageId
   return "button"
 }
@@ -82,7 +87,21 @@ function ThemeButton() {
 export default function App() {
   const [page, setPage] = useState<PageId>(readPage)
   const [query, setQuery] = useState("")
+  const [drawer, setDrawer] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
+
+  // 移动端抽屉：切页后自动关，Esc 也能关
+  const closeDrawer = () => setDrawer(false)
+  useEffect(() => {
+    if (!drawer) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDrawer(false) }
+    window.addEventListener("keydown", onKey)
+    document.body.style.overflow = "hidden"
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = ""
+    }
+  }, [drawer])
 
   useEffect(() => {
     const sync = () => setPage(readPage())
@@ -111,6 +130,25 @@ export default function App() {
   const open = (id: PageId) => {
     if (window.location.hash !== `#${id}`) window.location.hash = id
     setPage(id)
+    setDrawer(false)
+  }
+
+  // 全站组件索引（首次搜索时才构建）
+  const [index, setIndex] = useState<SearchEntry[] | null>(null)
+  const hits = query.trim() && index ? searchEntries(index, query, 30) : []
+
+  const ensureIndex = () => {
+    if (!index) setIndex(buildIndex())
+  }
+
+  const jumpTo = (entry: SearchEntry) => {
+    open(entry.page as PageId)
+    setQuery("")
+    setDrawer(false)
+    // 把组件名传给页面内搜索（异步等页面渲染）
+    window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("gallery:seek", { detail: entry.label }))
+    }, 120)
   }
 
   const current = groups.flatMap((group) => group.items).find(([id]) => id === page)
@@ -127,13 +165,36 @@ export default function App() {
   return (
     <TooltipProvider>
       <div className="flex h-dvh min-h-0 overflow-hidden bg-background text-foreground">
-        <aside className="flex h-dvh w-60 shrink-0 flex-col overflow-hidden border-r bg-muted/40">
+        {/* 移动端遮罩 */}
+        {drawer && (
+          <div
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            onClick={closeDrawer}
+            aria-hidden="true"
+          />
+        )}
+        <aside
+          className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[280px] shrink-0 flex-col overflow-hidden border-r bg-muted shadow-xl transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 lg:shadow-none ${
+            drawer ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
           <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4">
             <button type="button" className="flex min-w-0 items-center gap-2 text-sm font-medium" onClick={() => open("button")}>
               <span className="grid size-6 shrink-0 place-items-center rounded-md bg-foreground text-[11px] text-background">陈</span>
               <span className="truncate">组件陈列</span>
             </button>
-            <ThemeButton />
+            <div className="flex items-center gap-1">
+              <ThemeButton />
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="lg:hidden"
+                aria-label="关闭菜单"
+                onClick={closeDrawer}
+              >
+                <XIcon />
+              </Button>
+            </div>
           </div>
           <div className="px-3 pt-3">
             <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-2.5 text-sm shadow-sm focus-within:ring-1 focus-within:ring-ring">
@@ -141,13 +202,37 @@ export default function App() {
               <input
                 ref={searchRef}
                 value={query}
-                placeholder="搜索页面"
-                aria-label="搜索页面"
+                placeholder="搜索组件或页面"
+                aria-label="搜索组件或页面"
                 className="w-full bg-transparent outline-none placeholder:text-muted-foreground"
-                onChange={(event) => setQuery(event.target.value)}
+                onFocus={ensureIndex}
+onChange={(event) => { ensureIndex(); setQuery(event.target.value) }}
               />
               <kbd className="hidden shrink-0 rounded border px-1 text-[10px] text-muted-foreground sm:block">/</kbd>
             </label>
+
+            {/* 全站组件搜索结果 */}
+            {query.trim() && (
+              <div className="mt-2 max-h-[60vh] overflow-y-auto rounded-lg border bg-background shadow-lg">
+                {hits.length === 0 ? (
+                  <p className="px-3 py-2 text-xs text-muted-foreground">没有匹配的组件</p>
+                ) : (
+                  <div className="p-1">
+                    {hits.map((hit, i) => (
+                      <button
+                        key={`${hit.page}-${hit.label}-${i}`}
+                        type="button"
+                        onClick={() => jumpTo(hit)}
+                        className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted"
+                      >
+                        <span className="min-w-0 truncate">{hit.label}</span>
+                        <span className="shrink-0 text-[10px] text-muted-foreground">{hit.pageLabel}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
           <ScrollArea className="mt-3 min-h-0 flex-1">
             <nav className="px-3 pb-6">
@@ -186,20 +271,31 @@ export default function App() {
         </aside>
         <ScrollArea className="min-h-0 min-w-0 flex-1">
           <main id="top">
-            <div className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b bg-background/90 px-6 backdrop-blur lg:px-8">
-              <div className="flex min-w-0 items-baseline gap-2">
-                <p className="truncate text-sm font-medium">{current?.[1] ?? "组件"}</p>
-                {currentGroup && (
-                  <p className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-                    {currentGroup.name}
-                  </p>
-                )}
+            <div className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b bg-background/90 px-4 backdrop-blur sm:px-6 lg:px-8">
+              <div className="flex min-w-0 items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="-ml-1 shrink-0 lg:hidden"
+                  aria-label="打开菜单"
+                  onClick={() => setDrawer(true)}
+                >
+                  <MenuIcon />
+                </Button>
+                <div className="flex min-w-0 items-baseline gap-2">
+                  <p className="truncate text-sm font-medium">{current?.[1] ?? "组件"}</p>
+                  {currentGroup && (
+                    <p className="hidden shrink-0 text-xs text-muted-foreground sm:block">
+                      {currentGroup.name}
+                    </p>
+                  )}
+                </div>
               </div>
               <a href="#top" className="shrink-0 text-xs text-muted-foreground transition-colors hover:text-foreground">
                 回到顶部
               </a>
             </div>
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-6 lg:px-8">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
               <Suspense fallback={<p className="text-sm text-muted-foreground">这一页正在载入</p>}>
                 <Guard>
                   <Page />

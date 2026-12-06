@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 下划线背景
+ * @source Fancy
+ */
 import { useEffect, useMemo, useRef, type ElementType } from "react"
 import { motion, type ValueAnimationTransition } from "motion/react"
 

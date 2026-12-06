@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 拆分翻牌文字
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

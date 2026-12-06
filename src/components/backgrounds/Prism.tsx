@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 棱镜
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';

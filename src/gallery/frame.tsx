@@ -86,7 +86,7 @@ export function PreviewCard({
 
   return (
     <>
-      <div data-card className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+      <div data-card data-card-id={title} className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
         <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
           <h3 className="truncate text-sm font-medium">{title}</h3>
           {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
@@ -311,6 +311,40 @@ export function GalleryPage({
   const [query, setQuery] = useState("")
   const [source, setSource] = useState("全部")
   const [count, setCount] = useState(batch)
+
+  // 组件级深链：#page/组件名 → 滚动到那张卡并高亮
+  useEffect(() => {
+    const raw = window.location.hash.replace(/^#/, "")
+    const seg = raw.split("/")
+    if (seg.length < 2) return
+    const target = decodeURIComponent(seg.slice(1).join("/"))
+    if (!target) return
+    // 等卡片渲染完
+    const timer = window.setTimeout(() => {
+      const el = Array.from(document.querySelectorAll<HTMLElement>("[data-card-id]"))
+        .find((n) => n.dataset.cardId === target)
+      if (!el) return
+      el.scrollIntoView({ behavior: "smooth", block: "center" })
+      el.classList.add("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background")
+      window.setTimeout(() => {
+        el.classList.remove("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background")
+      }, 2600)
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  // 全局搜索跳转过来时，把组件名填进页面内搜索框
+  useEffect(() => {
+    const onSeek = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail
+      if (typeof detail !== "string") return
+      setQuery(detail)
+      setSource("全部")
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+    window.addEventListener("gallery:seek", onSeek)
+    return () => window.removeEventListener("gallery:seek", onSeek)
+  }, [])
   // 打字时让输入框先响应，筛选延后一帧，避免每个按键都重排整个网格
   const deferredQuery = useDeferredValue(query)
 

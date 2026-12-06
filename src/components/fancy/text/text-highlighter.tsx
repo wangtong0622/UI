@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 文字高亮
+ * @source Fancy
+ */
 "use client"
 
 import {

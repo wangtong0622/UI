@@ -1,3 +1,8 @@
+/**
+ * @gallery data
+ * @label 空状态
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

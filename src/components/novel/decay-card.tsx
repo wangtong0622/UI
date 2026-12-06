@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 衰减卡片
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 
@@ -186,7 +191,7 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
 };
 
 const DecayCard = ({
-  image = 'https://images.unsplash.com/photo-1762846818262-33c197852fa8?w=900&q=80&auto=format&fit=crop',
+  image = '/ph/photo-2.svg',
   width = 300,
   height = 400,
   intensity = 0.5,

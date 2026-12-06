@@ -1,3 +1,8 @@
+/**
+ * @gallery overlay
+ * @label 承诺吐司
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

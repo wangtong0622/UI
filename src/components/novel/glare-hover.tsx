@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 眩光悬停
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 

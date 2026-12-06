@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 解密文字
+ * @source React Bits
+ */
 'use client';
 
 import {

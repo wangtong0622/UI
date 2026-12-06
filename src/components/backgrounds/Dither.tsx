@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 抖动
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';

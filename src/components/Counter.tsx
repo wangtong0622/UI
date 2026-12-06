@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 计数器
+ * @source React Bits
+ */
 'use client';
 
 import {

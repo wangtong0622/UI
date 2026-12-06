@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react"
-import { CheckIcon, ClipboardIcon, CodeIcon, ExpandIcon, MoonIcon, SunIcon } from "lucide-react"
+import { CheckIcon, ClipboardIcon, CodeIcon, ExpandIcon, LinkIcon, MoonIcon, SunIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { componentName, getSource, getSourceByName, pathOfName, usageFor, usageSnippet } from "@/gallery/harvest-code"
@@ -17,6 +17,7 @@ export type CardActionProps = {
 
 /** 卡片底部操作栏：底色 / 复制用法 / 复制源码 / 全屏 */
 export function CardActions({
+  title,
   harvestItem,
   code,
   path,
@@ -25,11 +26,21 @@ export function CardActions({
   lockedDark,
   onExpand,
 }: CardActionProps) {
-  const [copied, setCopied] = useState<"" | "usage" | "source">("")
+  const [copied, setCopied] = useState<"" | "usage" | "source" | "link">("")
 
   const copy = useCallback(
-    async (mode: "usage" | "source") => {
+    async (mode: "usage" | "source" | "link") => {
       try {
+        // 复制深链：当前页 + 组件名，别人点开直接定位到这张卡
+        if (mode === "link") {
+          const pageId = window.location.hash.replace(/^#/, "").split("/")[0] || "button"
+          const url = `${window.location.origin}${window.location.pathname}#${pageId}/${encodeURIComponent(title)}`
+          await navigator.clipboard.writeText(url)
+          setCopied("link")
+          window.setTimeout(() => setCopied(""), 1600)
+          toast.success("链接已复制")
+          return
+        }
         let text = ""
         if (harvestItem) {
           const src = await getSource(harvestItem.path)
@@ -76,6 +87,10 @@ export function CardActions({
       <Button size="sm" variant="outline" className="h-8" onClick={() => copy("source")}>
         {copied === "source" ? <CheckIcon /> : <CodeIcon />}
         复制源码
+      </Button>
+      <Button size="sm" variant="outline" className="h-8" onClick={() => copy("link")}>
+        {copied === "link" ? <CheckIcon /> : <LinkIcon />}
+        复制链接
       </Button>
       <Button size="sm" variant="outline" className="h-8" onClick={onExpand}>
         <ExpandIcon />

@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 字母交换前进动画
+ * @source Fancy
+ */
 "use client"
 
 import { useState } from "react"

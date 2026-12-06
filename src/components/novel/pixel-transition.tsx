@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 像素过渡
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 

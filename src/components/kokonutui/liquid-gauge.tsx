@@ -1,3 +1,8 @@
+/**
+ * @gallery data
+ * @label 液体仪表
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

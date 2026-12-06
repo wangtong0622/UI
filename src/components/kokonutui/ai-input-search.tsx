@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label AI输入搜索
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

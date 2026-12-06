@@ -73,14 +73,26 @@ const icons: Record<IconKey, React.ReactNode> = {
   ),
 }
 
+/**
+ * 本地生成首字母头像（内联 SVG）。
+ * 原来用 i.pravatar.cc，但那是外部服务：
+ * 离线/内网会 404，而且被 CORS 策略拦过。
+ */
 function getPravatarUrl(name: string) {
   let hash = 0
   for (let i = 0; i < name.length; i += 1) {
     hash = (hash << 5) - hash + name.charCodeAt(i)
     hash |= 0
   }
-  const id = (Math.abs(hash) % 70) + 1
-  return `https://i.pravatar.cc/48?img=${id}`
+  const hue = Math.abs(hash) % 360
+  const initial = (name.trim().charAt(0) || "?").replace(/[<>&"]/g, "")
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">` +
+    `<rect width="48" height="48" fill="hsl(${hue} 52% 52%)"/>` +
+    `<text x="24" y="33" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" ` +
+    `font-size="22" font-weight="600" fill="#fff">${initial}</text>` +
+    `</svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
 function Avatar({

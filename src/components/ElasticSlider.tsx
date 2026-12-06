@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label 弹性滑块
+ * @source React Bits
+ */
 'use client';
 
 import {

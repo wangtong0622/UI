@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 打字机
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 打乱悬停
+ * @source Fancy
+ */
 import { useEffect, useState } from "react"
 import { motion } from "motion/react"
 

@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 液体铬
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';

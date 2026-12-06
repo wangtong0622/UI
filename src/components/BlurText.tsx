@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 模糊文字
+ * @source React Bits
+ */
 'use client';
 
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';

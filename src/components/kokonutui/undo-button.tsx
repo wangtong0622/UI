@@ -1,3 +1,8 @@
+/**
+ * @gallery button
+ * @label 撤销按钮
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

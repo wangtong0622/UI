@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 计数
+ * @source React Bits
+ */
 'use client';
 
 import { animate, cubicBezier, useInView } from 'motion/react';

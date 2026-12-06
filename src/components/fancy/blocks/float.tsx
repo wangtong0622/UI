@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 漂浮
+ * @source Fancy
+ */
 import React, { useRef } from "react"
 import { motion, useAnimationFrame, useMotionValue } from "motion/react"
 

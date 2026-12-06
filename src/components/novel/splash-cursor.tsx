@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 泼溅光标
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 

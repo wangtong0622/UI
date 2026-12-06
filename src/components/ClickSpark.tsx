@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 点击火花
+ * @source React Bits
+ */
 'use client';
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode } from 'react';

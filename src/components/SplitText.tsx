@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 拆分文字
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';

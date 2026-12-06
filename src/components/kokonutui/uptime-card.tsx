@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 在线时长卡片
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

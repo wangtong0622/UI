@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 指标卡片
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

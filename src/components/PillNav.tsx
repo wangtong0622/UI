@@ -1,3 +1,8 @@
+/**
+ * @gallery nav
+ * @label 药丸导航
+ * @source React Bits
+ */
 'use client';
 
 import {

@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 柔和极光
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';

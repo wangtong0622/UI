@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label AI差异审阅
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

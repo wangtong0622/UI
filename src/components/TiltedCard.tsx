@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 光影倾斜卡
+ * @source React Bits
+ */
 'use client';
 
 import {

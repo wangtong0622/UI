@@ -111,46 +111,83 @@ const mountQueue: Array<() => void> = []
 let draining = false
 
 // 全局同时存活的 canvas / WebGL 组件上限。
-// 浏览器一般只允许 ~16 个 WebGL 上下文，超了最早的那个会被杀掉（画面变空白）。
-// 留余量取 8，剩下的排队等前面的卸载。
-const MAX_ACTIVE = 8
+// 浏览器只允许 ~16 个 WebGL context，超了最早的会被丢弃（画面变空白）。
+// 这里用 6 —— 留足余量，因为部分背景组件内部还会再建离屏 context。
+const MAX_ACTIVE = 6
 let activeCount = 0
+/** 等名额的等待者，名额释放时立刻唤醒 */
+const waiters: Array<() => void> = []
+
+function acquireSlot(): Promise<void> {
+  if (activeCount < MAX_ACTIVE) {
+    activeCount += 1
+    return Promise.resolve()
+  }
+  return new Promise((resolve) => {
+    waiters.push(() => {
+      activeCount += 1
+      resolve()
+    })
+  })
+}
+
+function releaseSlot() {
+  activeCount = Math.max(0, activeCount - 1)
+  const next = waiters.shift()
+  if (next) next()
+}
 
 function enqueueMount(fn: () => void) {
   mountQueue.push(fn)
   if (draining) return
   draining = true
   const step = () => {
-    if (activeCount >= MAX_ACTIVE) {
-      // 满了就等下一轮，让已挂载的先渲染完
-      window.setTimeout(step, 120)
+    const next = mountQueue.shift()
+    if (!next) {
+      draining = false
       return
     }
-    const next = mountQueue.shift()
-    if (next) {
-      activeCount += 1
+    void acquireSlot().then(() => {
       next()
-      window.setTimeout(step, 70)
-    } else {
-      draining = false
-    }
+      // 每个挂载之间留出渲染时间，避免同一帧编译多个 shader
+      window.setTimeout(step, 90)
+    })
   }
-  window.setTimeout(step, 70)
+  window.setTimeout(step, 60)
 }
 
-function releaseMount() {
-  activeCount = Math.max(0, activeCount - 1)
-}
-
-function LazyMount({ id, children }: { id: string; children: ReactNode }) {
+/** 视口懒挂载 + 全局 WebGL 名额限制。其他页面要把重组件塞进来时用它。 */
+export function LazyMount({ id, children }: { id: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const [show, setShow] = useState(false)
+  // 是否正占着全局名额
+  const holding = useRef(false)
+
+  // 名额随渲染状态增减；组件真正卸载时兜底释放
+  useEffect(() => {
+    if (show && !holding.current) {
+      holding.current = true
+    } else if (!show && holding.current) {
+      holding.current = false
+      releaseSlot()
+    }
+  }, [show])
+
+  useEffect(() => {
+    return () => {
+      if (holding.current) {
+        holding.current = false
+        releaseSlot()
+      }
+    }
+  }, [])
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
     if (typeof IntersectionObserver === "undefined") {
       setShow(true)
+      holding.current = true
       return
     }
     let queued = false
@@ -167,10 +204,7 @@ function LazyMount({ id, children }: { id: string; children: ReactNode }) {
       ([entry]) => {
         if (!entry.isIntersecting) {
           queued = false
-          setShow((prev) => {
-            if (prev) releaseMount()
-            return false
-          })
+          setShow(false)
         }
       },
       { rootMargin: "700px" },
@@ -183,7 +217,7 @@ function LazyMount({ id, children }: { id: string; children: ReactNode }) {
     }
   }, [id])
 
-  return <div ref={ref} className="absolute inset-0">{show ? children : null}</div>
+  return <div ref={ref} data-lazy={id} className="absolute inset-0">{show ? children : null}</div>
 }
 
 function CardPreview({ id, dark }: { id: string; dark: boolean }) {

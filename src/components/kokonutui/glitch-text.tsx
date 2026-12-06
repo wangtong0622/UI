@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 故障字效
+ * @source Kokonut UI
+ */
 "use client";
 
 /**

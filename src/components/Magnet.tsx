@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 磁吸
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';

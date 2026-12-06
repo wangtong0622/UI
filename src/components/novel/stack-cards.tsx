@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 堆叠
+ * @source Kokonut
+ */
 // @ts-nocheck
 'use client';
 
@@ -122,10 +127,10 @@ interface Listeners {
 }
 
 const DEFAULT_IMAGES = [
-  'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1452626212852-811d58933cae?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1572120360610-d971b9d7767c?q=80&w=500&auto=format'
+  '/ph/photo-2.svg',
+  '/ph/photo-3.svg',
+  '/ph/photo-4.svg',
+  '/ph/photo-5.svg'
 ];
 
 const ORIGINS: Record<Layout, Vector> = { fan: [0.9, 0.9], cascade: [0.5, 0.5], deck: [0.5, 0], pile: [0.5, 0.5] };

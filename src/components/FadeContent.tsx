@@ -1,3 +1,8 @@
+/**
+ * @gallery scroll
+ * @label 淡入内容
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';

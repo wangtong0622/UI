@@ -43,7 +43,7 @@ export { parseSmoothUIMeta } from "./smoothui-schema";
  */
 export const founder = {
   avatar:
-    "https://ik.imagekit.io/16u211libb/avatar-educalvolpz.jpeg?updatedAt=1765524159631",
+    "/ph/photo-2.svg",
   company: "SmoothUI",
   location: "Spain",
   name: "Eduardo Calvo",
@@ -140,7 +140,7 @@ function buildLocalPathUrl(imagePath: string, transformations: string): string {
   const endpoint =
     process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ||
     process.env.IMAGEKIT_URL_ENDPOINT ||
-    "https://ik.imagekit.io/16u211libb";
+    "/ph/photo-3.svg";
 
   const cleanPath = imagePath.startsWith("/") ? imagePath.slice(1) : imagePath;
 

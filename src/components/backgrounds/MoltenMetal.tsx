@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 熔融金属
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';

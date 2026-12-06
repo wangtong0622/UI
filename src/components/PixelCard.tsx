@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 像素卡片
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';

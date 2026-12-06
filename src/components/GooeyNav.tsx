@@ -1,3 +1,8 @@
+/**
+ * @gallery nav
+ * @label 黏液导航
+ * @source React Bits
+ */
 'use client';
 
 import {

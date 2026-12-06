@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ComponentType } from "react"
 import { PreviewCard } from "@/gallery/frame"
+import { LazyMount } from "@/gallery/harvest-stage"
 
 const Grainient = lazy(() => import("@/components/backgrounds/Grainient"))
 const DarkVeil = lazy(() => import("@/components/backgrounds/DarkVeil"))
@@ -57,9 +58,12 @@ export function ParticleLabSection() {
         return (
           <PreviewCard key={mode} title={mode} source="React Bits" code={mode} previewClassName="h-80 p-0">
             <div className="relative h-full w-full overflow-hidden bg-black">
-              <Suspense fallback={<p className="p-4 text-sm text-white/70">这一层正在载入</p>}>
-                <View className="h-full w-full" />
-              </Suspense>
+              {/* 20 个 WebGL 背景必须走懒挂载，否则超过浏览器的 16 个 context 上限 */}
+              <LazyMount id={`particle-${mode}`}>
+                <Suspense fallback={<p className="p-4 text-sm text-white/70">这一层正在载入</p>}>
+                  <View className="h-full w-full" />
+                </Suspense>
+              </LazyMount>
             </div>
           </PreviewCard>
         )

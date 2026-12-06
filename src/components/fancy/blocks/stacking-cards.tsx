@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 层叠卡牌
+ * @source Fancy
+ */
 "use client"
 
 import {

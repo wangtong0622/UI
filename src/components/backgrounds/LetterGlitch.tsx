@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 字母故障
+ * @source React Bits
+ */
 'use client';
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
