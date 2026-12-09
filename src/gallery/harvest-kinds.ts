@@ -16,6 +16,7 @@ export type HarvestKind =
 
 export const harvestKind: Record<string, HarvestKind> = {
   "3d-beam-circle": "bg",
+  "3d-glass-coin-carousel": "media",
   "ac-animated-modal": "overlay",
   "ac-aurora-background": "bg",
   "ac-background-beams-with-collision": "bg",
@@ -53,6 +54,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "apple-activity-card": "card",
   "attract-button": "button",
   "Aurora": "bg",
+  "aurora-shader": "bg",
   "Balatro": "bg",
   "Beams": "bg",
   "bell-button": "button",
@@ -296,6 +298,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "Lightfall": "bg",
   "LightPillar": "bg",
   "LightRays": "bg",
+  "liquid-fluid": "bg",
   "liquid-gauge": "data",
   "liquid-glass-card": "card",
   "LiquidChrome": "bg",

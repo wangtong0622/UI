@@ -509,4 +509,7 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "plasma-globe": { props: {} },
   "holographic-wave": { props: {} },
   "wavy-ripple-background": { props: {} },
+  "liquid-fluid": { props: {} },
+  "aurora-shader": { props: {} },
+  "3d-glass-coin-carousel": { props: {} },
 }

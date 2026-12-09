@@ -9,11 +9,12 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 707
-export const harvestKept = 547
+export const harvestExamined = 710
+export const harvestKept = 550
 
 export const harvest: HarvestItem[] = [
   { id: "3d-beam-circle", label: "3D 光束圆环", source: "Lightswind", load: () => import("@/components/lightswind/3d-beam-circle"), path: "@/components/lightswind/3d-beam-circle" },
+  { id: "3d-glass-coin-carousel", label: "3D 玻璃硬币", source: "Lightswind", load: () => import("@/components/lightswind/3d-glass-coin-carousel"), path: "@/components/lightswind/3d-glass-coin-carousel" },
   { id: "ac-animated-modal", label: "动画弹层", source: "聚光", load: () => import("@/components/harvest/ac-animated-modal"), path: "@/components/harvest/ac-animated-modal" },
   { id: "ac-aurora-background", label: "极光背景", source: "聚光", load: () => import("@/components/harvest/ac-aurora-background"), path: "@/components/harvest/ac-aurora-background" },
   { id: "ac-background-beams-with-collision", label: "光束相撞", source: "聚光", load: () => import("@/components/harvest/ac-background-beams-with-collision"), path: "@/components/harvest/ac-background-beams-with-collision" },
@@ -51,6 +52,7 @@ export const harvest: HarvestItem[] = [
   { id: "apple-activity-card", label: "苹果活动卡片", source: "Kokonut UI", load: () => import("@/components/kokonutui/apple-activity-card"), path: "@/components/kokonutui/apple-activity-card" },
   { id: "attract-button", label: "吸引按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/attract-button"), path: "@/components/kokonutui/attract-button" },
   { id: "Aurora", label: "极光", source: "React Bits", load: () => import("@/components/Aurora"), path: "@/components/Aurora" },
+  { id: "aurora-shader", label: "极光着色器", source: "Lightswind", load: () => import("@/components/lightswind/aurora-shader"), path: "@/components/lightswind/aurora-shader" },
   { id: "Balatro", label: "巴拉丁", source: "React Bits", load: () => import("@/components/backgrounds/Balatro"), path: "@/components/backgrounds/Balatro" },
   { id: "Beams", label: "光束", source: "React Bits", load: () => import("@/components/backgrounds/Beams"), path: "@/components/backgrounds/Beams" },
   { id: "bell-button", label: "铃按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/bell-button"), path: "@/components/kokonutui/bell-button" },
@@ -294,6 +296,7 @@ export const harvest: HarvestItem[] = [
   { id: "Lightfall", label: "Lightfall", source: "React Bits", load: () => import("@/components/backgrounds/Lightfall"), path: "@/components/backgrounds/Lightfall" },
   { id: "LightPillar", label: "光光柱", source: "React Bits", load: () => import("@/components/backgrounds/LightPillar"), path: "@/components/backgrounds/LightPillar" },
   { id: "LightRays", label: "光射线", source: "React Bits", load: () => import("@/components/LightRays"), path: "@/components/LightRays" },
+  { id: "liquid-fluid", label: "液体流体", source: "Lightswind", load: () => import("@/components/lightswind/liquid-fluid"), path: "@/components/lightswind/liquid-fluid" },
   { id: "liquid-gauge", label: "液体仪表", source: "Kokonut UI", load: () => import("@/components/kokonutui/liquid-gauge"), path: "@/components/kokonutui/liquid-gauge" },
   { id: "liquid-glass-card", label: "液态玻璃卡", source: "Liquid Glass", load: () => import("@/components/spell/liquid-glass-card"), path: "@/components/spell/liquid-glass-card" },
   { id: "LiquidChrome", label: "液体铬", source: "React Bits", load: () => import("@/components/backgrounds/LiquidChrome"), path: "@/components/backgrounds/LiquidChrome" },
