@@ -9,8 +9,8 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 752
-export const harvestKept = 693
+export const harvestExamined = 757
+export const harvestKept = 698
 
 export const harvest: HarvestItem[] = [
   { id: "3d-beam-circle", label: "3D 光束圆环", source: "Lightswind", load: () => import("@/components/lightswind/3d-beam-circle"), path: "@/components/lightswind/3d-beam-circle" },
@@ -51,11 +51,13 @@ export const harvest: HarvestItem[] = [
   { id: "animated-tags", label: "动画标签组", source: "SmoothUI", load: () => import("@/components/smoothui/animated-tags/index"), path: "@/components/smoothui/animated-tags/index" },
   { id: "Antigravity", label: "反重力", source: "React Bits", load: () => import("@/components/backgrounds/Antigravity"), path: "@/components/backgrounds/Antigravity" },
   { id: "apple-activity-card", label: "苹果活动卡片", source: "Kokonut UI", load: () => import("@/components/kokonutui/apple-activity-card"), path: "@/components/kokonutui/apple-activity-card" },
+  { id: "area-chart-widget", label: "玻璃面积图", source: "Ein UI", load: () => import("@/components/ein-ui/area-chart-widget"), path: "@/components/ein-ui/area-chart-widget" },
   { id: "ascii-wave", label: "ASCII 波形", source: "Lightswind", load: () => import("@/components/lightswind/ascii-wave"), path: "@/components/lightswind/ascii-wave" },
   { id: "attract-button", label: "吸引按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/attract-button"), path: "@/components/kokonutui/attract-button" },
   { id: "Aurora", label: "极光", source: "React Bits", load: () => import("@/components/Aurora"), path: "@/components/Aurora" },
   { id: "aurora-shader", label: "极光着色器", source: "Lightswind", load: () => import("@/components/lightswind/aurora-shader"), path: "@/components/lightswind/aurora-shader" },
   { id: "Balatro", label: "巴拉丁", source: "React Bits", load: () => import("@/components/backgrounds/Balatro"), path: "@/components/backgrounds/Balatro" },
+  { id: "base-widget", label: "玻璃容器", source: "Ein UI", load: () => import("@/components/ein-ui/base-widget"), path: "@/components/ein-ui/base-widget" },
   { id: "Beams", label: "光束", source: "React Bits", load: () => import("@/components/backgrounds/Beams"), path: "@/components/backgrounds/Beams" },
   { id: "bell-button", label: "铃按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/bell-button"), path: "@/components/kokonutui/bell-button" },
   { id: "BlurText", label: "模糊文字", source: "React Bits", load: () => import("@/components/BlurText"), path: "@/components/BlurText" },
@@ -244,6 +246,9 @@ export const harvest: HarvestItem[] = [
   { id: "gl-row-slide", label: "滑动行", source: "微光", load: () => import("@/components/harvest/gl-row-slide"), path: "@/components/harvest/gl-row-slide" },
   { id: "gl-satin-folds", label: "缎折叠", source: "微光", load: () => import("@/components/harvest/gl-satin-folds"), path: "@/components/harvest/gl-satin-folds" },
   { id: "glare-hover", label: "眩光悬停", source: "Kokonut", load: () => import("@/components/novel/glare-hover"), path: "@/components/novel/glare-hover" },
+  { id: "glass-bar-widget", label: "玻璃柱状图", source: "Ein UI", load: () => import("@/components/ein-ui/glass-bar-widget"), path: "@/components/ein-ui/glass-bar-widget" },
+  { id: "glass-gauge", label: "玻璃仪表", source: "Ein UI", load: () => import("@/components/ein-ui/glass-gauge"), path: "@/components/ein-ui/glass-gauge" },
+  { id: "glass-pie-widget", label: "玻璃饼图", source: "Ein UI", load: () => import("@/components/ein-ui/glass-pie-widget"), path: "@/components/ein-ui/glass-pie-widget" },
   { id: "glitch-text", label: "故障字效", source: "Kokonut UI", load: () => import("@/components/kokonutui/glitch-text"), path: "@/components/kokonutui/glitch-text" },
   { id: "GlitchText", label: "故障文字", source: "React Bits", load: () => import("@/components/GlitchText"), path: "@/components/GlitchText" },
   { id: "glowing-cards", label: "发光卡片", source: "Lightswind", load: () => import("@/components/lightswind/glowing-cards"), path: "@/components/lightswind/glowing-cards" },

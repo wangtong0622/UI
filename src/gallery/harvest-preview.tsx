@@ -657,4 +657,7 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "fluid-chrome": { props: {} },
   "ether-waves": { props: {} },
   "liquid-glass-chart": { props: {} },
+  "base-widget": { props: { children: "玻璃容器" } },
+  "area-chart-widget": { props: { data: [{ label: "1月", value: 820 }, { label: "2月", value: 940 }, { label: "3月", value: 760 }, { label: "4月", value: 1120 }, { label: "5月", value: 1340 }] } },
+  "glass-gauge": { props: { value: 72, size: "lg" } },
 }
