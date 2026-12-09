@@ -496,4 +496,9 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "flow-button": { props: { children: "流动按钮" } },
   "pop-button": { props: { children: "弹出按钮" } },
   "light-rays": { props: { intensity: 1.4, rays: 12 } },
+  "gradient-wave-text": { props: { children: "渐变波浪" } },
+  "rich-button": { props: { children: "华丽按钮" } },
+  "shimmer-text": { props: { children: "微光扫过" } },
+  "special-text": { props: { children: "特效文字" } },
+  "liquid-glass-card": { props: {} },
 }
