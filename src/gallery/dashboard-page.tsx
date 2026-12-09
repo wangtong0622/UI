@@ -4,6 +4,20 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadialBarChart, RadialBar,
 } from "recharts"
 import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import {
+  DashHeader,
+  DashBento,
+  DashLogStream,
+  DashHeatMatrix,
+  DashRanking,
+  DashTopology,
+  DashCompare,
+  DashAlerts,
+  DashFlipGroup,
+  DashProgressGrid,
+  DashTimeline,
+  DashFullScreen,
+} from "@/gallery/dashboard-bold"
 
 // ── 1. 大屏 KPI 卡
 function KpiCard({ label, value, unit, delta, spark }: { label: string; value: string; unit?: string; delta: number; spark: number[] }) {
@@ -338,6 +352,53 @@ export function DashboardPage() {
             <Ranking />
           </div>
         </div>
+      </PreviewCard>
+      <PreviewCard group="深色大屏 · 大胆配色" title="大屏头部" source="标题 + 实时时钟 + 服务状态灯" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashHeader tone="midnight" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="Bento 大屏" source="4×3 非对称网格，主图占 2×2" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashBento tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="实时日志流" source="每 1.4s 推一条，自动下滑" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashLogStream tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="活动热力矩阵" source="7×20 网格，140 天" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashHeatMatrix tone="ember" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="区域排行榜" source="名次徽章 + 进度条 + 环比" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashRanking tone="midnight" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="服务拓扑图" source="节点呼吸 + 连线流动" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashTopology tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="双列对比" source="本期实条 + 上期淡条" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashCompare tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="告警流" source="P1/P2/P3 三级 + 左侧色条" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashAlerts tone="ember" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="数字翻牌组" source="四个指标并排 + 涨跌色" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashFlipGroup tone="midnight" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="任务进度矩阵" source="9 格任务 + 细进度条" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashProgressGrid tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="事件时间轴" source="垂直时间线 + 彩色节点" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashTimeline tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色大屏 · 大胆配色" title="整屏大屏模拟" source="三列完整布局 + 实时波形" align="start" previewClassName="p-0" lockedDark>
+        <div className="w-full"><DashFullScreen tone="midnight" /></div>
       </PreviewCard>
     </GalleryPage>
   )

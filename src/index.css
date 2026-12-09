@@ -779,3 +779,9 @@ html::-webkit-scrollbar-corner,
   0%   { transform: translateY(-100%); }
   100% { transform: translateY(400%); }
 }
+
+/* 新条目从上方滑入 */
+@keyframes fade-slide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
