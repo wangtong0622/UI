@@ -307,7 +307,7 @@ export function EngineChartsSection() {
   return (
     <>
       {engines.map((item) => (
-        <PreviewCard key={item} title={item} source="图表引擎" code="EngineView" previewClassName="h-80 p-2">
+        <PreviewCard group="图表引擎对照" key={item} title={item} source="图表引擎" code="EngineView" previewClassName="h-80 p-2">
           <EngineView name={item} />
         </PreviewCard>
       ))}

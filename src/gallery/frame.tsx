@@ -42,8 +42,11 @@ export function PreviewCard({
   defaultDark = false,
   lockedDark = false,
   fullWidth = false,
+  group,
 }: {
   title: string
+  /** 分组标题。同一 group 的卡片会归到一段，段首显示这个标题 */
+  group?: string
   source?: string
   children: ReactNode
   previewClassName?: string
@@ -86,7 +89,7 @@ export function PreviewCard({
 
   return (
     <>
-      <div data-card data-card-id={title} className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+      <div data-card data-card-id={title} data-card-group={group} className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
         <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
           <h3 className="truncate text-sm font-medium">{title}</h3>
           {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
@@ -170,6 +173,8 @@ export type CardDef = {
   keywords?: string
   /** 主组件名，用于复制用法/源码 */
   code?: string
+  /** 分组标题 */
+  group?: string
 }
 
 /** 拆卡用的一项：一个组件一张卡 */
@@ -248,6 +253,7 @@ export function collectCards(children: ReactNode): CardDef[] {
             label: it.title,
             source: it.source ?? "",
             code: it.code,
+            group: (it as { group?: string }).group,
             node: (
               <PreviewCard
                 key={id}
@@ -271,14 +277,14 @@ export function collectCards(children: ReactNode): CardDef[] {
         walk((child.props as { children?: ReactNode }).children)
         return
       }
-      const props = child.props as { title?: string; source?: string; children?: ReactNode; code?: string }
+      const props = child.props as { title?: string; source?: string; children?: ReactNode; code?: string; group?: string }
       if (typeof props.title === "string") {
         const base = props.title.replace(/\s+/g, "-")
         let id = base
         let n = 2
         while (seen.has(id)) id = `${base}-${n++}`
         seen.add(id)
-        out.push({ id, label: props.title, source: props.source ?? "", node: child, code: props.code })
+        out.push({ id, label: props.title, source: props.source ?? "", node: child, code: props.code, group: props.group })
         return
       }
       walk(props.children)
@@ -409,11 +415,32 @@ export function GalleryPage({
             ))}
           </div>
         )}
-        <div className="grid gap-4 md:grid-cols-2">
-          {shown.map((card) => (
-            <div key={card.id}>{card.node}</div>
-          ))}
-        </div>
+        {(() => {
+          // 按 group 分段：有 group 的卡片归到一段，段首显示标题
+          const groups: Array<{ key: string; label: string; items: typeof shown }> = []
+          for (const card of shown) {
+            const key = card.group ?? ""
+            const last = groups[groups.length - 1]
+            if (last && last.key === key) last.items.push(card)
+            else groups.push({ key, label: key, items: [card] })
+          }
+          return groups.map((g, gi) => (
+            <div key={`${g.key}-${gi}`} className={gi > 0 ? "mt-4" : ""}>
+              {g.label && (
+                <div className="mb-3 flex items-center gap-3">
+                  <h3 className="shrink-0 text-sm font-medium tracking-tight">{g.label}</h3>
+                  <span className="text-[11px] text-muted-foreground">{g.items.length} 个</span>
+                  <span className="h-px flex-1 bg-border" />
+                </div>
+              )}
+              <div className="grid gap-4 md:grid-cols-2">
+                {g.items.map((card) => (
+                  <div key={card.id}>{card.node}</div>
+                ))}
+              </div>
+            </div>
+          ))
+        })()}
         {count < visible.length && (
           <Button variant="outline" className="mx-auto" onClick={() => setCount((value) => value + batch)}>
             再看 {Math.min(batch, visible.length - count)} 个（还剩 {visible.length - count} 个）

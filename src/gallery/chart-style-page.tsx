@@ -1464,78 +1464,78 @@ function PieReveal() {
 export function ChartStyleSection() {
   return (
     <>
-<PreviewCard title="柱状 · 流光柱" source="柱内光带流动，速度随高度" previewClassName="h-72 p-0" fullWidth>
+<PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 流光柱" source="柱内光带流动，速度随高度" previewClassName="h-72 p-0" fullWidth>
         <BarGlowFlow />
       </PreviewCard>
-      <PreviewCard title="柱状 · 镜像柱" source="中轴对称，正负上下分列" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 镜像柱" source="中轴对称，正负上下分列" previewClassName="h-72 p-0" fullWidth>
         <BarMirror />
       </PreviewCard>
-      <PreviewCard title="柱状 · 3D 等距柱" source="等距投影 + 三面着色" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 3D 等距柱" source="等距投影 + 三面着色" previewClassName="h-72 p-0" fullWidth>
         <BarIsometric />
       </PreviewCard>
-      <PreviewCard title="柱状 · 粒子柱" source="柱体由粒子堆成，密度即数值" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 粒子柱" source="柱体由粒子堆成，密度即数值" previewClassName="h-72 p-0" fullWidth>
         <BarParticles />
       </PreviewCard>
-      <PreviewCard title="柱状 · 弹簧柱" source="easeOutBack 入场 + 循环呼吸" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 弹簧柱" source="easeOutBack 入场 + 循环呼吸" previewClassName="h-72 p-0" fullWidth>
         <BarSpring />
       </PreviewCard>
-      <PreviewCard title="柱状 · 极坐标柱" source="环形排列 + 跟随鼠标高亮" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 极坐标柱" source="环形排列 + 跟随鼠标高亮" previewClassName="h-72 p-0" fullWidth>
         <BarRadial />
       </PreviewCard>
-      <PreviewCard title="柱状 · 瀑布柱" source="堆叠 + 累计连接曲线" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 瀑布柱" source="堆叠 + 累计连接曲线" previewClassName="h-72 p-0" fullWidth>
         <BarWaterfall />
       </PreviewCard>
-      <PreviewCard title="柱状 · 玻璃柱" source="多层渐变 + 高光 + 底部反射" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="柱状 · 玻璃柱" source="多层渐变 + 高光 + 底部反射" previewClassName="h-72 p-0" fullWidth>
         <BarGlass />
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 流光折线" source="光点沿路径流动，三重辉光描边" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 流光折线" source="光点沿路径流动，三重辉光描边" previewClassName="h-72 p-0" fullWidth>
         <LineFlowLight />
       </PreviewCard>
-      <PreviewCard title="曲线 · 多层面积" source="三条叠加半透明面积，带波浪" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 多层面积" source="三条叠加半透明面积，带波浪" previewClassName="h-72 p-0" fullWidth>
         <LineStackedArea />
       </PreviewCard>
-      <PreviewCard title="曲线 · 粒子轨迹" source="曲线由 260 个粒子沿路径推进" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 粒子轨迹" source="曲线由 260 个粒子沿路径推进" previewClassName="h-72 p-0" fullWidth>
         <LineParticles />
       </PreviewCard>
-      <PreviewCard title="曲线 · 3D 透视" source="六条曲线在深度上排列" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 3D 透视" source="六条曲线在深度上排列" previewClassName="h-72 p-0" fullWidth>
         <LinePerspective />
       </PreviewCard>
-      <PreviewCard title="曲线 · 实时滚动" source="数据从右流入，最右端脉冲" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 实时滚动" source="数据从右流入，最右端脉冲" previewClassName="h-72 p-0" fullWidth>
         <LineRealtime />
       </PreviewCard>
-      <PreviewCard title="曲线 · 极坐标螺旋" source="螺旋展开 + 分段着色" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 极坐标螺旋" source="螺旋展开 + 分段着色" previewClassName="h-72 p-0" fullWidth>
         <LinePolar />
       </PreviewCard>
-      <PreviewCard title="曲线 · 对称面积" source="上下镜像的双色面积" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 对称面积" source="上下镜像的双色面积" previewClassName="h-72 p-0" fullWidth>
         <LineMirrorArea />
       </PreviewCard>
-      <PreviewCard title="曲线 · 辉光曲线" source="模糊光晕 + 跟随鼠标的十字指示" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="曲线 · 辉光曲线" source="模糊光晕 + 跟随鼠标的十字指示" previewClassName="h-72 p-0" fullWidth>
         <LineGlow />
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 同心环" source="四层同心环，逐层旋转" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 同心环" source="四层同心环，逐层旋转" previewClassName="h-72 p-0" fullWidth>
         <PieConcentric />
       </PreviewCard>
-      <PreviewCard title="饼图 · 分离扇区" source="悬浮扇区向外弹出 + 3D 倾斜" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 分离扇区" source="悬浮扇区向外弹出 + 3D 倾斜" previewClassName="h-72 p-0" fullWidth>
         <PieExploded />
       </PreviewCard>
-      <PreviewCard title="饼图 · 玫瑰图" source="扇区半径随数值，24 瓣" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 玫瑰图" source="扇区半径随数值，24 瓣" previewClassName="h-72 p-0" fullWidth>
         <PieRose />
       </PreviewCard>
-      <PreviewCard title="饼图 · 螺旋饼" source="沿阿基米德螺旋展开" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 螺旋饼" source="沿阿基米德螺旋展开" previewClassName="h-72 p-0" fullWidth>
         <PieSpiral />
       </PreviewCard>
-      <PreviewCard title="饼图 · 粒子饼" source="扇区由 1400 个粒子填充" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 粒子饼" source="扇区由 1400 个粒子填充" previewClassName="h-72 p-0" fullWidth>
         <PieParticles />
       </PreviewCard>
-      <PreviewCard title="饼图 · 3D 倾斜环" source="椭圆投影 + 双层厚度，悬浮抬升" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 3D 倾斜环" source="椭圆投影 + 双层厚度，悬浮抬升" previewClassName="h-72 p-0" fullWidth>
         <PieTilted />
       </PreviewCard>
-      <PreviewCard title="饼图 · 玻璃扇区" source="渐变 + 内层高光弧 + 玻璃中心孔" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 玻璃扇区" source="渐变 + 内层高光弧 + 玻璃中心孔" previewClassName="h-72 p-0" fullWidth>
         <PieGlass />
       </PreviewCard>
-      <PreviewCard title="饼图 · 逐段展开" source="easeOutBack 依次画出扇区" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="发光 / 粒子 / 3D" title="饼图 · 逐段展开" source="easeOutBack 依次画出扇区" previewClassName="h-72 p-0" fullWidth>
         <PieReveal />
       </PreviewCard>
     </>

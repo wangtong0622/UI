@@ -57,7 +57,7 @@ export function InteractiveChartsSection() {
           ))}
         </div>
         <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <PreviewCard title={`${service} · 按小时`} source="ECharts · 点击小时看明细">
+          <PreviewCard group="可缩放下钻" title={`${service} · 按小时`} source="ECharts · 点击小时看明细">
             <div className="mb-3 flex flex-wrap gap-1">
               {hours.map((label, index) => (
                 <button
@@ -74,7 +74,7 @@ export function InteractiveChartsSection() {
             </div>
             {options ? <EChart option={options.bars} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="告警窗口" source="和图表联动">
+          <PreviewCard group="可缩放下钻" title="告警窗口" source="和图表联动">
             <p className="text-sm text-muted-foreground">
               {service} · {hours[hour]}:00 · 计数 {series[service][hour]}
             </p>
@@ -91,46 +91,46 @@ export function InteractiveChartsSection() {
           </PreviewCard>
         </div>
         
-          <PreviewCard title="可缩放折线" source="ECharts · 拖动底部缩放">
+          <PreviewCard group="可缩放下钻" title="可缩放折线" source="ECharts · 拖动底部缩放">
             {options ? <EChart option={options.zoom} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="仪表" source="ECharts">
+          <PreviewCard group="可缩放下钻" title="仪表" source="ECharts">
             {options ? <EChart option={options.gauge} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="南丁格尔玫瑰" source="ECharts · 点图例隐藏">
+          <PreviewCard group="可缩放下钻" title="南丁格尔玫瑰" source="ECharts · 点图例隐藏">
             {options ? <EChart option={options.rose} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="瀑布" source="ECharts">
+          <PreviewCard group="可缩放下钻" title="瀑布" source="ECharts">
             {options ? <EChart option={options.waterfall} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="河流图" source="ECharts">
+          <PreviewCard group="可缩放下钻" title="河流图" source="ECharts">
             {options ? <EChart option={options.river} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="关系图" source="ECharts · 可拖拽">
+          <PreviewCard group="可缩放下钻" title="关系图" source="ECharts · 可拖拽">
             {options ? <EChart option={options.graph} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="日历热力" source="ECharts">
+          <PreviewCard group="可缩放下钻" title="日历热力" source="ECharts">
             {options ? <EChart option={options.calendar} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="平行坐标" source="ECharts · 拖轴刷选">
+          <PreviewCard group="可缩放下钻" title="平行坐标" source="ECharts · 拖轴刷选">
             {options ? <EChart option={options.parallel} /> : <div className="h-64" />}
           </PreviewCard>
-          <PreviewCard title="条形竞赛" source="ECharts · 可暂停">
+          <PreviewCard group="可缩放下钻" title="条形竞赛" source="ECharts · 可暂停">
             <RaceChart />
           </PreviewCard>
-          <PreviewCard title="下钻环形" source="ECharts · 点一块看明细">
+          <PreviewCard group="可缩放下钻" title="下钻环形" source="ECharts · 点一块看明细">
             <DrillChart />
           </PreviewCard>
-          <PreviewCard title="人数过滤" source="拖动下限，柱子跟着少">
+          <PreviewCard group="可缩放下钻" title="人数过滤" source="拖动下限，柱子跟着少">
             <BrushFilter />
           </PreviewCard>
-          <PreviewCard title="双系列雷达" source="ECharts · 图例可点">
+          <PreviewCard group="可缩放下钻" title="双系列雷达" source="ECharts · 图例可点">
             <DualRadar />
           </PreviewCard>
-          <PreviewCard title="播放折线" source="ECharts · 可暂停">
+          <PreviewCard group="可缩放下钻" title="播放折线" source="ECharts · 可暂停">
             <PlayLine />
           </PreviewCard>
-          <PreviewCard title="树图下钻" source="ECharts · 点一块">
+          <PreviewCard group="可缩放下钻" title="树图下钻" source="ECharts · 点一块">
             <TreeDrill />
           </PreviewCard>
         

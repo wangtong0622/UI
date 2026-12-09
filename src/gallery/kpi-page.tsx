@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useMemo } from "react"
 import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { CountUp } from "@/components/lightswind/count-up"
 
 /* ─────────────────────────────────────────────
    通用工具
@@ -489,6 +490,381 @@ function CardScreen() {
   )
 }
 
+/* ═════════════════════════════════════════════
+   16. 数字滚动卡（CountUp 入场）
+   ═════════════════════════════════════════════ */
+function CardCountUp() {
+  const d = useMemo(() => series(18, 5), [])
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs text-muted-foreground">累计注册用户</p>
+          <div className="mt-1 font-mono tabular-nums">
+            <CountUp
+              value={1284936}
+              duration={1600}
+              separator=","
+              animationStyle="spring"
+              className="!text-2xl !font-semibold"
+            />
+          </div>
+        </div>
+        <Delta v={8.2} />
+      </div>
+      <div className="mt-3">
+        <Spark data={d} stroke="#22d3ee" fill />
+      </div>
+      <p className="mt-1 text-[11px] text-muted-foreground">滚进视口时数字从 0 滚动到目标值</p>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   17. 3D 透视卡（倾斜 + 深度）
+   ═════════════════════════════════════════════ */
+function Card3D() {
+  const d = useMemo(() => series(12, 7), [])
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs text-muted-foreground">季度 GMV</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums">¥2,184.6万</p>
+        </div>
+        <Delta v={-3.1} invert />
+      </div>
+      <div className="mt-3 h-20 [perspective:420px]">
+        <div
+          className="relative h-full w-full rounded-lg bg-gradient-to-br from-indigo-500/20 via-transparent to-transparent p-2 transition-transform duration-500 hover:[transform:rotateX(18deg)_rotateY(-12deg)]"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          <div className="flex h-full items-end gap-1">
+            {d.map((v, i) => (
+              <div
+                key={i}
+                className="flex-1 rounded-sm bg-gradient-to-t from-indigo-500/80 to-indigo-400/40 transition-all duration-500"
+                style={{ height: `${Math.max(8, v * 100)}%`, transform: `translateZ(${i * 1.2}px)` }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <p className="mt-1 text-[11px] text-muted-foreground">鼠标悬停，整块图表绕 X 轴翻转</p>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   18. 悬挂工牌卡（吊绳 + 摆动）
+   ═════════════════════════════════════════════ */
+function CardBadge() {
+  const [swing, setSwing] = useState(0)
+  return (
+    <div className="rounded-xl border bg-gradient-to-b from-slate-100 to-slate-200 p-4 dark:from-slate-900 dark:to-slate-800">
+      <div className="flex justify-center">
+        <div
+          className="origin-top transition-transform duration-700 ease-out"
+          style={{ transform: `rotate(${swing}deg)` }}
+          onMouseEnter={() => setSwing(3)}
+          onMouseLeave={() => setSwing(-2)}
+        >
+          {/* 吊绳 */}
+          <div className="mx-auto h-4 w-px bg-slate-400/60" />
+          <div className="mx-auto size-1.5 rounded-full border border-slate-400/70 bg-background" />
+          {/* 卡片 */}
+          <div className="mt-1 w-36 rounded-lg border bg-card p-3 shadow-lg">
+            <div className="flex items-center gap-2">
+              <div className="flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-[10px] font-bold text-white">
+                WT
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-[11px] font-medium">王桐</p>
+                <p className="truncate text-[9px] text-muted-foreground">前端工程师</p>
+              </div>
+            </div>
+            <div className="mt-2 border-t pt-2">
+              <p className="text-[9px] text-muted-foreground">本月工时</p>
+              <p className="font-mono text-lg font-semibold tabular-nums">168.5</p>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[9px]">
+              <span className="text-muted-foreground">完成度</span>
+              <span className="font-medium text-emerald-500">98%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">悬停时工牌像挂在绳子上一样摆动</p>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   19. 交互渐变卡（鼠标跟随光斑）
+   ═════════════════════════════════════════════ */
+function CardGradientFollow() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ x: 50, y: 50 })
+  const [on, setOn] = useState(false)
+  const d = useMemo(() => series(16, 9), [])
+  return (
+    <div
+      ref={ref}
+      onMouseMove={(e) => {
+        const r = ref.current?.getBoundingClientRect()
+        if (!r) return
+        setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 })
+      }}
+      onMouseEnter={() => setOn(true)}
+      onMouseLeave={() => setOn(false)}
+      className="relative overflow-hidden rounded-xl border bg-card p-4"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: on ? 1 : 0,
+          background: `radial-gradient(180px circle at ${pos.x}% ${pos.y}%, rgba(139,92,246,0.18), transparent 65%)`,
+        }}
+      />
+      <div className="relative">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-xs text-muted-foreground">转化率</p>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums">6.82%</p>
+          </div>
+          <Delta v={2.1} />
+        </div>
+        <div className="mt-3">
+          <Spark data={d} stroke="#a78bfa" fill />
+        </div>
+        <p className="mt-1 text-[11px] text-muted-foreground">光斑跟着鼠标走，离开后淡出</p>
+      </div>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   20. 终端卡（等宽 + 扫描线）
+   ═════════════════════════════════════════════ */
+function CardTerminal() {
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    const id = window.setInterval(() => setTick((t) => t + 1), 1400)
+    return () => window.clearInterval(id)
+  }, [])
+  const lines = [
+    { k: "cpu", v: 42 + (tick % 5) * 2, unit: "%" },
+    { k: "mem", v: 68 + (tick % 3), unit: "%" },
+    { k: "disk", v: 24, unit: "%" },
+    { k: "net", v: 312 + (tick % 7) * 9, unit: "Mb/s" },
+  ]
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-emerald-500/25 bg-[#0a1410] p-4 font-mono">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{ background: "repeating-linear-gradient(0deg, #4ade80 0 1px, transparent 1px 3px)" }}
+      />
+      <div className="relative">
+        <div className="flex items-center gap-1.5 text-[10px] text-emerald-500/60">
+          <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
+          <span>node-07 · uptime 42d</span>
+        </div>
+        <div className="mt-2 space-y-1">
+          {lines.map((l) => (
+            <div key={l.k} className="flex items-center justify-between text-[11px]">
+              <span className="text-emerald-500/50">{l.k.padEnd(5, " ")}</span>
+              <span className="tabular-nums text-emerald-400">{String(l.v).padStart(4, " ")}{l.unit}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 flex h-6 items-end gap-0.5">
+          {Array.from({ length: 24 }, (_, i) => (
+            <div
+              key={i}
+              className="flex-1 bg-emerald-500/60 transition-all duration-700"
+              style={{ height: `${20 + Math.abs(Math.sin((i + tick) * 0.6)) * 80}%` }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   21. 状态矩阵卡（多指标九宫格）
+   ═════════════════════════════════════════════ */
+function CardMatrix() {
+  const cells = [
+    { l: "API", v: 99.98, s: "ok" },
+    { l: "DB", v: 99.95, s: "ok" },
+    { l: "缓存", v: 99.2, s: "ok" },
+    { l: "队列", v: 97.4, s: "warn" },
+    { l: "搜索", v: 99.9, s: "ok" },
+    { l: "CDN", v: 100, s: "ok" },
+    { l: "鉴权", v: 99.99, s: "ok" },
+    { l: "支付", v: 94.1, s: "bad" },
+    { l: "通知", v: 99.7, s: "ok" },
+  ]
+  const tone = {
+    ok: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    warn: "bg-amber-500/12 text-amber-600 dark:text-amber-400 border-amber-500/20",
+    bad: "bg-rose-500/12 text-rose-600 dark:text-rose-400 border-rose-500/20",
+  }
+  return (
+    <div className="rounded-xl border bg-card p-3">
+      <div className="flex items-center justify-between px-1">
+        <p className="text-xs text-muted-foreground">服务健康度</p>
+        <span className="text-[10px] text-emerald-500">7 / 9 正常</span>
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-1.5">
+        {cells.map((c) => (
+          <div key={c.l} className={`rounded-lg border px-2 py-1.5 ${tone[c.s as keyof typeof tone]}`}>
+            <p className="text-[9px] opacity-70">{c.l}</p>
+            <p className="font-mono text-[11px] font-semibold tabular-nums">{c.v}%</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   22. 趋势分叉卡（两条线，交叉点标注）
+   ═════════════════════════════════════════════ */
+function CardFork() {
+  const a = useMemo(() => series(20, 2), [])
+  const b = useMemo(() => series(20, 12).map((v) => 1 - v * 0.7), [])
+  const w = 160, h = 52
+  const toPath = (d: number[]) =>
+    d.map((v, i) => `${i === 0 ? "M" : "L"} ${(i / (d.length - 1)) * w} ${h - v * (h - 6) - 3}`).join(" ")
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs text-muted-foreground">新客 vs 老客</p>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="font-mono text-xl font-semibold tabular-nums text-indigo-500">8,420</span>
+            <span className="text-[10px] text-muted-foreground">/</span>
+            <span className="font-mono text-xl font-semibold tabular-nums text-amber-500">5,180</span>
+          </div>
+        </div>
+        <Delta v={14.7} />
+      </div>
+      <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-14 w-full" preserveAspectRatio="none">
+        <path d={toPath(a)} fill="none" stroke="#6366f1" strokeWidth="1.6" />
+        <path d={toPath(b)} fill="none" stroke="#f59e0b" strokeWidth="1.6" strokeDasharray="0" />
+        <circle cx={w} cy={h - a[a.length - 1] * (h - 6) - 3} r="2.4" fill="#6366f1" />
+        <circle cx={w} cy={h - b[b.length - 1] * (h - 6) - 3} r="2.4" fill="#f59e0b" />
+      </svg>
+      <div className="mt-1 flex items-center gap-3 text-[10px] text-muted-foreground">
+        <span className="flex items-center gap-1"><i className="size-1.5 rounded-full bg-indigo-500" />新客</span>
+        <span className="flex items-center gap-1"><i className="size-1.5 rounded-full bg-amber-500" />老客</span>
+      </div>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   23. 分段进度卡（多段堆叠环）
+   ═════════════════════════════════════════════ */
+function CardSegmented() {
+  const segs = [
+    { l: "已完成", v: 62, c: "#10b981" },
+    { l: "进行中", v: 23, c: "#3b82f6" },
+    { l: "待开始", v: 11, c: "#f59e0b" },
+    { l: "已阻塞", v: 4, c: "#ef4444" },
+  ]
+  const R = 32
+  const C = 2 * Math.PI * R
+  let acc = 0
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <p className="text-xs text-muted-foreground">本季度任务分布</p>
+      <div className="mt-2 flex items-center gap-4">
+        <svg viewBox="0 0 80 80" className="size-20 shrink-0 -rotate-90">
+          <circle cx="40" cy="40" r={R} fill="none" stroke="currentColor" strokeWidth="9" className="text-muted/30" />
+          {segs.map((s) => {
+            const len = (s.v / 100) * C
+            const el = (
+              <circle
+                key={s.l}
+                cx="40"
+                cy="40"
+                r={R}
+                fill="none"
+                stroke={s.c}
+                strokeWidth="9"
+                strokeDasharray={`${len - 2} ${C - len + 2}`}
+                strokeDashoffset={-acc}
+                strokeLinecap="round"
+              />
+            )
+            acc += len
+            return el
+          })}
+        </svg>
+        <div className="min-w-0 flex-1 space-y-1">
+          {segs.map((s) => (
+            <div key={s.l} className="flex items-center gap-1.5 text-[11px]">
+              <span className="size-1.5 shrink-0 rounded-full" style={{ background: s.c }} />
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{s.l}</span>
+              <span className="shrink-0 tabular-nums font-medium">{s.v}%</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ═════════════════════════════════════════════
+   24. 迷你仪表盘卡（三指标 + 弧线）
+   ═════════════════════════════════════════════ */
+function CardGauges() {
+  const gauges = [
+    { l: "响应", v: 82, c: "#22d3ee", u: "ms" },
+    { l: "可用", v: 99, c: "#34d399", u: "%" },
+    { l: "错误", v: 12, c: "#f472b6", u: "次" },
+  ]
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <p className="text-xs text-muted-foreground">服务指标</p>
+      <div className="mt-2 flex items-center justify-around">
+        {gauges.map((g) => {
+          const R = 22
+          const C = Math.PI * R // 半圆
+          const len = (g.v / 100) * C
+          return (
+            <div key={g.l} className="flex flex-col items-center">
+              <svg viewBox="0 0 56 32" className="w-14">
+                <path
+                  d={`M 6 28 A ${R} ${R} 0 0 1 50 28`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  className="text-muted/30"
+                />
+                <path
+                  d={`M 6 28 A ${R} ${R} 0 0 1 50 28`}
+                  fill="none"
+                  stroke={g.c}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={`${len} ${C}`}
+                />
+              </svg>
+              <p className="font-mono text-sm font-semibold tabular-nums">{g.v}<span className="text-[9px] font-normal text-muted-foreground">{g.u}</span></p>
+              <p className="text-[10px] text-muted-foreground">{g.l}</p>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function KpiPage() {
   return (
     <GalleryPage
@@ -557,6 +933,41 @@ export function KpiPage() {
 
       <PreviewCard title="大屏霓虹卡" source="深底 + 文字辉光" align="start">
         <CardScreen />
+      </PreviewCard>
+      <PreviewCard title="数字滚动卡" source="CountUp 滚进视口从 0 到目标值" align="start">
+        <CardCountUp />
+      </PreviewCard>
+
+      <PreviewCard title="3D 透视卡" source="悬停绕 X 轴翻转 18°" align="start">
+        <Card3D />
+      </PreviewCard>
+
+      <PreviewCard title="悬挂工牌卡" source="吊绳 + 悬停摆动" align="start">
+        <CardBadge />
+      </PreviewCard>
+
+      <PreviewCard title="光斑跟随卡" source="径向渐变跟鼠标" align="start">
+        <CardGradientFollow />
+      </PreviewCard>
+
+      <PreviewCard title="终端卡" source="等宽 + 扫描线 + 实时跳动" align="start">
+        <CardTerminal />
+      </PreviewCard>
+
+      <PreviewCard title="状态矩阵卡" source="9 宫格健康度，三色分级" align="start">
+        <CardMatrix />
+      </PreviewCard>
+
+      <PreviewCard title="趋势分叉卡" source="双线对比 + 端点标记" align="start">
+        <CardFork />
+      </PreviewCard>
+
+      <PreviewCard title="分段进度卡" source="多段堆叠环 + 图例" align="start">
+        <CardSegmented />
+      </PreviewCard>
+
+      <PreviewCard title="迷你仪表盘卡" source="三个半圆弧线并排" align="start">
+        <CardGauges />
       </PreviewCard>
     </GalleryPage>
   )

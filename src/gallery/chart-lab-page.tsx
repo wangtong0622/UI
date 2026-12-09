@@ -677,35 +677,35 @@ function ChordDiagram() {
 export function ChartLabSection() {
   return (
     <>
-<PreviewCard title="数据瀑布流" source="密度映射下落粒子 + 深度着色" previewClassName="h-72 p-0" fullWidth>
+<PreviewCard group="实验性可视化" title="数据瀑布流" source="密度映射下落粒子 + 深度着色" previewClassName="h-72 p-0" fullWidth>
         <DataWaterfall />
       </PreviewCard>
 
-      <PreviewCard title="频谱地形" source="频率 × 时间 → 高度，等距投影" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="频谱地形" source="频率 × 时间 → 高度，等距投影" previewClassName="h-72 p-0" fullWidth>
         <SpectrumTerrain />
       </PreviewCard>
 
-      <PreviewCard title="关系星云" source="3D 力导向 + 透视投影" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="关系星云" source="3D 力导向 + 透视投影" previewClassName="h-72 p-0" fullWidth>
         <RelationshipNebula />
       </PreviewCard>
 
-      <PreviewCard title="时间螺旋" source="极坐标螺旋展开时序" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="时间螺旋" source="极坐标螺旋展开时序" previewClassName="h-72 p-0" fullWidth>
         <TimeSpiral />
       </PreviewCard>
 
-      <PreviewCard title="密度声纹" source="环形频谱 + 中心波形" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="密度声纹" source="环形频谱 + 中心波形" previewClassName="h-72 p-0" fullWidth>
         <DensityVoiceprint />
       </PreviewCard>
 
-      <PreviewCard title="流向场" source="双旋涡向量场 + 拖尾" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="流向场" source="双旋涡向量场 + 拖尾" previewClassName="h-72 p-0" fullWidth>
         <FlowVectorField />
       </PreviewCard>
 
-      <PreviewCard title="蜂群分布" source="分类散点垂直避让" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="蜂群分布" source="分类散点垂直避让" previewClassName="h-72 p-0" fullWidth>
         <Beeswarm />
       </PreviewCard>
 
-      <PreviewCard title="弦图" source="8 类别流量丝带" previewClassName="h-72 p-0" fullWidth>
+      <PreviewCard group="实验性可视化" title="弦图" source="8 类别流量丝带" previewClassName="h-72 p-0" fullWidth>
         <ChordDiagram />
       </PreviewCard>
     </>

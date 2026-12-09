@@ -145,7 +145,7 @@ export function ModernChartSection() {
   return (
     <>
 {/* ══════ 柱状 6 个 ══════ */}
-      <PreviewCard title="柱状 · 圆角单色" source="Recharts · radius + 单色" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 圆角单色" source="Recharts · radius + 单色" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
           <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
@@ -157,7 +157,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 双系列对比" source="Recharts · 并排 + 共用 tooltip" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 双系列对比" source="Recharts · 并排 + 共用 tooltip" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
           <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
@@ -171,7 +171,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 堆叠" source="Recharts · stackId" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 堆叠" source="Recharts · stackId" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg3} className="h-full w-full">
           <BarChart data={channel} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
@@ -186,7 +186,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 横向榜单" source="Recharts · layout=vertical" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 横向榜单" source="Recharts · layout=vertical" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={{ value: { label: "访问量", color: "var(--chart-1)" } }} className="h-full w-full">
           <BarChart data={ranking} {...ANIM} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>
             <CartesianGrid horizontal={false} strokeDasharray="3 3" opacity={0.3} />
@@ -198,7 +198,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 柔和渐变" source="Recharts · linearGradient fill" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 柔和渐变" source="Recharts · linearGradient fill" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
           <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
@@ -216,7 +216,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 柱线组合" source="ComposedChart · Bar + Line 双轴" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="柱状 · 柱线组合" source="ComposedChart · Bar + Line 双轴" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
           <ComposedChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
@@ -231,7 +231,7 @@ export function ModernChartSection() {
       </PreviewCard>
 
       {/* ══════ 曲线 6 个 ══════ */}
-      <PreviewCard title="曲线 · 平滑面积" source="AreaChart · monotone" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 平滑面积" source="AreaChart · monotone" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
           <AreaChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
@@ -257,7 +257,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 双线对比" source="LineChart · 无填充细线" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 双线对比" source="LineChart · 无填充细线" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
           <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
@@ -271,7 +271,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 堆叠面积" source="AreaChart · stackId" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 堆叠面积" source="AreaChart · stackId" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg3} className="h-full w-full">
           <AreaChart data={channel} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
@@ -294,7 +294,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 阶梯" source="LineChart · type=step" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 阶梯" source="LineChart · type=step" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
           <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
@@ -306,7 +306,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 标记关键点" source="LineChart · dot 只标峰值" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 标记关键点" source="LineChart · dot 只标峰值" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
           <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
@@ -325,7 +325,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 虚线参考" source="LineChart · 实测 vs 预测" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="曲线 · 虚线参考" source="LineChart · 实测 vs 预测" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
           <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
@@ -347,7 +347,7 @@ export function ModernChartSection() {
       </PreviewCard>
 
       {/* ══════ 饼图 6 个 ══════ */}
-      <PreviewCard title="饼图 · 圆角环形" source="PieChart · cornerRadius + 间隔" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 圆角环形" source="PieChart · cornerRadius + 间隔" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
             <ChartTooltip content={<TipPie />} />
@@ -370,7 +370,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 中心数值" source="PieChart · Label 居中" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 中心数值" source="PieChart · Label 居中" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
             <ChartTooltip content={<TipPie />} />
@@ -389,7 +389,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 半环仪表" source="PieChart · startAngle 180" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 半环仪表" source="PieChart · startAngle 180" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
             <ChartTooltip content={<TipPie />} />
@@ -414,7 +414,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 细环" source="PieChart · innerRadius 76%" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 细环" source="PieChart · innerRadius 76%" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
             <ChartTooltip content={<TipPie />} />
@@ -437,7 +437,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 双环嵌套" source="两个 Pie 叠放" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 双环嵌套" source="两个 Pie 叠放" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
             <ChartTooltip content={<TipPie />} />
@@ -456,7 +456,7 @@ export function ModernChartSection() {
         </ChartContainer>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 径向条形" source="RadialBarChart · 多环进度" previewClassName="h-72 p-4" fullWidth>
+      <PreviewCard group="现代 · Recharts 极简" title="饼图 · 径向条形" source="RadialBarChart · 多环进度" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <RadialBarChart data={share} innerRadius="24%" outerRadius="96%" startAngle={90} endAngle={-270}>
             <PolarGrid strokeOpacity={0.15} />

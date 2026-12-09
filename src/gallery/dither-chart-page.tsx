@@ -89,7 +89,7 @@ export function DitherChartSection() {
   return (
     <>
 {/* ══════ 柱状 10 个 ══════ */}
-      <PreviewCard title="柱状 · 渐变柱" source="Dither Kit · gradient" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 渐变柱" source="Dither Kit · gradient" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -101,7 +101,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 双系列分组" source="Dither Kit · 两组并列" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 双系列分组" source="Dither Kit · 两组并列" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -114,7 +114,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 堆叠" source="Dither Kit · stackType=stacked" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 堆叠" source="Dither Kit · stackType=stacked" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2} stackType="stacked">
             <XAxis dataKey="month" />
@@ -127,7 +127,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 点阵填充" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 点阵填充" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg3}>
             <XAxis dataKey="month" />
@@ -141,7 +141,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 斜线填充" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 斜线填充" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -153,7 +153,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 实心" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 实心" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -166,7 +166,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 可点击选中" source="Dither Kit · isClickable（点柱或图例切换）" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 可点击选中" source="Dither Kit · isClickable（点柱或图例切换）" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={threeSeries} config={cfg3}>
             <XAxis dataKey="month" />
@@ -180,7 +180,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 虚线描边" source="Dither Kit · strokeVariant=dashed" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 虚线描边" source="Dither Kit · strokeVariant=dashed" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -193,7 +193,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 密集数据（40 天）" source="Dither Kit · 高密度" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 密集数据（40 天）" source="Dither Kit · 高密度" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={dense} config={cfgDense}>
             <XAxis dataKey="day" />
@@ -204,7 +204,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="柱状 · 带参考线" source="Dither Kit · ReferenceLine 均值线" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="柱状 · 带参考线" source="Dither Kit · ReferenceLine 均值线" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -219,7 +219,7 @@ export function DitherChartSection() {
       </PreviewCard>
 
       {/* ══════ 曲线 10 个 ══════ */}
-      <PreviewCard title="曲线 · 渐变面积" source="Dither Kit · AreaChart + gradient" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 渐变面积" source="Dither Kit · AreaChart + gradient" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -231,7 +231,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 折线" source="Dither Kit · LineChart + Line" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 折线" source="Dither Kit · LineChart + Line" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <LineChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -244,7 +244,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 堆叠面积" source="Dither Kit · stackType=stacked" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 堆叠面积" source="Dither Kit · stackType=stacked" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={threeSeries} config={cfg3} stackType="stacked">
             <XAxis dataKey="month" />
@@ -258,7 +258,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 点阵面积" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 点阵面积" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -271,7 +271,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 斜线面积" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 斜线面积" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={threeSeries} config={cfg3}>
             <XAxis dataKey="month" />
@@ -284,7 +284,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 实心面积" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 实心面积" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -297,7 +297,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 虚线" source="Dither Kit · strokeVariant=dashed" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 虚线" source="Dither Kit · strokeVariant=dashed" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <LineChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -310,7 +310,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 可选中" source="Dither Kit · isClickable" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 可选中" source="Dither Kit · isClickable" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={threeSeries} config={cfg3}>
             <XAxis dataKey="month" />
@@ -324,7 +324,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 密集 40 点" source="Dither Kit · 高频数据" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 密集 40 点" source="Dither Kit · 高频数据" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={dense} config={cfgDense}>
             <XAxis dataKey="day" />
@@ -335,7 +335,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="曲线 · 双系列对比" source="Dither Kit · 渐变 vs 斜线" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="曲线 · 双系列对比" source="Dither Kit · 渐变 vs 斜线" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <AreaChart data={twoSeries} config={cfg2}>
             <XAxis dataKey="month" />
@@ -350,7 +350,7 @@ export function DitherChartSection() {
       </PreviewCard>
 
       {/* ══════ 饼图 10 个 ══════ */}
-      <PreviewCard title="饼图 · 基础" source="Dither Kit · PieChart" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 基础" source="Dither Kit · PieChart" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={browsers} config={cfgPie} dataKey="visitors" nameKey="browser">
             <Legend isClickable align="center" />
@@ -360,7 +360,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 甜甜圈" source="Dither Kit · innerRadius=0.5" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 甜甜圈" source="Dither Kit · innerRadius=0.5" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={browsers} config={cfgPie} dataKey="visitors" nameKey="browser" innerRadius={0.5}>
             <Legend isClickable align="center" />
@@ -370,7 +370,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 细环" source="Dither Kit · innerRadius=0.72" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 细环" source="Dither Kit · innerRadius=0.72" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={browsers} config={cfgPie} dataKey="visitors" nameKey="browser" innerRadius={0.72}>
             <Legend isClickable align="center" />
@@ -380,7 +380,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 点阵填充" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 点阵填充" source="Dither Kit · variant=dotted" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={sixSlices} config={cfgPie6} dataKey="visitors" nameKey="browser">
             <Legend isClickable align="center" />
@@ -390,7 +390,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 斜线填充" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 斜线填充" source="Dither Kit · variant=hatched" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={sixSlices} config={cfgPie6} dataKey="visitors" nameKey="browser" innerRadius={0.42}>
             <Legend isClickable align="center" />
@@ -400,7 +400,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 实心" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 实心" source="Dither Kit · variant=solid" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={browsers} config={cfgPie} dataKey="visitors" nameKey="browser" innerRadius={0.55}>
             <Legend isClickable align="center" />
@@ -410,7 +410,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 六分类" source="Dither Kit · 6 个扇区" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 六分类" source="Dither Kit · 6 个扇区" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={sixSlices} config={cfgPie6} dataKey="visitors" nameKey="browser" innerRadius={0.3}>
             <Legend isClickable align="center" />
@@ -420,7 +420,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 粗环" source="Dither Kit · innerRadius=0.62" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 粗环" source="Dither Kit · innerRadius=0.62" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={sixSlices} config={cfgPie6} dataKey="visitors" nameKey="browser" innerRadius={0.62}>
             <Legend isClickable align="center" />
@@ -430,7 +430,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 极细环" source="Dither Kit · innerRadius=0.82" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 极细环" source="Dither Kit · innerRadius=0.82" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={sixSlices} config={cfgPie6} dataKey="visitors" nameKey="browser" innerRadius={0.82}>
             <Legend isClickable align="center" />
@@ -440,7 +440,7 @@ export function DitherChartSection() {
         </div>
       </PreviewCard>
 
-      <PreviewCard title="饼图 · 无图例" source="Dither Kit · 纯图 + 提示" previewClassName="h-72 p-3" fullWidth>
+      <PreviewCard group="1-bit 抖动点阵" title="饼图 · 无图例" source="Dither Kit · 纯图 + 提示" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <PieChart data={browsers} config={cfgPie} dataKey="visitors" nameKey="browser" innerRadius={0.48}>
             <Tooltip />
