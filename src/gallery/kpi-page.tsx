@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState, useMemo } from "react"
 import { PreviewCard, GalleryPage } from "@/gallery/frame"
 import { CountUp } from "@/components/lightswind/count-up"
+import {
+  BoldNeonHero,
+  BoldGradientNumber,
+  BoldRingHero,
+  BoldScanline,
+  BoldSplit,
+  BoldStacked,
+  BoldRings,
+  BoldThermo,
+  BoldFunnel,
+  BoldRadar,
+  BoldBento,
+  BoldPulse,
+} from "@/gallery/kpi-bold"
 
 /* ─────────────────────────────────────────────
    通用工具
@@ -968,6 +982,53 @@ export function KpiPage() {
 
       <PreviewCard title="迷你仪表盘卡" source="三个半圆弧线并排" align="start">
         <CardGauges />
+      </PreviewCard>
+      <PreviewCard group="大胆配色 · 深色霓虹" title="霓虹大数字" source="52px 数字 + 文字辉光 + 逐根生长的柱" align="start" lockedDark>
+        <div className="w-full"><BoldNeonHero tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="渐变数字卡" source="渐变文字 + 分段占比条" align="start" lockedDark>
+        <div className="w-full"><BoldGradientNumber tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="进度光环卡" source="大环 + drop-shadow 辉光 + 明细" align="start" lockedDark>
+        <div className="w-full"><BoldRingHero tone="ember" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="扫描线卡" source="CRT 质感 + 移动扫描带" align="start" lockedDark>
+        <div className="w-full"><BoldScanline tone="midnight" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="分屏对比卡" source="左右两半 + 底部比例条" align="start" lockedDark>
+        <div className="w-full"><BoldSplit tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="堆叠占比卡" source="40px 百分比 + 三段堆叠" align="start" lockedDark>
+        <div className="w-full"><BoldStacked tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="环形阵列卡" source="四小环并排，各带辉光" align="start" lockedDark>
+        <div className="w-full"><BoldRings tone="ember" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="温度计卡" source="竖直液柱 + 渐变 + 发光" align="start" lockedDark>
+        <div className="w-full"><BoldThermo tone="midnight" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="漏斗卡" source="四级递进，宽度即转化" align="start" lockedDark>
+        <div className="w-full"><BoldFunnel tone="magenta" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="迷你雷达卡" source="六轴雷达 + 右侧数值" align="start" lockedDark>
+        <div className="w-full"><BoldRadar tone="emerald" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="Bento 组合卡" source="3 列网格，大格 + 小格 + 长条" align="start" lockedDark>
+        <div className="w-full"><BoldBento tone="ember" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="大胆配色 · 深色霓虹" title="脉冲卡" source="呼吸光晕 + 30 天状态条" align="start" lockedDark>
+        <div className="w-full"><BoldPulse tone="midnight" /></div>
       </PreviewCard>
     </GalleryPage>
   )
