@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-ripple-button
+ * @label 波纹按钮
+ * @source shadcn
+ */
 import React, {
   useCallback,
   useEffect,
@@ -131,3 +137,5 @@ export const RippleButton = React.forwardRef<
 )
 
 RippleButton.displayName = "RippleButton"
+
+export default RippleButton

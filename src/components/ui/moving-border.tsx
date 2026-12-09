@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-moving-border
+ * @label 移动边框
+ * @source shadcn
+ */
 "use client";
 import React from "react";
 import {
@@ -137,3 +143,5 @@ export const MovingBorder = ({
     </>
   );
 };
+
+export default Button

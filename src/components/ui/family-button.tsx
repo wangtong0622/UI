@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-family-button
+ * @label 家庭按钮
+ * @source shadcn
+ */
 import { useState, type FC, type ReactNode } from "react"
 import { PlusIcon, XIcon } from "lucide-react"
 import { motion } from "motion/react"

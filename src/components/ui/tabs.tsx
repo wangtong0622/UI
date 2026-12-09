@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-tabs
+ * @label 标签页·基础
+ * @source shadcn
+ */
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -77,3 +83,5 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+
+export default Tabs

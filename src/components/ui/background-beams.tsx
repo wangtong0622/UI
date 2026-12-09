@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-background-beams
+ * @label 背景光束
+ * @source shadcn
+ */
 "use client";
 import React from "react";
 import { motion } from "motion/react";
@@ -139,3 +145,5 @@ export const BackgroundBeams = React.memo(
 );
 
 BackgroundBeams.displayName = "BackgroundBeams";
+
+export default BackgroundBeams

@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-sonner
+ * @label 消息提示
+ * @source shadcn
+ */
 import { useTheme } from "@/lib/theme"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
@@ -45,3 +51,5 @@ const Toaster = ({ ...props }: ToasterProps) => {
 }
 
 export { Toaster }
+
+export default Toaster

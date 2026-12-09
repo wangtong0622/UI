@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-blur-fade
+ * @label 模糊淡入
+ * @source shadcn
+ */
 import { useRef } from "react"
 import {
   AnimatePresence,
@@ -90,3 +96,5 @@ export function BlurFade({
     </AnimatePresence>
   )
 }
+
+export default BlurFade

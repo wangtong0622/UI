@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-drawer
+ * @label 抽屉
+ * @source shadcn
+ */
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
@@ -223,3 +229,5 @@ export {
   DrawerTitle,
   DrawerDescription,
 }
+
+export default Drawer

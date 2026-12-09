@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-timeline
+ * @label 时间线
+ * @source shadcn
+ */
 "use client";
 import {
   useScroll,
@@ -87,3 +93,5 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
     </div>
   );
 };
+
+export default Timeline

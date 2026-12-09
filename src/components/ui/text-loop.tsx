@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-text-loop
+ * @label 文字循环
+ * @source shadcn
+ */
 'use client';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'motion/react';
@@ -65,3 +71,5 @@ export function TextLoop({
     </div>
   );
 }
+
+export default TextLoop

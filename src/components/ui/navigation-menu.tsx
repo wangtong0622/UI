@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-navigation-menu
+ * @label 导航菜单
+ * @source shadcn
+ */
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
@@ -165,3 +171,5 @@ export {
   navigationMenuTriggerStyle,
   NavigationMenuPositioner,
 }
+
+export default NavigationMenu

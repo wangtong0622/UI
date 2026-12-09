@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-date-picker
+ * @label 日期选择
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -374,3 +380,5 @@ function DateRangePicker({
 
 export { DatePicker, DateRangePicker }
 export type { DatePickerProps, DateRangePickerProps }
+
+export default DatePicker

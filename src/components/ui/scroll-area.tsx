@@ -1,3 +1,9 @@
+/**
+ * @gallery scroll
+ * @id ui-scroll-area
+ * @label 滚动区
+ * @source shadcn
+ */
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 import { cn } from "cn"
 
@@ -49,3 +55,5 @@ function ScrollBar({
 }
 
 export { ScrollArea, ScrollBar }
+
+export default ScrollArea

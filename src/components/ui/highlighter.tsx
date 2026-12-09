@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-highlighter
+ * @label 荧光标记
+ * @source shadcn
+ */
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
@@ -100,3 +106,5 @@ export function Highlighter({
     </span>
   )
 }
+
+export default Highlighter

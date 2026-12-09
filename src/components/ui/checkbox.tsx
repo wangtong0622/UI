@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-checkbox
+ * @label 勾选框
+ * @source shadcn
+ */
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "cn"
 import { CheckIcon } from "lucide-react"
@@ -24,3 +30,5 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
 }
 
 export { Checkbox }
+
+export default Checkbox

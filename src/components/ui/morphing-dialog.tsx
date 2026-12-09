@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-morphing-dialog
+ * @label 形变对话框
+ * @source shadcn
+ */
 'use client';
 
 import React, {
@@ -420,3 +426,5 @@ export {
   MorphingDialogDescription,
   MorphingDialogImage,
 };
+
+export default MorphingDialog

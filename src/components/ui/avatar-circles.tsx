@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-avatar-circles
+ * @label 头像圈
+ * @source shadcn
+ */
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -47,3 +53,5 @@ export const AvatarCircles = ({
     </div>
   )
 }
+
+export default AvatarCircles

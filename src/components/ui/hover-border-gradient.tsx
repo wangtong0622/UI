@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-hover-border-gradient
+ * @label 悬停渐变边框
+ * @source shadcn
+ */
 "use client";
 import React, { useState, useEffect } from "react";
 
@@ -97,3 +103,5 @@ export function HoverBorderGradient({
     </Tag>
   );
 }
+
+export default HoverBorderGradient

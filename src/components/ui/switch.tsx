@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-switch
+ * @label 开关·基础
+ * @source shadcn
+ */
 "use client"
 
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
@@ -29,3 +35,5 @@ function Switch({
 }
 
 export { Switch }
+
+export default Switch

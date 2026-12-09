@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-word-rotate
+ * @label 词语轮换
+ * @source shadcn
+ */
 import { useEffect, useState } from "react"
 import {
   AnimatePresence,
@@ -53,3 +59,5 @@ export function WordRotate({
     </div>
   )
 }
+
+export default WordRotate

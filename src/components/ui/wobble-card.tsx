@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-wobble-card
+ * @label 摇晃卡片
+ * @source shadcn
+ */
 "use client";
 import React, { useState } from "react";
 import { motion } from "motion/react";
@@ -76,3 +82,5 @@ const Noise = () => {
     ></div>
   );
 };
+
+export default WobbleCard

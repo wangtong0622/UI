@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-pulsating-button
+ * @label 脉冲按钮
+ * @source shadcn
+ */
 "use client"
 
 import React, { useImperativeHandle, useLayoutEffect, useRef } from "react"
@@ -125,3 +131,5 @@ export const PulsatingButton = React.forwardRef<
 )
 
 PulsatingButton.displayName = "PulsatingButton"
+
+export default PulsatingButton

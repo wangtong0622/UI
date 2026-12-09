@@ -1,3 +1,9 @@
+/**
+ * @gallery media
+ * @id ui-infinite-slider
+ * @label 无限滑块
+ * @source shadcn
+ */
 'use client';
 import { cn } from '@/lib/utils';
 import { useMotionValue, animate, motion } from 'motion/react';
@@ -110,3 +116,5 @@ export function InfiniteSlider({
     </div>
   );
 }
+
+export default InfiniteSlider

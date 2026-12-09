@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-chart
+ * @label 图表
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 import * as RechartsPrimitive from "recharts"
@@ -368,3 +374,5 @@ export {
   ChartLegendContent,
   ChartStyle,
 }
+
+export default ChartContainer

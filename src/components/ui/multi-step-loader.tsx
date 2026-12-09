@@ -1,3 +1,9 @@
+/**
+ * @gallery loader
+ * @id ui-multi-step-loader
+ * @label 多步加载
+ * @source shadcn
+ */
 "use client";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
@@ -144,3 +150,5 @@ export const MultiStepLoader = ({
     </AnimatePresence>
   );
 };
+
+export default MultiStepLoader

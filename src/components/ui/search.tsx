@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-search
+ * @label 搜索框
+ * @source shadcn
+ */
 "use client";
 
 import { motion, useAnimation } from "motion/react";
@@ -92,3 +98,5 @@ const SearchIcon = forwardRef<SearchIconHandle, SearchIconProps>(
 SearchIcon.displayName = "SearchIcon";
 
 export { SearchIcon };
+
+export default SearchIcon

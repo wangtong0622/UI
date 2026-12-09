@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-input
+ * @label 输入框
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -183,3 +189,5 @@ export {
   useMergedRef,
 }
 export type { InputControl, InputCountProps, InputProps }
+
+export default Input

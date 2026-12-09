@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-sparkles-text
+ * @label 星光文字
+ * @source shadcn
+ */
 "use client"
 
 import {
@@ -166,3 +172,5 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
     </div>
   )
 }
+
+export default SparklesText

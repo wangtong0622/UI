@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-input-otp
+ * @label 验证码输入·基础
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 import { OTPInput, OTPInputContext } from "input-otp"
@@ -82,3 +88,5 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
 }
 
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
+
+export default InputOTP

@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-sheet
+ * @label 侧滑面板
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -328,3 +334,5 @@ export {
   DialogLayerProvider,
   useDialogLayer,
 }
+
+export default Sheet

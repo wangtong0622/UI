@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-metal-button
+ * @label 金属按钮
+ * @source shadcn
+ */
 import type { ComponentProps, CSSProperties } from "react"
 import { forwardRef } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -143,3 +149,5 @@ export const MetalIconButton = forwardRef<HTMLDivElement, MetalIconButtonProps>(
 )
 
 MetalIconButton.displayName = "MetalIconButton"
+
+export default MetalButton

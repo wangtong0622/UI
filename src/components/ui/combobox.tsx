@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-combobox
+ * @label 组合框
+ * @source shadcn
+ */
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { useDirection } from "@base-ui/react/direction-provider"
@@ -576,3 +582,5 @@ export type {
   ComboboxChipsProps,
   ComboboxChipProps,
 }
+
+export default Combobox

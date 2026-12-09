@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-animated-testimonials
+ * @label 评价轮播
+ * @source shadcn
+ */
 "use client";
 
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
@@ -163,3 +169,5 @@ export const AnimatedTestimonials = ({
     </div>
   );
 };
+
+export default AnimatedTestimonials

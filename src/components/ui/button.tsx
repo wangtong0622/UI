@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-button
+ * @label 按钮·基础
+ * @source shadcn
+ */
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { IconAlertCircle, IconCircleCheck } from "@tabler/icons-react"
@@ -391,3 +397,5 @@ function Button({
 
 export { Button, buttonVariants, useButtonFeedback }
 export type { ButtonProps, ButtonStatus, ButtonFeedbackOptions }
+
+export default Button

@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-text-generate-effect
+ * @label 文字生成效果
+ * @source shadcn
+ */
 "use client";
 import { useEffect } from "react";
 import { motion, stagger, useAnimate } from "motion/react";
@@ -60,3 +66,5 @@ export const TextGenerateEffect = ({
     </div>
   );
 };
+
+export default TextGenerateEffect

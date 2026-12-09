@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-flickering-grid
+ * @label 闪烁网格
+ * @source shadcn
+ */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
@@ -194,3 +200,5 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     </div>
   )
 }
+
+export default FlickeringGrid

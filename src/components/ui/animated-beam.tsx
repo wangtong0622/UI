@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-animated-beam
+ * @label 动画光束
+ * @source shadcn
+ */
 "use client"
 
 import { useEffect, useId, useState, type RefObject } from "react"
@@ -187,3 +193,5 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     </svg>
   )
 }
+
+export default AnimatedBeam

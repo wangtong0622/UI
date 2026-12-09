@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-shine-border
+ * @label 闪光边框
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -61,3 +67,5 @@ export function ShineBorder({
     />
   )
 }
+
+export default ShineBorder

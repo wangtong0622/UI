@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-calendar
+ * @label 日历
+ * @source shadcn
+ */
 import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import {
@@ -667,3 +673,5 @@ function CalendarWeekNumber({ children, className, ...rest }: WeekNumberProps) {
 
 export { Calendar, CalendarDayButton, useToday }
 export type { CalendarProps }
+
+export default Calendar

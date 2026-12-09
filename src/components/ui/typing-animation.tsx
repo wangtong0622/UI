@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-typing-animation
+ * @label 打字动画
+ * @source shadcn
+ */
 import {
   useEffect,
   useMemo,
@@ -234,3 +240,5 @@ export function TypingAnimation({
     </MotionComponent>
   )
 }
+
+export default TypingAnimation

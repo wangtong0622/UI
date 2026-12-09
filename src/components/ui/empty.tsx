@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-empty
+ * @label 空状态·基础
+ * @source shadcn
+ */
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -101,3 +107,5 @@ export {
   EmptyContent,
   EmptyMedia,
 }
+
+export default Empty

@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-minimal-card
+ * @label 极简卡片·基础
+ * @source shadcn
+ */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

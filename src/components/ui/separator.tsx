@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-separator
+ * @label 分隔线
+ * @source shadcn
+ */
 "use client"
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
@@ -22,3 +28,5 @@ function Separator({
 }
 
 export { Separator }
+
+export default Separator

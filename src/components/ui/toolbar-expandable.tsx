@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-toolbar-expandable
+ * @label 可展开工具栏
+ * @source shadcn
+ */
 'use client';
 
 import { useEffect, useRef, useState } from 'react';

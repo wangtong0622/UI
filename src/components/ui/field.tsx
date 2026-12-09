@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-field
+ * @label 表单字段
+ * @source shadcn
+ */
 "use client"
 
 import { useMemo } from "react"
@@ -236,3 +242,5 @@ export {
   FieldContent,
   FieldTitle,
 }
+
+export default Field

@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-interactive-hover-button
+ * @label 交互悬停按钮
+ * @source shadcn
+ */
 import { ArrowRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -28,3 +34,5 @@ export function InteractiveHoverButton({
     </button>
   )
 }
+
+export default InteractiveHoverButton

@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-radio-group
+ * @label 单选组
+ * @source shadcn
+ */
 "use client"
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
@@ -35,3 +41,5 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
 }
 
 export { RadioGroup, RadioGroupItem }
+
+export default RadioGroup

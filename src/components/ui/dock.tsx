@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-dock
+ * @label 程序坞
+ * @source shadcn
+ */
 "use client"
 
 import React, { useRef, type PropsWithChildren } from "react"
@@ -152,3 +158,5 @@ const DockIcon = ({
 DockIcon.displayName = "DockIcon"
 
 export { Dock, DockIcon, dockVariants }
+
+export default Dock

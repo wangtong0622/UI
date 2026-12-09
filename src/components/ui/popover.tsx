@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-popover
+ * @label 气泡卡片
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -267,3 +273,5 @@ export {
   createPopoverHandle,
 }
 export type { PopoverContentProps }
+
+export default Popover

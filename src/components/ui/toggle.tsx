@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-toggle
+ * @label 切换按钮
+ * @source shadcn
+ */
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -40,3 +46,5 @@ function Toggle({
 }
 
 export { Toggle, toggleVariants }
+
+export default Toggle

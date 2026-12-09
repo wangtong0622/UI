@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-hover-card
+ * @label 悬浮卡
+ * @source shadcn
+ */
 "use client"
 
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
@@ -48,3 +54,5 @@ function HoverCardContent({
 }
 
 export { HoverCard, HoverCardTrigger, HoverCardContent }
+
+export default HoverCard

@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-3d-pin
+ * @label 3D 图钉
+ * @source shadcn
+ */
 "use client";
 import React, { useState } from "react";
 import { motion } from "motion/react";
@@ -164,3 +170,5 @@ export const PinPerspective = ({
     </motion.div>
   );
 };
+
+export default PinContainer

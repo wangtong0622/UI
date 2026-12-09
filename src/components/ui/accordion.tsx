@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-accordion
+ * @label 手风琴
+ * @source shadcn
+ */
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "cn"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
@@ -69,3 +75,5 @@ function AccordionContent({
 }
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
+
+export default Accordion

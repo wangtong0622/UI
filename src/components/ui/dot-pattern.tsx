@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-dot-pattern
+ * @label 点阵图案
+ * @source shadcn
+ */
 import React, { useEffect, useId, useRef, useState } from "react"
 import { motion } from "motion/react"
 
@@ -181,3 +187,5 @@ export function DotPattern({
     </svg>
   )
 }
+
+export default DotPattern

@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-sliding-number
+ * @label 滑动数字
+ * @source shadcn
+ */
 'use client';
 import { useEffect, useId } from 'react';
 import {
@@ -120,3 +126,5 @@ export function SlidingNumber({
     </div>
   );
 }
+
+export default SlidingNumber

@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-card
+ * @label 卡片
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 
@@ -100,3 +106,5 @@ export {
   CardDescription,
   CardContent,
 }
+
+export default Card

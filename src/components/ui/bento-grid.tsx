@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-bento-grid
+ * @label 便当格子
+ * @source shadcn
+ */
 import { type ComponentPropsWithoutRef, type ReactNode } from "react"
 import { ArrowRightIcon } from "@radix-ui/react-icons"
 
@@ -87,3 +93,5 @@ const BentoCard = ({
 )
 
 export { BentoCard, BentoGrid }
+
+export default BentoCard

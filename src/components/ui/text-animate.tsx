@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-text-animate
+ * @label 文字动画
+ * @source shadcn
+ */
 "use client"
 
 import { memo } from "react"
@@ -443,3 +449,5 @@ const TextAnimateBase = ({
 
 // Export the memoized version
 export const TextAnimate = memo(TextAnimateBase)
+
+export default TextAnimate

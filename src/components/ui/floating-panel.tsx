@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-floating-panel
+ * @label 浮动面板
+ * @source shadcn
+ */
 "use client"
 
 import React, {

@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-warp-background
+ * @label 扭曲背景
+ * @source shadcn
+ */
 "use client"
 
 import React, {
@@ -155,3 +161,5 @@ export const WarpBackground: React.FC<WarpBackgroundProps> = ({
     </div>
   )
 }
+
+export default WarpBackground

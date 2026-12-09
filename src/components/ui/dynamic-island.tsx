@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-dynamic-island
+ * @label 灵动岛
+ * @source shadcn
+ */
 import React, {
   createContext,
   useCallback,
@@ -536,4 +542,4 @@ export {
   DynamicIslandProvider,
 }
 
-export default DynamicIsland
+export default DynamicContainer

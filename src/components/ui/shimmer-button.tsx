@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-shimmer-button
+ * @label 微光按钮
+ * @source shadcn
+ */
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
@@ -94,3 +100,5 @@ export const ShimmerButton = React.forwardRef<
 )
 
 ShimmerButton.displayName = "ShimmerButton"
+
+export default ShimmerButton

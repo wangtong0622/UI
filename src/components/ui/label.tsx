@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-label
+ * @label 表单标签
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 
@@ -15,3 +21,5 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
 }
 
 export { Label }
+
+export default Label

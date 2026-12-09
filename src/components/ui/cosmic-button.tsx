@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-cosmic-button
+ * @label 宇宙按钮
+ * @source shadcn
+ */
 "use client"
 
 import type { ComponentPropsWithoutRef } from "react"
@@ -101,3 +107,5 @@ export function CosmicButton<E extends "a" | "button" = "a">({
     </button>
   )
 }
+
+export default CosmicButton

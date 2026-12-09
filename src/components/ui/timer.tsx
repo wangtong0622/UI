@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-timer
+ * @label 计时器·基础
+ * @source shadcn
+ */
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Clock } from "lucide-react"
@@ -354,3 +360,5 @@ export function useTimer({
     stop,
   }
 }
+
+export default TimerRoot

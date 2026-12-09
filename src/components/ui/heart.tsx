@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-heart
+ * @label 爱心
+ * @source shadcn
+ */
 "use client";
 
 import { motion, useAnimation } from "motion/react";
@@ -88,3 +94,5 @@ const HeartIcon = forwardRef<HeartIconHandle, HeartIconProps>(
 HeartIcon.displayName = "HeartIcon";
 
 export { HeartIcon };
+
+export default HeartIcon

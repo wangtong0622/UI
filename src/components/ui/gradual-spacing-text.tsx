@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-gradual-spacing-text
+ * @label 渐变间距文字
+ * @source shadcn
+ */
 import clsx from "clsx"
 import { AnimatePresence, motion } from "motion/react"
 
@@ -40,3 +46,5 @@ export const GradualSpacingText: React.FC<GradualSpacingTextProps> = ({
     </div>
   )
 }
+
+export default GradualSpacingText

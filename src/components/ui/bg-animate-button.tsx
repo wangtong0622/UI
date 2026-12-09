@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-bg-animate-button
+ * @label 背景动画按钮
+ * @source shadcn
+ */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva } from "class-variance-authority"

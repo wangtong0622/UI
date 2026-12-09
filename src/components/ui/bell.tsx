@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-bell
+ * @label 铃铛
+ * @source shadcn
+ */
 "use client";
 
 import type { Variants } from "motion/react";
@@ -91,3 +97,5 @@ const BellIcon = forwardRef<BellIconHandle, BellIconProps>(
 BellIcon.displayName = "BellIcon";
 
 export { BellIcon };
+
+export default BellIcon

@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-number-flow
+ * @label 数字流动
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -507,3 +513,5 @@ export {
   type NumberFlowProps,
   type NumberFlowTrend,
 }
+
+export default NumberFlow

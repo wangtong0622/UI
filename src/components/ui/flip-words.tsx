@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-flip-words
+ * @label 翻转词语
+ * @source shadcn
+ */
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -96,3 +102,5 @@ export const FlipWords = ({
     </AnimatePresence>
   );
 };
+
+export default FlipWords

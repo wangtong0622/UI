@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-lamp
+ * @label 灯罩光
+ * @source shadcn
+ */
 "use client";
 import React from "react";
 import { motion } from "motion/react";

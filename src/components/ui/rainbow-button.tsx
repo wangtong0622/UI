@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-rainbow-button
+ * @label 彩虹按钮
+ * @source shadcn
+ */
 import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -59,3 +65,5 @@ const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
 RainbowButton.displayName = "RainbowButton"
 
 export { RainbowButton, rainbowButtonVariants, type RainbowButtonProps }
+
+export default RainbowButton

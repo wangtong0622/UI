@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-shiny-button
+ * @label 闪光按钮·基础
+ * @source shadcn
+ */
 import React from "react"
 import { motion, type MotionProps } from "motion/react"
 
@@ -70,3 +76,5 @@ export const ShinyButton = React.forwardRef<
 })
 
 ShinyButton.displayName = "ShinyButton"
+
+export default ShinyButton

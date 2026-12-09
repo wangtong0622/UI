@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-animated-shiny-text
+ * @label 闪光文字·基础
+ * @source shadcn
+ */
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -40,3 +46,5 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
     </span>
   )
 }
+
+export default AnimatedShinyText

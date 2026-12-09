@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-table
+ * @label 表格
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 
@@ -111,3 +117,5 @@ export {
   TableCell,
   TableCaption,
 }
+
+export default Table

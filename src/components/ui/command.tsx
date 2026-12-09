@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-command
+ * @label 命令面板
+ * @source shadcn
+ */
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { cn } from "cn"
@@ -192,3 +198,5 @@ export {
   CommandShortcut,
   CommandSeparator,
 }
+
+export default Command

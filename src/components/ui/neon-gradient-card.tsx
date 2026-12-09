@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-neon-gradient-card
+ * @label 霓虹渐变卡
+ * @source shadcn
+ */
 "use client"
 
 import {
@@ -146,3 +152,5 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
     </div>
   )
 }
+
+export default NeonGradientCard

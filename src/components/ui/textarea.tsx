@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-textarea
+ * @label 文本域
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 
@@ -15,3 +21,5 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
 }
 
 export { Textarea }
+
+export default Textarea

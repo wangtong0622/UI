@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-kbd
+ * @label 键帽
+ * @source shadcn
+ */
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -191,3 +197,5 @@ function KbdGroup({
 
 export { Kbd, KbdGroup, kbdVariants, useHeldKeys }
 export type { KbdGroupProps, KbdProps }
+
+export default Kbd

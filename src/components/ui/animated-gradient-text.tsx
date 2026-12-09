@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-animated-gradient-text
+ * @label 动画渐变文字
+ * @source shadcn
+ */
 import { type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
@@ -35,3 +41,5 @@ export function AnimatedGradientText({
     </span>
   )
 }
+
+export default AnimatedGradientText

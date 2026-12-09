@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-input-group
+ * @label 输入框组
+ * @source shadcn
+ */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -155,3 +161,5 @@ export {
   InputGroupInput,
   InputGroupTextarea,
 }
+
+export default InputGroup

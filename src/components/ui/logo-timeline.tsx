@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-logo-timeline
+ * @label 品牌时间线
+ * @source shadcn
+ */
 "use client"
 
 import { useState } from "react"
@@ -149,3 +155,5 @@ export function LogoTimeline({
     </section>
   )
 }
+
+export default LogoTimeline

@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-infinite-moving-cards
+ * @label 无限卡片流
+ * @source shadcn
+ */
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -115,3 +121,5 @@ export const InfiniteMovingCards = ({
     </div>
   );
 };
+
+export default InfiniteMovingCards

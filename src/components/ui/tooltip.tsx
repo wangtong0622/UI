@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-tooltip
+ * @label 工具提示
+ * @source shadcn
+ */
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
@@ -61,3 +67,5 @@ function TooltipContent({
 }
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+
+export default Tooltip

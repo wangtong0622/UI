@@ -1,3 +1,9 @@
+/**
+ * @gallery media
+ * @id ui-terminal
+ * @label 终端
+ * @source shadcn
+ */
 "use client"
 
 import {
@@ -298,3 +304,5 @@ export const Terminal = ({
     </SequenceContext.Provider>
   )
 }
+
+export default AnimatedSpan

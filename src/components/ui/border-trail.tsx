@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-border-trail
+ * @label 边框拖尾
+ * @source shadcn
+ */
 'use client';
 import { cn } from '@/lib/utils';
 import { motion, type Transition } from 'motion/react';
@@ -41,3 +47,5 @@ export function BorderTrail({
     </div>
   );
 }
+
+export default BorderTrail

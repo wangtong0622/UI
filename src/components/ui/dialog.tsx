@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-dialog
+ * @label 对话框
+ * @source shadcn
+ */
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
@@ -156,3 +162,5 @@ export {
   DialogTitle,
   DialogTrigger,
 }
+
+export default Dialog

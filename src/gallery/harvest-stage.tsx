@@ -113,7 +113,7 @@ let draining = false
 // 全局同时存活的 canvas / WebGL 组件上限。
 // 浏览器只允许 ~16 个 WebGL context，超了最早的会被丢弃（画面变空白）。
 // 这里用 6 —— 留足余量，因为部分背景组件内部还会再建离屏 context。
-const MAX_ACTIVE = 6
+const MAX_ACTIVE = 10
 let activeCount = 0
 /** 等名额的等待者，名额释放时立刻唤醒 */
 const waiters: Array<() => void> = []
@@ -150,7 +150,7 @@ function enqueueMount(fn: () => void) {
     void acquireSlot().then(() => {
       next()
       // 每个挂载之间留出渲染时间，避免同一帧编译多个 shader
-      window.setTimeout(step, 90)
+      window.setTimeout(step, 55)
     })
   }
   window.setTimeout(step, 60)

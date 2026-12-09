@@ -1,3 +1,9 @@
+/**
+ * @gallery scroll
+ * @id ui-scroll-progress
+ * @label 滚动进度
+ * @source shadcn
+ */
 import { motion, useScroll, type MotionProps } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -30,3 +36,5 @@ export function ScrollProgress({
     />
   )
 }
+
+export default ScrollProgress

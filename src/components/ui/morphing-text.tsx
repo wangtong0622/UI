@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-morphing-text
+ * @label 形变文字
+ * @source shadcn
+ */
 import { useCallback, useEffect, useRef } from "react"
 
 import { cn } from "@/lib/utils"
@@ -145,3 +151,5 @@ export const MorphingText: React.FC<MorphingTextProps> = ({
     <SvgFilters />
   </div>
 )
+
+export default MorphingText

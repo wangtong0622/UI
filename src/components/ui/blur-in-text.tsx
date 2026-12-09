@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-blur-in-text
+ * @label 模糊入场文字
+ * @source shadcn
+ */
 "use client"
 
 import clsx from "clsx"
@@ -35,3 +41,5 @@ export const BlurInText: React.FC<BlurInTextProps> = ({
     </motion.h1>
   )
 }
+
+export default BlurInText

@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-dropdown-menu
+ * @label 下拉菜单
+ * @source shadcn
+ */
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
@@ -263,3 +269,5 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 }
+
+export default DropdownMenu

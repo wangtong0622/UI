@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-spotlight
+ * @label 聚光灯
+ * @source shadcn
+ */
 import { cn } from "@/lib/utils";
 
 type SpotlightProps = {
@@ -53,3 +59,5 @@ export const Spotlight = ({ className, fill }: SpotlightProps) => {
     </svg>
   );
 };
+
+export default Spotlight

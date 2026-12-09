@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-toggle-group
+ * @label 切换按钮组
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -87,3 +93,5 @@ function ToggleGroupItem({
 }
 
 export { ToggleGroup, ToggleGroupItem }
+
+export default ToggleGroup

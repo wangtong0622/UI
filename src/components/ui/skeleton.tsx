@@ -1,3 +1,9 @@
+/**
+ * @gallery loader
+ * @id ui-skeleton
+ * @label 骨架屏
+ * @source shadcn
+ */
 import { cn } from "cn"
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
@@ -11,3 +17,5 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export { Skeleton }
+
+export default Skeleton

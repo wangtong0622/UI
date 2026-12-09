@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-magic-card
+ * @label 魔法卡片·基础
+ * @source shadcn
+ */
 import React, { useCallback, useEffect, useRef } from "react"
 import {
   motion,
@@ -205,3 +211,5 @@ export function MagicCard(props: MagicCardProps) {
     </motion.div>
   )
 }
+
+export default MagicCard

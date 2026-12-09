@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-slider
+ * @label 滑杆·基础
+ * @source shadcn
+ */
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
@@ -49,3 +55,5 @@ function Slider({
 }
 
 export { Slider }
+
+export default Slider

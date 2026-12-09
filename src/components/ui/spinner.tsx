@@ -1,3 +1,9 @@
+/**
+ * @gallery loader
+ * @id ui-spinner
+ * @label 加载圈
+ * @source shadcn
+ */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -121,3 +127,5 @@ function Spinner({
 
 export { Spinner, spinnerVariants, useDelayedLoading }
 export type { DelayedLoadingOptions, SpinnerProps, SpinnerVariant }
+
+export default Spinner

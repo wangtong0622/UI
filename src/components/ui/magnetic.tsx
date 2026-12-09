@@ -1,3 +1,9 @@
+/**
+ * @gallery cursor
+ * @id ui-magnetic
+ * @label 磁吸·基础
+ * @source shadcn
+ */
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -110,3 +116,5 @@ export function Magnetic({
     </motion.div>
   );
 }
+
+export default Magnetic

@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-orbiting-circles
+ * @label 轨道圆环
+ * @source shadcn
+ */
 import React from "react"
 
 import { cn } from "@/lib/utils"
@@ -69,3 +75,5 @@ export function OrbitingCircles({
     </>
   )
 }
+
+export default OrbitingCircles

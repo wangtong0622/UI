@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-border-beam
+ * @label 边框光束
+ * @source shadcn
+ */
 import { motion, type MotionStyle, type Transition } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -103,3 +109,5 @@ export const BorderBeam = ({
     </div>
   )
 }
+
+export default BorderBeam

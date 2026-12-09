@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-questionnaire
+ * @label 问卷
+ * @source shadcn
+ */
 import * as React from "react"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
 import { IconCheck } from "@tabler/icons-react"
@@ -938,3 +944,5 @@ export type {
   QuestionnaireProps,
   QuestionnaireTransition,
 }
+
+export default Questionnaire

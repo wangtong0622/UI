@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-fade-text
+ * @label 淡入文字
+ * @source shadcn
+ */
 import React from "react"
 import clsx from "clsx"
 import { motion } from "motion/react"
@@ -114,3 +120,5 @@ export const FadeText: React.FC<FadeTextProps> = ({
     </motion.div>
   )
 }
+
+export default FadeText

@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-wavy-text
+ * @label 波浪文字·基础
+ * @source shadcn
+ */
 "use client"
 
 import clsx from "clsx"
@@ -47,3 +53,5 @@ export const WavyText: React.FC<WavyTextProps> = ({
     </div>
   )
 }
+
+export default WavyText

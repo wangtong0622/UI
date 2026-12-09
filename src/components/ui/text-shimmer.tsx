@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-text-shimmer
+ * @label 文字微光
+ * @source shadcn
+ */
 'use client';
 import React, { useMemo, type JSX } from 'react';
 import { motion } from 'motion/react';
@@ -55,3 +61,5 @@ function TextShimmerComponent({
 }
 
 export const TextShimmer = React.memo(TextShimmerComponent);
+
+export default TextShimmer

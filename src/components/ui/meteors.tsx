@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-meteors
+ * @label 流星
+ * @source shadcn
+ */
 import React, { useEffect, useState } from "react"
 
 import { cn } from "@/lib/utils"
@@ -57,3 +63,5 @@ export const Meteors = ({
     </>
   )
 }
+
+export default Meteors

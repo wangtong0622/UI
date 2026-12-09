@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-sparkles
+ * @label 星光
+ * @source shadcn
+ */
 "use client";
 
 import type { Variants } from "motion/react";
@@ -146,3 +152,5 @@ const SparklesIcon = forwardRef<SparklesIconHandle, SparklesIconProps>(
 SparklesIcon.displayName = "SparklesIcon";
 
 export { SparklesIcon };
+
+export default SparklesIcon

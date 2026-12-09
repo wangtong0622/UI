@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-alert
+ * @label 提示条·基础
+ * @source shadcn
+ */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -73,3 +79,5 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export { Alert, AlertTitle, AlertDescription, AlertAction }
+
+export default Alert

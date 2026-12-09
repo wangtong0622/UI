@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-file-tree
+ * @label 文件树
+ * @source shadcn
+ */
 import React, {
   createContext,
   forwardRef,
@@ -498,3 +504,5 @@ CollapseButton.displayName = "CollapseButton"
 
 export { CollapseButton, File, Folder, Tree, type TreeViewElement }
 export type { TreeSortMode }
+
+export default CollapseButton

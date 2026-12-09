@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-direction-aware-tabs
+ * @label 方向感知标签页
+ * @source shadcn
+ */
 "use client"
 
 import { useMemo, useState, type ReactNode } from "react"
@@ -135,3 +141,5 @@ function DirectionAwareTabs({
   )
 }
 export { DirectionAwareTabs }
+
+export default DirectionAwareTabs

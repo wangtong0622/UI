@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-number-ticker
+ * @label 数字跳动
+ * @source shadcn
+ */
 "use client"
 
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react"
@@ -72,3 +78,5 @@ export function NumberTicker({
     </span>
   )
 }
+
+export default NumberTicker

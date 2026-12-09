@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-live-button
+ * @label 实时按钮
+ * @source shadcn
+ */
 import { useState } from "react"
 
 interface LiveButtonProps {

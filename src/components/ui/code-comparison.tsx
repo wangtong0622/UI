@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-code-comparison
+ * @label 代码对比
+ * @source shadcn
+ */
 import { useEffect, useState } from "react"
 import {
   transformerNotationDiff,
@@ -140,3 +146,5 @@ export function CodeComparison({
     </div>
   )
 }
+
+export default CodeComparison

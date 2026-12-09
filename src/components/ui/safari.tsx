@@ -1,3 +1,9 @@
+/**
+ * @gallery media
+ * @id ui-safari
+ * @label Safari 窗口
+ * @source shadcn
+ */
 import type { HTMLAttributes } from "react"
 
 const SAFARI_WIDTH = 1203
@@ -236,3 +242,5 @@ export function Safari({
     </div>
   )
 }
+
+export default Safari

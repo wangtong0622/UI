@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-animated-list
+ * @label 动画列表
+ * @source shadcn
+ */
 import React, {
   useEffect,
   useMemo,
@@ -75,3 +81,5 @@ export const AnimatedList = React.memo(
 )
 
 AnimatedList.displayName = "AnimatedList"
+
+export default AnimatedListItem

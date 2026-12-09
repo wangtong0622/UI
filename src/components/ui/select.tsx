@@ -1,3 +1,9 @@
+/**
+ * @gallery form
+ * @id ui-select
+ * @label 选择器
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -198,3 +204,5 @@ export {
   SelectTrigger,
   SelectValue,
 }
+
+export default Select

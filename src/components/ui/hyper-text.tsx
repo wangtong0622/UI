@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-hyper-text
+ * @label 超频文字
+ * @source shadcn
+ */
 "use client"
 
 import {
@@ -183,3 +189,5 @@ export function HyperText({
     </MotionComponent>
   )
 }
+
+export default HyperText

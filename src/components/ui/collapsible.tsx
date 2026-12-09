@@ -1,3 +1,9 @@
+/**
+ * @gallery overlay
+ * @id ui-collapsible
+ * @label 折叠面板
+ * @source shadcn
+ */
 "use client"
 
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
@@ -19,3 +25,5 @@ function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {
 }
 
 export { Collapsible, CollapsibleTrigger, CollapsibleContent }
+
+export default Collapsible

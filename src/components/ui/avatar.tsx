@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-avatar
+ * @label 头像
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -106,3 +112,5 @@ export {
   AvatarGroupCount,
   AvatarBadge,
 }
+
+export default Avatar

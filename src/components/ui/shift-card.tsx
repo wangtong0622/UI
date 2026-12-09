@@ -1,3 +1,9 @@
+/**
+ * @gallery card
+ * @id ui-shift-card
+ * @label 位移卡片
+ * @source shadcn
+ */
 import * as React from "react"
 import { AnimatePresence, motion, type MotionProps } from "motion/react"
 

@@ -1,3 +1,9 @@
+/**
+ * @gallery loader
+ * @id ui-animated-circular-progress-bar
+ * @label 环形进度
+ * @source shadcn
+ */
 import { cn } from "@/lib/utils"
 
 interface AnimatedCircularProgressBarProps {
@@ -106,3 +112,5 @@ export function AnimatedCircularProgressBar({
     </div>
   )
 }
+
+export default AnimatedCircularProgressBar

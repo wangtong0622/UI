@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-spinning-text
+ * @label 旋转文字·基础
+ * @source shadcn
+ */
 "use client"
 
 import React, { type ComponentPropsWithoutRef } from "react"
@@ -117,3 +123,5 @@ export function SpinningText({
     </MotionConfig>
   )
 }
+
+export default SpinningText

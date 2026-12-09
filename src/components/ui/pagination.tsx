@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-pagination
+ * @label 分页
+ * @source shadcn
+ */
 import * as React from "react"
 import { cn } from "cn"
 
@@ -128,3 +134,5 @@ export {
   PaginationNext,
   PaginationPrevious,
 }
+
+export default Pagination

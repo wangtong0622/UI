@@ -1,3 +1,9 @@
+/**
+ * @gallery bg
+ * @id ui-retro-grid
+ * @label 复古网格
+ * @source shadcn
+ */
 "use client"
 
 import { useEffect, useRef, useState } from "react"
@@ -864,3 +870,5 @@ export function RetroGrid({
     </div>
   )
 }
+
+export default RetroGrid

@@ -1,3 +1,9 @@
+/**
+ * @gallery nav
+ * @id ui-breadcrumb
+ * @label 面包屑
+ * @source shadcn
+ */
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -122,3 +128,5 @@ export {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 }
+
+export default Breadcrumb

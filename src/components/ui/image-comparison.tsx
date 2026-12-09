@@ -1,3 +1,9 @@
+/**
+ * @gallery data
+ * @id ui-image-comparison
+ * @label 图片对比
+ * @source shadcn
+ */
 'use client';
 import { cn } from '@/lib/utils';
 import { useState, createContext, useContext } from 'react';
@@ -145,3 +151,5 @@ const ImageComparisonSlider = ({
 };
 
 export { ImageComparison, ImageComparisonImage, ImageComparisonSlider };
+
+export default ImageComparison

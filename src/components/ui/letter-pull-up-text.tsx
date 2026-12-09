@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-letter-pull-up-text
+ * @label 字母上拉文字
+ * @source shadcn
+ */
 import clsx from "clsx"
 import { motion } from "motion/react"
 
@@ -46,3 +52,5 @@ export const LetterPullUpText: React.FC<LetterPullUpTextProps> = ({
     </div>
   )
 }
+
+export default LetterPullUpText

@@ -1,3 +1,9 @@
+/**
+ * @gallery text
+ * @id ui-text-effect
+ * @label 文字特效
+ * @source shadcn
+ */
 'use client';
 import { cn } from '@/lib/utils';
 import {
@@ -292,3 +298,5 @@ export function TextEffect({
     </AnimatePresence>
   );
 }
+
+export default TextEffect

@@ -1,3 +1,9 @@
+/**
+ * @gallery fx
+ * @id ui-marquee
+ * @label 跑马灯
+ * @source shadcn
+ */
 import { type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
@@ -72,3 +78,5 @@ export function Marquee({
     </div>
   )
 }
+
+export default Marquee

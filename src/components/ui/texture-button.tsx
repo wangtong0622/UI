@@ -1,3 +1,9 @@
+/**
+ * @gallery button
+ * @id ui-texture-button
+ * @label 纹理按钮
+ * @source shadcn
+ */
 "use client"
 
 import * as React from "react"
@@ -110,4 +116,4 @@ TextureButton.displayName = "TextureButton"
 
 export { TextureButton }
 
-// export default TextureButton
+export default TextureButton
