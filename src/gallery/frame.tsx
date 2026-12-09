@@ -317,6 +317,7 @@ export function GalleryPage({
   const [query, setQuery] = useState("")
   const [source, setSource] = useState("全部")
   const [count, setCount] = useState(batch)
+  const [showAllSources, setShowAllSources] = useState(false)
 
   // 组件级深链：#page/组件名 → 滚动到那张卡并高亮
   useEffect(() => {
@@ -401,20 +402,76 @@ export function GalleryPage({
           </p>
         </div>
         {sources.length > 2 && (
-          <div className="flex flex-wrap gap-1">
-            {sources.map((item) => (
-              <Button
-                key={item}
-                size="sm"
-                className="h-7 shrink-0 px-2 text-xs"
-                variant={item === source ? "default" : "outline"}
-                onClick={() => setSource(item)}
-              >
-                {item}
-              </Button>
-            ))}
+          <div className="flex flex-col gap-1.5">
+            {/* 默认只露前 8 个来源，其余折叠——图表页有上百个来源，
+                全铺开会变成一堵按钮墙，反而找不到东西 */}
+            <div className="flex flex-wrap gap-1">
+              {(showAllSources ? sources : sources.slice(0, 8)).map((item) => (
+                <Button
+                  key={item}
+                  size="sm"
+                  className="h-7 shrink-0 px-2 text-xs"
+                  variant={item === source ? "default" : "outline"}
+                  onClick={() => setSource(item)}
+                >
+                  {item}
+                </Button>
+              ))}
+              {sources.length > 8 && (
+                <Button
+                  size="sm"
+                  className="h-7 shrink-0 px-2 text-xs"
+                  variant="ghost"
+                  onClick={() => setShowAllSources((v) => !v)}
+                >
+                  {showAllSources ? "收起" : `+${sources.length - 8} 个来源`}
+                </Button>
+              )}
+            </div>
+            {/* 选中了被折叠的来源时，补显当前选中项 */}
+            {!showAllSources && source !== "全部" && !sources.slice(0, 8).includes(source) && (
+              <div className="flex flex-wrap gap-1">
+                <Button
+                  size="sm"
+                  className="h-7 shrink-0 px-2 text-xs"
+                  variant="default"
+                  onClick={() => setSource("全部")}
+                >
+                  {source} ✕
+                </Button>
+              </div>
+            )}
           </div>
         )}
+        {/* 分区快跳：184 张卡一页滚到底太累，先给一眼能点的目录 */}
+        {(() => {
+          // 用 visible 而不是 shown：分区目录要列全，不能只列首屏批次
+          const gs = [...new Set(visible.map((c) => c.group).filter(Boolean))] as string[]
+          if (gs.length < 2) return null
+          return (
+            <div className="flex flex-wrap items-center gap-1 rounded-lg border bg-muted/30 px-2 py-1.5">
+              <span className="mr-1 text-[11px] text-muted-foreground">跳转</span>
+              {gs.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className="rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                  onClick={() => {
+                    // 目标在后面的批次里还没渲染，先展开到包含它为止
+                    const idx = visible.findIndex((c) => c.group === g)
+                    if (idx >= 0 && idx >= count) setCount(idx + 8)
+                    window.setTimeout(() => {
+                      const el = document.querySelector<HTMLElement>(`[data-group-anchor="${g}"]`)
+                      el?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }, 120)
+                  }}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+          )
+        })()}
         {(() => {
           // 按 group 分段：有 group 的卡片归到一段，段首显示标题
           const groups: Array<{ key: string; label: string; items: typeof shown }> = []
@@ -425,7 +482,7 @@ export function GalleryPage({
             else groups.push({ key, label: key, items: [card] })
           }
           return groups.map((g, gi) => (
-            <div key={`${g.key}-${gi}`} className={gi > 0 ? "mt-4" : ""}>
+            <div key={`${g.key}-${gi}`} data-group-anchor={g.label || undefined} className={`scroll-mt-20 ${gi > 0 ? "mt-4" : ""}`}>
               {g.label && (
                 <div className="mb-3 flex items-center gap-3">
                   <h3 className="shrink-0 text-sm font-medium tracking-tight">{g.label}</h3>
