@@ -9,8 +9,8 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 704
-export const harvestKept = 544
+export const harvestExamined = 707
+export const harvestKept = 547
 
 export const harvest: HarvestItem[] = [
   { id: "3d-beam-circle", label: "3D 光束圆环", source: "Lightswind", load: () => import("@/components/lightswind/3d-beam-circle"), path: "@/components/lightswind/3d-beam-circle" },
@@ -247,6 +247,7 @@ export const harvest: HarvestItem[] = [
   { id: "Grainient", label: "颗粒渐变背景", source: "React Bits", load: () => import("@/components/backgrounds/Grainient"), path: "@/components/backgrounds/Grainient" },
   { id: "GridScan", label: "网格扫描", source: "React Bits", load: () => import("@/components/backgrounds/GridScan"), path: "@/components/backgrounds/GridScan" },
   { id: "hold-button", label: "按住按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/hold-button"), path: "@/components/kokonutui/hold-button" },
+  { id: "holographic-wave", label: "全息波纹", source: "Lightswind", load: () => import("@/components/lightswind/holographic-wave"), path: "@/components/lightswind/holographic-wave" },
   { id: "inline-alert", label: "内联提示", source: "Kokonut UI", load: () => import("@/components/kokonutui/inline-alert"), path: "@/components/kokonutui/inline-alert" },
   { id: "interactive-grid", label: "交互网格", source: "Novel", load: () => import("@/components/novel/interactive-grid"), path: "@/components/novel/interactive-grid" },
   { id: "Iridescence", label: "虹彩", source: "React Bits", load: () => import("@/components/backgrounds/Iridescence"), path: "@/components/backgrounds/Iridescence" },
@@ -402,6 +403,7 @@ export const harvest: HarvestItem[] = [
   { id: "PixelCard", label: "像素卡片", source: "React Bits", load: () => import("@/components/PixelCard"), path: "@/components/PixelCard" },
   { id: "PixelSnow", label: "像素雪", source: "React Bits", load: () => import("@/components/backgrounds/PixelSnow"), path: "@/components/backgrounds/PixelSnow" },
   { id: "Plasma", label: "等离子", source: "React Bits", load: () => import("@/components/backgrounds/Plasma"), path: "@/components/backgrounds/Plasma" },
+  { id: "plasma-globe", label: "等离子球", source: "Lightswind", load: () => import("@/components/lightswind/plasma-globe"), path: "@/components/lightswind/plasma-globe" },
   { id: "pointer-follow", label: "指针跟随", source: "Novel", load: () => import("@/components/novel/pointer-follow"), path: "@/components/novel/pointer-follow" },
   { id: "pop-button", label: "弹出按钮", source: "Spell UI", load: () => import("@/components/spell/pop-button"), path: "@/components/spell/pop-button" },
   { id: "pricing-1", label: "定价方案", source: "SmoothUI", load: () => import("@/components/smoothui/pricing-1/index"), path: "@/components/smoothui/pricing-1/index" },
@@ -557,4 +559,5 @@ export const harvest: HarvestItem[] = [
   { id: "uptime-card", label: "在线时长卡片", source: "Kokonut UI", load: () => import("@/components/kokonutui/uptime-card"), path: "@/components/kokonutui/uptime-card" },
   { id: "vertical-cut-reveal", label: "垂直切割揭示", source: "Fancy", load: () => import("@/components/fancy/text/vertical-cut-reveal"), path: "@/components/fancy/text/vertical-cut-reveal" },
   { id: "Waves", label: "波浪", source: "React Bits", load: () => import("@/components/Waves"), path: "@/components/Waves" },
+  { id: "wavy-ripple-background", label: "波浪涟漪背景", source: "Lightswind", load: () => import("@/components/lightswind/wavy-ripple-background"), path: "@/components/lightswind/wavy-ripple-background" },
 ]

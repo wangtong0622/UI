@@ -506,4 +506,7 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "animated-bubble-particles": { props: {} },
   "magic-card": { props: { title: "魔法卡片" } },
   "glowing-cards": { props: { children: "发光卡片" } },
+  "plasma-globe": { props: {} },
+  "holographic-wave": { props: {} },
+  "wavy-ripple-background": { props: {} },
 }

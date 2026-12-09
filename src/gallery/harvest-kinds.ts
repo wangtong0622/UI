@@ -249,6 +249,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "Grainient": "bg",
   "GridScan": "bg",
   "hold-button": "button",
+  "holographic-wave": "bg",
   "inline-alert": "overlay",
   "interactive-grid": "bg",
   "Iridescence": "bg",
@@ -404,6 +405,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "PixelCard": "card",
   "PixelSnow": "bg",
   "Plasma": "bg",
+  "plasma-globe": "fx",
   "pointer-follow": "cursor",
   "pop-button": "button",
   "pricing-1": "card",
@@ -559,4 +561,5 @@ export const harvestKind: Record<string, HarvestKind> = {
   "uptime-card": "card",
   "vertical-cut-reveal": "text",
   "Waves": "bg",
+  "wavy-ripple-background": "bg",
 }
