@@ -8,7 +8,7 @@
 
 ## 内容规模
 
-**33 个页面，1,345 个可交互条目**
+**33 个页面，1,360+ 个可交互条目**
 
 | 分类 | 页面 | 数量 |
 |---|---|---|
@@ -16,7 +16,7 @@
 | 数据 | 数据展示 / 图表 / 大屏可视化 / KPI 卡片 / 数据艺术 / 界面零件 | 93 + 49 + 12 + 15 + 5 + 60 |
 | 登录 | 登录 / 登录三方向 | 38 + 11 |
 | 动效 | 文字 / 特效 / 光标 / 加载 / 滚动 | 124 + 48 + 14 + 6 + 12 |
-| 外观 | 背景光效 / 媒体 / 3D / 3D 图表 / 混沌吸引子 / Shader 实验 / 图标 | 191 + 12 + 8 + 8 + 6 + 8 + 291 |
+| 外观 | 背景光效 / 媒体 / 3D / 3D 图表 / 混沌吸引子 / Shader 实验 / 图标 | 197 + 13 + 8 + 8 + 6 + 8 + 291 |
 | 设计 | 配色方案 / 选型指南 / 动效规范 / 设计规范 / 品牌参考 / 品牌指南 | 9 + 14 + 8 + 13 + 20 + 8 |
 | 计算美学 | GPU 画布 / 代码艺术 / 实验美学 | 9 + 8 + 18 |
 
@@ -24,11 +24,11 @@
 
 ## 三大板块
 
-### 组件（534 个登记组件）
+### 组件（550 个登记组件）
 
 按用途分 13 类：button / form / text / card / overlay / nav / data / bg / fx / cursor / loader / media / scroll。
 
-覆盖 React Bits、Kokonut UI、Aceternity、Magic UI、SmoothUI、Fancy、Eldora、Kibo UI、Animate UI、Motiq、Spell UI 等来源。
+覆盖 React Bits、Kokonut UI、Aceternity、Magic UI、SmoothUI、Fancy、Eldora、Kibo UI、Animate UI、Motiq、Spell UI、Lightswind、Liquid Glass 等来源。
 
 组件通过文件头 front-matter 登记：
 
@@ -99,6 +99,21 @@
 | 热度色阶 | 35 格 5 周网格 |
 | 双环 | 两个圆环并排 |
 | 大屏霓虹 | 深底 + `text-shadow` 辉光 |
+
+**玻璃与光效（12 个，WebGL / SVG 滤镜）**
+
+| 组件 | 技术 |
+|---|---|
+| 液态玻璃卡 | canvas 生成位移贴图 + SVG `feDisplacementMap` 真实折射 |
+| 极光着色器 | ogl + fbm 噪声，截图 20,904 色 |
+| 等离子球 | ogl fragment shader 实时等离子体 |
+| 3D 玻璃硬币 | ogl 3D 硬币环形排列 |
+| 液体流体 | gsap + ogl 流体模拟 |
+| 全息波纹 / 波浪涟漪 | ogl 干涉波纹 |
+| 电流边框 | 沿边框流动的电弧，零依赖 |
+| 3D 光束圆环 | 多层轨道光束 |
+| 气泡粒子 | canvas 粒子气泡 |
+| 魔法卡片 / 发光卡片 | 鼠标聚光联动 |
 
 **数据艺术（5 个，canvas 2D 实时计算）**
 
@@ -211,6 +226,8 @@ npm run build
 | 组件 | shadcn/ui + Base UI |
 | 动画 | Motion |
 | 3D | Three.js 0.187 + React Three Fiber 9.8 + drei 10.7 |
+| WebGL 轻量 | ogl 1.0.11（零依赖） |
+| 玻璃效果 | liquid-glass-react 1.1.1（零依赖） |
 | 图表 | Nivo / Unovis / Chart.js / AntV G2 / Observable Plot / Recharts / ECharts |
 | 图标 | Tabler Icons / Lucide / Radix Icons / HugeIcons |
 | 代码高亮 | Shiki |
