@@ -9,8 +9,8 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 690
-export const harvestKept = 531
+export const harvestExamined = 694
+export const harvestKept = 534
 
 export const harvest: HarvestItem[] = [
   { id: "ac-animated-modal", label: "动画弹层", source: "聚光", load: () => import("@/components/harvest/ac-animated-modal"), path: "@/components/harvest/ac-animated-modal" },
@@ -124,6 +124,7 @@ export const harvest: HarvestItem[] = [
   { id: "FaultyTerminal", label: "故障终端", source: "React Bits", load: () => import("@/components/backgrounds/FaultyTerminal"), path: "@/components/backgrounds/FaultyTerminal" },
   { id: "float", label: "漂浮", source: "Fancy", load: () => import("@/components/fancy/blocks/float"), path: "@/components/fancy/blocks/float" },
   { id: "FloatingLines", label: "漂浮线条", source: "React Bits", load: () => import("@/components/backgrounds/FloatingLines"), path: "@/components/backgrounds/FloatingLines" },
+  { id: "flow-button", label: "流动按钮", source: "Spell UI", load: () => import("@/components/spell/flow-button"), path: "@/components/spell/flow-button" },
   { id: "folder", label: "文件夹卡片", source: "Kokonut", load: () => import("@/components/novel/folder"), path: "@/components/novel/folder" },
   { id: "Galaxy", label: "星系", source: "React Bits", load: () => import("@/components/backgrounds/Galaxy"), path: "@/components/backgrounds/Galaxy" },
   { id: "gl-after-cursor", label: "残影光标", source: "微光", load: () => import("@/components/harvest/gl-after-cursor"), path: "@/components/harvest/gl-after-cursor" },
@@ -283,6 +284,7 @@ export const harvest: HarvestItem[] = [
   { id: "ko-wheel-picker", label: "滚轮选择器", source: "椰壳", load: () => import("@/components/novel/wheel-picker"), path: "@/components/novel/wheel-picker" },
   { id: "letter-swap-forward-anim", label: "字母交换前进动画", source: "Fancy", load: () => import("@/components/fancy/text/letter-swap-forward-anim"), path: "@/components/fancy/text/letter-swap-forward-anim" },
   { id: "LetterGlitch", label: "字母故障", source: "React Bits", load: () => import("@/components/backgrounds/LetterGlitch"), path: "@/components/backgrounds/LetterGlitch" },
+  { id: "light-rays", label: "动态光线", source: "Spell UI", load: () => import("@/components/spell/light-rays"), path: "@/components/spell/light-rays" },
   { id: "Lightfall", label: "Lightfall", source: "React Bits", load: () => import("@/components/backgrounds/Lightfall"), path: "@/components/backgrounds/Lightfall" },
   { id: "LightPillar", label: "光光柱", source: "React Bits", load: () => import("@/components/backgrounds/LightPillar"), path: "@/components/backgrounds/LightPillar" },
   { id: "LightRays", label: "光射线", source: "React Bits", load: () => import("@/components/LightRays"), path: "@/components/LightRays" },
@@ -394,6 +396,7 @@ export const harvest: HarvestItem[] = [
   { id: "PixelSnow", label: "像素雪", source: "React Bits", load: () => import("@/components/backgrounds/PixelSnow"), path: "@/components/backgrounds/PixelSnow" },
   { id: "Plasma", label: "等离子", source: "React Bits", load: () => import("@/components/backgrounds/Plasma"), path: "@/components/backgrounds/Plasma" },
   { id: "pointer-follow", label: "指针跟随", source: "Novel", load: () => import("@/components/novel/pointer-follow"), path: "@/components/novel/pointer-follow" },
+  { id: "pop-button", label: "弹出按钮", source: "Spell UI", load: () => import("@/components/spell/pop-button"), path: "@/components/spell/pop-button" },
   { id: "pricing-1", label: "定价方案", source: "SmoothUI", load: () => import("@/components/smoothui/pricing-1/index"), path: "@/components/smoothui/pricing-1/index" },
   { id: "Prism", label: "棱镜", source: "React Bits", load: () => import("@/components/backgrounds/Prism"), path: "@/components/backgrounds/Prism" },
   { id: "promise-toast", label: "承诺吐司", source: "Kokonut UI", load: () => import("@/components/kokonutui/promise-toast"), path: "@/components/kokonutui/promise-toast" },

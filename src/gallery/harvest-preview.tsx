@@ -491,4 +491,9 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "motiq-magnetic-dock": { props: { items: [{ id: "d1", label: "首页" }, { id: "d2", label: "告警" }, { id: "d3", label: "图表" }] } },
   "motiq-prompt-composer": { props: { onSubmit: () => {}, placeholder: "描述你要做什么…" } },
   "motiq-keyboard-safe-form": { props: { children: "键盘安全表单" } },
+
+  // ── Spell UI ──
+  "flow-button": { props: { children: "流动按钮" } },
+  "pop-button": { props: { children: "弹出按钮" } },
+  "light-rays": { props: { intensity: 1.4, rays: 12 } },
 }
