@@ -58,6 +58,39 @@ export const TONES = {
     accent2: "#22D3EE",
     series: ["#3A82FF", "#22D3EE", "#818CF8", "#38BDF8", "#A5B4FC"],
   },
+  /** 青紫：冷调高对比，适合数据密度大的场景 */
+  cyanviolet: {
+    bg: "#0A1620",
+    surface: "#122430",
+    border: "#1E3846",
+    text: "#ECFEFF",
+    muted: "#7BA3B8",
+    accent: "#22D3EE",
+    accent2: "#A78BFA",
+    series: ["#22D3EE", "#A78BFA", "#67E8F9", "#C4B5FD", "#38BDF8"],
+  },
+  /** 金黑：暖金 + 纯黑，适合金融/榜单 */
+  gold: {
+    bg: "#0F0D08",
+    surface: "#1C1810",
+    border: "#332B1A",
+    text: "#FEF9E7",
+    muted: "#A8956B",
+    accent: "#F5C842",
+    accent2: "#FBBF24",
+    series: ["#F5C842", "#FBBF24", "#FCD34D", "#D97706", "#FDE68A"],
+  },
+  /** 血橙：暗红 + 火焰橙，适合告警/风险 */
+  blood: {
+    bg: "#160A0A",
+    surface: "#261212",
+    border: "#401C1C",
+    text: "#FEF2F2",
+    muted: "#B88585",
+    accent: "#F97316",
+    accent2: "#EF4444",
+    series: ["#F97316", "#EF4444", "#FB923C", "#DC2626", "#FDBA74"],
+  },
 } as const
 
 export type ToneName = keyof typeof TONES

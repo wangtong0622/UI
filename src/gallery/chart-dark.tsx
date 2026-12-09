@@ -39,6 +39,14 @@ import {
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { PreviewCard } from "@/gallery/frame"
 import { TONES, type ToneName } from "@/gallery/kpi-bold"
+import {
+  DarkWaterfall,
+  DarkFunnel,
+  DarkHeatmap,
+  DarkSankey,
+  DarkCandles,
+  DarkTreemap,
+} from "@/gallery/chart-dark-advanced"
 
 /* ───── 数据 ───── */
 const M = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
@@ -403,6 +411,30 @@ export function ChartDarkSection() {
             </RadarChart>
           </ChartContainer>
         </Dark>
+      </PreviewCard>
+      {/* ═══ 进阶类型（canvas 手绘，带呼吸/流光/扫描） ═══ */}
+      <PreviewCard group="深色霓虹" title="深色瀑布 · 青紫" source="累计变化 + 连接线流光" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#0A1620" }}><DarkWaterfall tone="cyanviolet" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色霓虹" title="深色漏斗 · 金黑" source="五级收窄 + 沿漏斗下落的光点" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#0F0D08" }}><DarkFunnel tone="gold" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色霓虹" title="深色热力 · 血橙" source="6×16 网格 + 呼吸 + 扫描带" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#160A0A" }}><DarkHeatmap tone="blood" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色霓虹" title="深色桑基 · 青紫" source="流带 + 沿贝塞尔移动的光点" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#0A1620" }}><DarkSankey tone="cyanviolet" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色霓虹" title="深色烛台 · 金黑" source="涨跌蜡烛 + 最新一根呼吸" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#0F0D08" }}><DarkCandles tone="gold" /></div>
+      </PreviewCard>
+
+      <PreviewCard group="深色霓虹" title="深色树图 · 血橙" source="slice-and-dice 布局 + 呼吸" previewClassName="h-80 p-0" fullWidth lockedDark>
+        <div className="h-full p-3" style={{ background: "#160A0A" }}><DarkTreemap tone="blood" /></div>
       </PreviewCard>
     </>
   )
