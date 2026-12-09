@@ -107,32 +107,45 @@ function Fit({ children }: { children: ReactNode }) {
  * 2. 卸载迟滞：出 400px 不急着卸，出 1400px 才卸。
  *    来回滚动时不会反复挂载/卸载（重复编译 shader 最伤）。
  */
-const mountQueue: Array<() => void> = []
+const mountQueue: Array<{ fn: () => void; heavy: boolean }> = []
 let draining = false
 
 // 全局同时存活的 canvas / WebGL 组件上限。
 // 浏览器只允许 ~16 个 WebGL context，超了最早的会被丢弃（画面变空白）。
 // 这里用 6 —— 留足余量，因为部分背景组件内部还会再建离屏 context。
 const MAX_ACTIVE = 6
+// 粒子/着色器类（background 页那 200 张）shader 编译要 200-300ms，
+// 和普通 DOM 组件用同一个配额会让整页滚动堵几秒。
+// 所以单独给它们一档更小的配额。
+const MAX_HEAVY = 3
+// 这几类的卡片基本都跑 WebGL / canvas，挂载开销比 DOM 组件大一个数量级
+const HEAVY_KINDS = new Set(["bg", "fx", "cursor"])
 let activeCount = 0
+let heavyCount = 0
 /** 等名额的等待者，名额释放时立刻唤醒 */
 const waiters: Array<() => void> = []
 
-function acquireSlot(): Promise<void> {
-  if (activeCount < MAX_ACTIVE) {
+function acquireSlot(heavy = false): Promise<void> {
+  const ok = heavy
+    ? activeCount < MAX_ACTIVE && heavyCount < MAX_HEAVY
+    : activeCount < MAX_ACTIVE
+  if (ok) {
     activeCount += 1
+    if (heavy) heavyCount += 1
     return Promise.resolve()
   }
   return new Promise((resolve) => {
     waiters.push(() => {
       activeCount += 1
+      if (heavy) heavyCount += 1
       resolve()
     })
   })
 }
 
-function releaseSlot() {
+function releaseSlot(heavy = false) {
   activeCount = Math.max(0, activeCount - 1)
+  if (heavy) heavyCount = Math.max(0, heavyCount - 1)
   // 名额空出来后给已挂载的组件一点渲染时间，再放行下一个
   window.setTimeout(() => {
     const next = waiters.shift()
@@ -140,8 +153,8 @@ function releaseSlot() {
   }, 120)
 }
 
-function enqueueMount(fn: () => void) {
-  mountQueue.push(fn)
+function enqueueMount(fn: () => void, heavy = false) {
+  mountQueue.push({ fn, heavy })
   if (draining) return
   draining = true
   const step = () => {
@@ -150,8 +163,8 @@ function enqueueMount(fn: () => void) {
       draining = false
       return
     }
-    void acquireSlot().then(() => {
-      next()
+    void acquireSlot(next.heavy).then(() => {
+      next.fn()
       // 每个挂载之间留出渲染时间，避免同一帧编译多个 shader
       window.setTimeout(step, 70)
     })
@@ -160,7 +173,7 @@ function enqueueMount(fn: () => void) {
 }
 
 /** 视口懒挂载 + 全局 WebGL 名额限制。其他页面要把重组件塞进来时用它。 */
-export function LazyMount({ id, children }: { id: string; children: ReactNode }) {
+export function LazyMount({ id, children, heavy = false }: { id: string; children: ReactNode; heavy?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [show, setShow] = useState(false)
   // 是否正占着全局名额
@@ -172,7 +185,7 @@ export function LazyMount({ id, children }: { id: string; children: ReactNode })
       holding.current = true
     } else if (!show && holding.current) {
       holding.current = false
-      releaseSlot()
+      releaseSlot(heavy)
     }
   }, [show])
 
@@ -180,7 +193,7 @@ export function LazyMount({ id, children }: { id: string; children: ReactNode })
     return () => {
       if (holding.current) {
         holding.current = false
-        releaseSlot()
+        releaseSlot(heavy)
       }
     }
   }, [])
@@ -198,7 +211,7 @@ export function LazyMount({ id, children }: { id: string; children: ReactNode })
       ([entry]) => {
         if (entry.isIntersecting && !queued) {
           queued = true
-          enqueueMount(() => setShow(true))
+          enqueueMount(() => setShow(true), heavy)
         }
       },
       { rootMargin: "300px" },
@@ -350,7 +363,7 @@ function HarvestPreview({
 
   return (
     <div ref={host} className="relative h-full w-full">
-      <LazyMount id={id}>
+      <LazyMount id={id} heavy={HEAVY_KINDS.has(harvestKind[id] ?? "")}>
         <CardPreview id={id} dark={need ? need === "dark" : dark} />
       </LazyMount>
     </div>
