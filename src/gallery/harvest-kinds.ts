@@ -15,6 +15,7 @@ export type HarvestKind =
   | "scroll"
 
 export const harvestKind: Record<string, HarvestKind> = {
+  "3d-beam-circle": "bg",
   "ac-animated-modal": "overlay",
   "ac-aurora-background": "bg",
   "ac-background-beams-with-collision": "bg",
@@ -45,6 +46,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "ai-orb-face": "fx",
   "ai-prompt-input": "form",
   "ai-tool-approval": "card",
+  "animated-bubble-particles": "bg",
   "animated-stepper": "form",
   "animated-tags": "form",
   "Antigravity": "bg",
@@ -110,6 +112,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "el-grid": "bg",
   "el-map": "bg",
   "ElasticSlider": "form",
+  "electro-border": "fx",
   "empty-state": "data",
   "fa-basic-number-ticker": "text",
   "fa-box-carousel": "card",
@@ -237,6 +240,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "glare-hover": "card",
   "glitch-text": "text",
   "GlitchText": "text",
+  "glowing-cards": "card",
   "GooeyNav": "nav",
   "gradient-button": "button",
   "gradient-wave-text": "text",
@@ -311,6 +315,7 @@ export const harvestKind: Record<string, HarvestKind> = {
   "local-stack": "card",
   "local-stripes": "bg",
   "local-velocity": "scroll",
+  "magic-card": "card",
   "Magnet": "cursor",
   "MagnetLines": "bg",
   "metric-card": "card",

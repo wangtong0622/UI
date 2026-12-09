@@ -501,4 +501,9 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "shimmer-text": { props: { children: "微光扫过" } },
   "special-text": { props: { children: "特效文字" } },
   "liquid-glass-card": { props: {} },
+  "electro-border": { props: { children: "电流边框" } },
+  "3d-beam-circle": { props: {} },
+  "animated-bubble-particles": { props: {} },
+  "magic-card": { props: { title: "魔法卡片" } },
+  "glowing-cards": { props: { children: "发光卡片" } },
 }
