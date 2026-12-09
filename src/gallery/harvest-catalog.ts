@@ -9,7 +9,7 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 757
+export const harvestExamined = 758
 export const harvestKept = 698
 
 export const harvest: HarvestItem[] = [

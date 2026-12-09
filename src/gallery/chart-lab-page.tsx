@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 /* ─────────────────────────────────────────────
    通用画布：懒启动 + DPR 夹 2x + 帧率节流
@@ -674,15 +674,10 @@ function ChordDiagram() {
   return <Stage draw={draw.current} height="h-72" fps={40} />
 }
 
-export function ChartLabPage() {
+export function ChartLabSection() {
   return (
-    <GalleryPage
-      id="chart-lab"
-      kicker="数据"
-      title="图表实验室"
-      note="8 个实验性数据可视化：数据瀑布流、频谱地形、关系星云、时间螺旋、密度声纹、流向场、蜂群分布、弦图。全部 canvas 2D 实时计算，零图表库依赖。"
-    >
-      <PreviewCard title="数据瀑布流" source="密度映射下落粒子 + 深度着色" previewClassName="h-72 p-0" fullWidth>
+    <>
+<PreviewCard title="数据瀑布流" source="密度映射下落粒子 + 深度着色" previewClassName="h-72 p-0" fullWidth>
         <DataWaterfall />
       </PreviewCard>
 
@@ -713,6 +708,6 @@ export function ChartLabPage() {
       <PreviewCard title="弦图" source="8 类别流量丝带" previewClassName="h-72 p-0" fullWidth>
         <ChordDiagram />
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }

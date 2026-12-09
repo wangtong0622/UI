@@ -2,7 +2,7 @@ import { AreaChartWidget } from "@/components/ein-ui/area-chart-widget"
 import { GlassBarWidget } from "@/components/ein-ui/glass-bar-widget"
 import { GlassGauge } from "@/components/ein-ui/glass-gauge"
 import { GlassPieWidget } from "@/components/ein-ui/glass-pie-widget"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 /* ───────── 数据 ───────── */
 const monthly = [
@@ -80,15 +80,10 @@ function BG({ tone, children }: { tone: keyof typeof BG_TONES; children: React.R
   )
 }
 
-export function GlassChartPage() {
+export function GlassChartSection() {
   return (
-    <GalleryPage
-      id="glass-chart"
-      kicker="数据"
-      title="玻璃图表"
-      note="Ein UI（shadcn registry，MIT）的玻璃拟态图表：半透明 + 背景模糊 + 内高光 + 外发光。柱状/曲线/饼/仪表四种，配深色渐变背景看折射效果。"
-    >
-      {/* ══════ 柱状 4 个 ══════ */}
+    <>
+{/* ══════ 柱状 4 个 ══════ */}
       <PreviewCard title="玻璃柱状 · 月度 12 根" source="Ein UI · 错峰入场" previewClassName="h-80 p-0" fullWidth>
         <BG tone="indigo">
           <GlassBarWidget
@@ -274,6 +269,6 @@ export function GlassChartPage() {
           </div>
         </BG>
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }

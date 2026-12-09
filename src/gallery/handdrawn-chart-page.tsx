@@ -8,7 +8,7 @@ import {
   SankeyChart,
   ScatterPlot,
 } from "goldenchart"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 /* ───────── 数据 ───────── */
 const bar = [
@@ -109,15 +109,10 @@ function Frame({ children }: { children: React.ReactNode }) {
   return <div className="flex h-full items-center justify-center overflow-hidden">{children}</div>
 }
 
-export function HanddrawnChartPage() {
+export function HanddrawnChartSection() {
   return (
-    <GalleryPage
-      id="handdrawn-chart"
-      kicker="数据"
-      title="手绘图表"
-      note="goldenchart（GitHub，MIT）：D3 算坐标、Rough.js 画路径，28 种风格预设从草图到水彩。柱/线/饼/散点/雷达/热力/桑基全都有。"
-    >
-      {/* ══════ 柱状 6 个 ══════ */}
+    <>
+{/* ══════ 柱状 6 个 ══════ */}
       <PreviewCard title="柱状 · 黑板" source="goldenchart · vibe=chalkboard" previewClassName="h-80 p-2" fullWidth>
         <Frame>
           <BarChart width={W} height={H} vibe="chalkboard" data={bar} title="季度营收" description="单位：万元" />
@@ -264,6 +259,6 @@ export function HanddrawnChartPage() {
           <BarChart width={W} height={H} vibe="ink" data={bar} title="钢笔速写" />
         </Frame>
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }

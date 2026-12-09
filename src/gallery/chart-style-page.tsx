@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 /* ─────────────────────────────────────────────
    共享底座：懒启动 + DPR 夹 2x + 帧率节流 + 鼠标位置
@@ -1461,15 +1461,10 @@ function PieReveal() {
 /* ════════════════════════════════════
    页面
    ════════════════════════════════════ */
-export function ChartStylePage() {
+export function ChartStyleSection() {
   return (
-    <GalleryPage
-      id="chart-style"
-      kicker="数据"
-      title="图表样式"
-      note="24 个手写图表样式：柱状/曲线/饼各 8 个。全部 canvas 2D 实时绘制，不用图表库，带鼠标交互。"
-    >
-      <PreviewCard title="柱状 · 流光柱" source="柱内光带流动，速度随高度" previewClassName="h-72 p-0" fullWidth>
+    <>
+<PreviewCard title="柱状 · 流光柱" source="柱内光带流动，速度随高度" previewClassName="h-72 p-0" fullWidth>
         <BarGlowFlow />
       </PreviewCard>
       <PreviewCard title="柱状 · 镜像柱" source="中轴对称，正负上下分列" previewClassName="h-72 p-0" fullWidth>
@@ -1543,6 +1538,6 @@ export function ChartStylePage() {
       <PreviewCard title="饼图 · 逐段展开" source="easeOutBack 依次画出扇区" previewClassName="h-72 p-0" fullWidth>
         <PieReveal />
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }

@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "@/components/dither-kit"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
 
 /* ───────── 数据 ───────── */
 const MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
@@ -85,15 +85,10 @@ const cfgPie6 = {
 
 const BOX = "h-72 w-full"
 
-export function DitherChartPage() {
+export function DitherChartSection() {
   return (
-    <GalleryPage
-      id="dither-chart"
-      kicker="数据"
-      title="抖动图表"
-      note="Dither Kit（GitHub: boring-software-inc/dither-kit，MIT）：有序 Bayer 抖动填充 + 闪烁星点 + 悬停抬升 + 滑动擦洗提示 + 系列选中 + 色彩辉光 + 入场动画。柱状/曲线/饼各 10 个变体。"
-    >
-      {/* ══════ 柱状 10 个 ══════ */}
+    <>
+{/* ══════ 柱状 10 个 ══════ */}
       <PreviewCard title="柱状 · 渐变柱" source="Dither Kit · gradient" previewClassName="h-72 p-3" fullWidth>
         <div className={BOX}>
           <BarChart data={twoSeries} config={cfg2}>
@@ -453,6 +448,6 @@ export function DitherChartPage() {
           </PieChart>
         </div>
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }

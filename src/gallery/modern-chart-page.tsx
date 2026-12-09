@@ -24,7 +24,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import { PreviewCard, GalleryPage } from "@/gallery/frame"
+import { PreviewCard } from "@/gallery/frame"
+import { ChartTip, fmt } from "@/components/chart/chart-tip"
 
 /* ───────── 数据 ───────── */
 const MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
@@ -79,7 +80,55 @@ const cfgShare = {
   其他: { label: "其他", color: "var(--chart-5)" },
 }
 
+const Tip1 = makeTip(cfg1)
+const Tip2 = makeTip(cfg2)
+const Tip3 = makeTip(cfg3)
+
+const TipPie = makeTip({ name: { label: "占比" } })
+
 const PIE_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"]
+
+/* 统一视觉规范 ---------------------------------------------------- */
+// 动画：700ms + 自定义缓动，不是 Recharts 默认的 1500ms ease
+const ANIM = { animationDuration: 700, animationEasing: "ease-out" as const }
+// hover 时柱子/区域的高亮配置
+const ACTIVE_BAR = { fillOpacity: 1, stroke: "var(--background)", strokeWidth: 1 }
+// 圆角跟柱宽成比例：窄柱小圆角，粗柱大圆角，避免"所有东西都 4px"
+const barR = (w: number) => Math.min(Math.round(w * 0.16), 9)
+// 柱子透明度：未选中 0.92，让 hover 的 1.0 有对比
+const BAR_OPACITY = 0.92
+
+/** 生成一个跟着图表 config 走的 tooltip 渲染器 */
+function makeTip(cfg: Record<string, { label?: React.ReactNode }>) {
+  return function Tip({
+    active,
+    payload,
+    label,
+  }: {
+    active?: boolean
+    payload?: Array<{ dataKey?: string | number; value?: number; color?: string; fill?: string; payload?: Record<string, unknown> }>
+    label?: string | number
+  }) {
+    if (!active || !payload?.length) return null
+    const rows = payload
+      .filter((p) => p.dataKey !== undefined)
+      .map((p) => {
+        const key = String(p.dataKey)
+        return {
+          key,
+          label: cfg[key]?.label ?? key,
+          value: fmt(p.value),
+          color: p.color ?? p.fill,
+        }
+      })
+    // 多系列时补一行总计
+    if (rows.length > 1) {
+      const sum = payload.reduce((s, p) => s + (typeof p.value === "number" ? p.value : 0), 0)
+      rows.push({ key: "__sum", label: "合计", value: fmt(sum), color: undefined as unknown as string })
+    }
+    return <ChartTip title={label} rows={rows} />
+  }
+}
 
 const AXIS = {
   tickLine: false,
@@ -89,53 +138,48 @@ const AXIS = {
 } as const
 
 /** 常规坐标轴 */
-const xAxis = <XAxis dataKey="month" {...AXIS} />
-const yAxis = <YAxis {...AXIS} width={36} />
+const xAxis = <XAxis dataKey="month" {...AXIS} dy={4} />
+const yAxis = <YAxis {...AXIS} width={40} />
 
-export function ModernChartPage() {
+export function ModernChartSection() {
   return (
-    <GalleryPage
-      id="modern-chart"
-      kicker="数据"
-      title="现代图表"
-      note="克制版图表：单色/双色、细线、圆角、柔和渐变，动效用缓动而非弹跳。基于 Recharts + shadcn Chart 容器，hover 高亮和图例切换都内置。"
-    >
-      {/* ══════ 柱状 6 个 ══════ */}
+    <>
+{/* ══════ 柱状 6 个 ══════ */}
       <PreviewCard title="柱状 · 圆角单色" source="Recharts · radius + 单色" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
-          <BarChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
             {xAxis}
             {yAxis}
-            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.06 }} content={<ChartTooltipContent />} />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={[4, 4, 0, 0]} maxBarSize={36} />
+            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.05 }} content={<Tip1 />} />
+            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={[barR(36), barR(36), 0, 0]} maxBarSize={36} fillOpacity={BAR_OPACITY} activeBar={ACTIVE_BAR} />
           </BarChart>
         </ChartContainer>
       </PreviewCard>
 
       <PreviewCard title="柱状 · 双系列对比" source="Recharts · 并排 + 共用 tooltip" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
-          <BarChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
             {xAxis}
             {yAxis}
             <ChartLegend content={<ChartLegendContent />} />
-            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.06 }} content={<ChartTooltipContent />} />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={[3, 3, 0, 0]} maxBarSize={22} />
-            <Bar dataKey="mobile" fill="var(--color-mobile)" radius={[3, 3, 0, 0]} maxBarSize={22} />
+            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.05 }} content={<Tip2 />} />
+            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={[barR(22), barR(22), 0, 0]} maxBarSize={22} fillOpacity={BAR_OPACITY} activeBar={ACTIVE_BAR} />
+            <Bar dataKey="mobile" fill="var(--color-mobile)" radius={[barR(22), barR(22), 0, 0]} maxBarSize={22} fillOpacity={BAR_OPACITY} activeBar={ACTIVE_BAR} />
           </BarChart>
         </ChartContainer>
       </PreviewCard>
 
       <PreviewCard title="柱状 · 堆叠" source="Recharts · stackId" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg3} className="h-full w-full">
-          <BarChart data={channel} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <BarChart data={channel} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
             {xAxis}
             {yAxis}
             <ChartLegend content={<ChartLegendContent />} />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="web" stackId="a" fill="var(--color-web)" radius={[0, 0, 0, 0]} maxBarSize={34} />
+            <ChartTooltip content={<Tip3 />} />
+            <Bar dataKey="web" stackId="a" fill="var(--color-web)" radius={[0, 0, 0, 0]} maxBarSize={34} fillOpacity={BAR_OPACITY} />
             <Bar dataKey="ios" stackId="a" fill="var(--color-ios)" maxBarSize={34} />
             <Bar dataKey="android" stackId="a" fill="var(--color-android)" radius={[4, 4, 0, 0]} maxBarSize={34} />
           </BarChart>
@@ -144,19 +188,19 @@ export function ModernChartPage() {
 
       <PreviewCard title="柱状 · 横向榜单" source="Recharts · layout=vertical" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={{ value: { label: "访问量", color: "var(--chart-1)" } }} className="h-full w-full">
-          <BarChart data={ranking} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>
+          <BarChart data={ranking} {...ANIM} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>
             <CartesianGrid horizontal={false} strokeDasharray="3 3" opacity={0.3} />
             <XAxis type="number" {...AXIS} hide />
             <YAxis type="category" dataKey="name" {...AXIS} width={48} />
-            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.06 }} content={<ChartTooltipContent />} />
-            <Bar dataKey="value" fill="var(--color-value)" radius={[0, 4, 4, 0]} maxBarSize={18} />
+            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.05 }} content={<Tip1 />} />
+            <Bar dataKey="value" fill="var(--color-value)" radius={[0, barR(18), barR(18), 0]} maxBarSize={18} fillOpacity={BAR_OPACITY} activeBar={ACTIVE_BAR} />
           </BarChart>
         </ChartContainer>
       </PreviewCard>
 
       <PreviewCard title="柱状 · 柔和渐变" source="Recharts · linearGradient fill" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
-          <BarChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <BarChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id="barSoft" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="var(--color-desktop)" stopOpacity={0.95} />
@@ -166,21 +210,21 @@ export function ModernChartPage() {
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
-            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.06 }} content={<ChartTooltipContent />} />
-            <Bar dataKey="desktop" fill="url(#barSoft)" radius={[4, 4, 0, 0]} maxBarSize={32} />
+            <ChartTooltip cursor={{ fill: "currentColor", opacity: 0.05 }} content={<Tip1 />} />
+            <Bar dataKey="desktop" fill="url(#barSoft)" radius={[barR(32), barR(32), 0, 0]} maxBarSize={32} fillOpacity={BAR_OPACITY} activeBar={ACTIVE_BAR} />
           </BarChart>
         </ChartContainer>
       </PreviewCard>
 
       <PreviewCard title="柱状 · 柱线组合" source="ComposedChart · Bar + Line 双轴" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
-          <ComposedChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <ComposedChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.3} />
             {xAxis}
             {yAxis}
             <ChartLegend content={<ChartLegendContent />} />
             <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" fillOpacity={0.35} radius={[4, 4, 0, 0]} maxBarSize={30} />
+            <Bar dataKey="desktop" fill="var(--color-desktop)" fillOpacity={0.42} radius={[barR(30), barR(30), 0, 0]} maxBarSize={30} />
             <Line type="monotone" dataKey="mobile" stroke="var(--color-mobile)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
           </ComposedChart>
         </ChartContainer>
@@ -189,7 +233,7 @@ export function ModernChartPage() {
       {/* ══════ 曲线 6 个 ══════ */}
       <PreviewCard title="曲线 · 平滑面积" source="AreaChart · monotone" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
-          <AreaChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <AreaChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id="areaSoft" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="var(--color-desktop)" stopOpacity={0.3} />
@@ -199,7 +243,7 @@ export function ModernChartPage() {
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
-            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartTooltip cursor={{ stroke: "currentColor", strokeOpacity: 0.2, strokeDasharray: "3 3" }} content={<Tip1 />} />
             <Area
               type="monotone"
               dataKey="desktop"
@@ -215,12 +259,12 @@ export function ModernChartPage() {
 
       <PreviewCard title="曲线 · 双线对比" source="LineChart · 无填充细线" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
-          <LineChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
             <ChartLegend content={<ChartLegendContent />} />
-            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartTooltip cursor={{ stroke: "currentColor", strokeOpacity: 0.2, strokeDasharray: "3 3" }} content={<Tip2 />} />
             <Line type="monotone" dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
             <Line type="monotone" dataKey="mobile" stroke="var(--color-mobile)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
           </LineChart>
@@ -229,7 +273,7 @@ export function ModernChartPage() {
 
       <PreviewCard title="曲线 · 堆叠面积" source="AreaChart · stackId" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg3} className="h-full w-full">
-          <AreaChart data={channel} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <AreaChart data={channel} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               {(["web", "ios", "android"] as const).map((k) => (
                 <linearGradient key={k} id={`sa-${k}`} x1="0" y1="0" x2="0" y2="1">
@@ -252,11 +296,11 @@ export function ModernChartPage() {
 
       <PreviewCard title="曲线 · 阶梯" source="LineChart · type=step" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
-          <LineChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
-            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartTooltip cursor={{ stroke: "currentColor", strokeOpacity: 0.2, strokeDasharray: "3 3" }} content={<Tip1 />} />
             <Line type="step" dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
           </LineChart>
         </ChartContainer>
@@ -264,11 +308,11 @@ export function ModernChartPage() {
 
       <PreviewCard title="曲线 · 标记关键点" source="LineChart · dot 只标峰值" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg1} className="h-full w-full">
-          <LineChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
-            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartTooltip cursor={{ stroke: "currentColor", strokeOpacity: 0.2, strokeDasharray: "3 3" }} content={<Tip1 />} />
             <Line
               type="monotone"
               dataKey="desktop"
@@ -283,12 +327,12 @@ export function ModernChartPage() {
 
       <PreviewCard title="曲线 · 虚线参考" source="LineChart · 实测 vs 预测" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfg2} className="h-full w-full">
-          <LineChart data={visit} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <LineChart data={visit} {...ANIM} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.25} />
             {xAxis}
             {yAxis}
             <ChartLegend content={<ChartLegendContent />} />
-            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartTooltip cursor={{ stroke: "currentColor", strokeOpacity: 0.2, strokeDasharray: "3 3" }} content={<Tip2 />} />
             <Line type="monotone" dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} dot={false} />
             <Line
               type="monotone"
@@ -306,7 +350,7 @@ export function ModernChartPage() {
       <PreviewCard title="饼图 · 圆角环形" source="PieChart · cornerRadius + 间隔" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <Pie
               data={share}
               dataKey="value"
@@ -329,7 +373,7 @@ export function ModernChartPage() {
       <PreviewCard title="饼图 · 中心数值" source="PieChart · Label 居中" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <Pie data={share} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="86%" paddingAngle={3} strokeWidth={0}>
               {share.map((entry, i) => (
                 <Cell key={entry.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />
@@ -348,7 +392,7 @@ export function ModernChartPage() {
       <PreviewCard title="饼图 · 半环仪表" source="PieChart · startAngle 180" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <Pie
               data={share}
               dataKey="value"
@@ -373,7 +417,7 @@ export function ModernChartPage() {
       <PreviewCard title="饼图 · 细环" source="PieChart · innerRadius 76%" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <Pie
               data={share}
               dataKey="value"
@@ -396,7 +440,7 @@ export function ModernChartPage() {
       <PreviewCard title="饼图 · 双环嵌套" source="两个 Pie 叠放" previewClassName="h-72 p-4" fullWidth>
         <ChartContainer config={cfgShare} className="h-full w-full">
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <Pie data={share} dataKey="value" nameKey="name" innerRadius="26%" outerRadius="44%" paddingAngle={1} strokeWidth={0}>
               {share.map((entry, i) => (
                 <Cell key={entry.name} fill={PIE_COLORS[i % PIE_COLORS.length]} opacity={0.45} />
@@ -422,11 +466,11 @@ export function ModernChartPage() {
                 <Cell key={entry.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />
               ))}
             </RadialBar>
-            <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+            <ChartTooltip content={<TipPie />} />
             <ChartLegend content={<ChartLegendContent nameKey="name" />} />
           </RadialBarChart>
         </ChartContainer>
       </PreviewCard>
-    </GalleryPage>
+    </>
   )
 }
