@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 文字形变
+ * @source Novel
+ */
 // @ts-nocheck
 'use client';
 import { cn } from '@/lib/utils';
@@ -72,3 +77,5 @@ export function TextMorph({
     </Component>
   );
 }
+
+export default TextMorph

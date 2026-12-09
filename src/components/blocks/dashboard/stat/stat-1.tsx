@@ -1,3 +1,8 @@
+/**
+ * @gallery data
+ * @label 统计卡 1
+ * @source Novel
+ */
 import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -44,3 +49,5 @@ export const Stat1 = ({ title, value, changeValue, direction = "up" }: Stat1Prop
         </Card>
     );
 };
+
+export default Stat1

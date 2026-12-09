@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 文字揭示
+ * @source Novel
+ */
 // @ts-nocheck
 "use client"
 
@@ -74,3 +79,5 @@ const Word: FC<WordProps> = ({ children, progress, range }) => {
     </span>
   )
 }
+
+export default TextReveal

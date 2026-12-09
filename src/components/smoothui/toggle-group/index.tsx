@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label 开关组
+ * @source SmoothUI
+ */
 "use client";
 
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";

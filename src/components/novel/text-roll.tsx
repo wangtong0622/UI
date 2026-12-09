@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 文字滚轴
+ * @source Novel
+ */
 // @ts-nocheck
 'use client';
 import {
@@ -101,3 +106,5 @@ export function TextRoll({
     </span>
   );
 }
+
+export default TextRoll

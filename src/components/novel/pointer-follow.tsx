@@ -1,3 +1,8 @@
+/**
+ * @gallery cursor
+ * @label 指针跟随
+ * @source Novel
+ */
 // @ts-nocheck
 "use client"
 
@@ -118,3 +123,5 @@ export function Pointer({
     </>
   )
 }
+
+export default Pointer

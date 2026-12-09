@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label 动画步进器
+ * @source SmoothUI
+ */
 "use client";
 
 import { cn } from "@/lib/utils";

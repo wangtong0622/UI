@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 条纹图案
+ * @source Novel
+ */
 // @ts-nocheck
 import React, { useId } from "react"
 
@@ -49,3 +54,5 @@ export function StripedPattern({
     </svg>
   )
 }
+
+export default StripedPattern

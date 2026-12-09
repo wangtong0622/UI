@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 定价方案
+ * @source SmoothUI
+ */
 "use client";
 
 import SmoothButton from "@/components/smoothui/smooth-button";

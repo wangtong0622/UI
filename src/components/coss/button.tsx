@@ -1,3 +1,8 @@
+/**
+ * @gallery button
+ * @label Coss 按钮
+ * @source Novel
+ */
 "use client"
 
 import { mergeProps } from "@base-ui/react/merge-props"
@@ -82,3 +87,5 @@ export function CossButton({
     render,
   })
 }
+
+export default CossButton

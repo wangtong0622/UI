@@ -1,3 +1,8 @@
+/**
+ * @gallery button
+ * @label 顺滑按钮
+ * @source SmoothUI
+ */
 "use client";
 
 import { cn } from "@/lib/utils";

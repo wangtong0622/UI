@@ -1,3 +1,8 @@
+/**
+ * @gallery text
+ * @label 漫画文字
+ * @source Novel
+ */
 // @ts-nocheck
 "use client"
 
@@ -60,3 +65,5 @@ export function ComicText({
     </motion.div>
   )
 }
+
+export default ComicText

@@ -1,3 +1,8 @@
+/**
+ * @gallery fx
+ * @label AI 球面脸
+ * @source SmoothUI
+ */
 "use client";
 
 import { useReducedMotion } from "motion/react";

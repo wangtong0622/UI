@@ -1,3 +1,8 @@
+/**
+ * @gallery data
+ * @label 常见问题
+ * @source SmoothUI
+ */
 "use client";
 
 import {

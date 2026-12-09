@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label AI 提示输入
+ * @source SmoothUI
+ */
 "use client";
 
 import SmoothButton from "@/components/smoothui/smooth-button";

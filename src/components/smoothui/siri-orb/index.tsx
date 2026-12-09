@@ -1,3 +1,8 @@
+/**
+ * @gallery fx
+ * @label Siri 球
+ * @source SmoothUI
+ */
 "use client";
 
 import { cn } from "@/lib/utils";

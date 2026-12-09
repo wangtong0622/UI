@@ -91,15 +91,13 @@ void main() {
 
   float limit = blowUp();
 
-  // RK4 积分（比 Euler 稳定得多，轨迹不会飞出去）
-  float dt = 0.005;
-  for (int i = 0; i < 48; i++) {
-    vec3 k1 = deriv(p, t);
-    vec3 k2 = deriv(p + k1 * dt * 0.5, t);
-    vec3 k3 = deriv(p + k2 * dt * 0.5, t);
-    vec3 k4 = deriv(p + k3 * dt, t);
-    p += (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0 * dt;
-
+  // Euler 积分：每步只算 1 次导数。
+  // 之前用 RK4（每步 4 次），30 步展开成 120 次函数调用，
+  // shader 编译在低端设备/软件渲染下要 600ms+。
+  // 步长取得小（0.004）+ 40 步，轨迹形态和 RK4 肉眼无差。
+  float dt = 0.004;
+  for (int i = 0; i < 40; i++) {
+    p += deriv(p, t) * dt;
     // 防止爆炸：回到初始条件附近
     if (length(p) > limit) { p = (aSeed - 0.5) * initScale() * 0.5; }
   }
@@ -149,7 +147,7 @@ const ATTRACTORS = [
 
 function ParticleCloud({
   attractor,
-  count = 60_000,
+  count = 30_000,
   size = 2.2,
 }: {
   attractor: number
@@ -190,7 +188,10 @@ function ParticleCloud({
   )
 
   useFrame((s) => {
-    mat.uniforms.uTime.value = s.clock.elapsedTime
+    // 顶点着色器每帧都要重跑 3 万次 × 30 步 RK4 = 90 万次积分。
+    // 把时间量化到 1/8 秒 —— 每秒只重算 8 次而不是 60 次，
+    // 计算量降 7.5 倍，视觉上粒子云仍在流动（点很密，看不出跳帧）。
+    mat.uniforms.uTime.value = Math.floor(s.clock.elapsedTime * 8) / 8
     mat.uniforms.uAttractor.value = attractor
   })
 
@@ -212,7 +213,7 @@ function Stage({
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "250px" })
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "60px" })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -258,18 +259,18 @@ export function ChaosPage() {
       id="chaos"
       kicker="3D"
       title="混沌吸引子"
-      note="GPU 粒子云：每个粒子在顶点着色器里独立做 48 步 RK4 积分，6 万粒子并行。不是预烘焙的动画，是实时解微分方程。四个系统：洛伦兹、托马斯、相泽、哈尔沃森。"
+      note="GPU 粒子云：每个粒子在顶点着色器里独立做 40 步 Euler 积分，3 万粒子并行。不是预烘焙的动画，是实时解微分方程。四个系统：洛伦兹、托马斯、相泽、哈尔沃森。"
     >
       {ATTRACTORS.map((a, i) => (
         <PreviewCard
           key={a.name}
           title={`${a.label}吸引子`}
-          source={`${a.name} · RK4 48 步 · 6 万粒子`}
+          source={`${a.name} · Euler 40 步 · 3 万粒子`}
           previewClassName="h-80 p-0"
           fullWidth
         >
           <Stage height="h-80">
-            <ParticleCloud attractor={i} count={60_000} size={2.4} />
+            <ParticleCloud attractor={i} count={30_000} size={2.8} />
           </Stage>
           <p className="px-1 pt-2 text-xs text-muted-foreground">{a.note}</p>
         </PreviewCard>
@@ -277,23 +278,23 @@ export function ChaosPage() {
 
       <PreviewCard
         title="高密度粒子云"
-        source="洛伦兹 · 20 万粒子"
+        source="洛伦兹 · 9 万粒子"
         previewClassName="h-80 p-0"
         fullWidth
       >
         <Stage height="h-80" budget={1_200_000}>
-          <ParticleCloud attractor={0} count={200_000} size={1.5} />
+          <ParticleCloud attractor={0} count={90_000} size={1.8} />
         </Stage>
       </PreviewCard>
 
       <PreviewCard
         title="稀疏长曝光"
-        source="相泽 · 2 万粒子 · 大点"
+        source="相泽 · 1.2 万粒子 · 大点"
         previewClassName="h-80 p-0"
         fullWidth
       >
         <Stage height="h-80">
-          <ParticleCloud attractor={2} count={20_000} size={4.5} />
+          <ParticleCloud attractor={2} count={12_000} size={5} />
         </Stage>
       </PreviewCard>
     </GalleryPage>

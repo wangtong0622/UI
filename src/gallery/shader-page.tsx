@@ -25,7 +25,7 @@ function ShaderStage({
   useEffect(() => {
     const el = wrap.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "200px" })
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "60px" })
     io.observe(el)
     return () => io.disconnect()
   }, [])

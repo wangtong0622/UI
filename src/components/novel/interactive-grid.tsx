@@ -1,3 +1,8 @@
+/**
+ * @gallery bg
+ * @label 交互网格
+ * @source Novel
+ */
 // @ts-nocheck
 "use client"
 
@@ -72,3 +77,5 @@ export function InteractiveGridPattern({
     </svg>
   )
 }
+
+export default InteractiveGridPattern

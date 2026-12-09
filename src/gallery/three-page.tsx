@@ -14,7 +14,7 @@ function LazyCanvas({ children, camera, height = "h-64" }: { children: React.Rea
     if (!el) return
     const io = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "300px" },
+      { rootMargin: "60px" },
     )
     io.observe(el)
     return () => io.disconnect()

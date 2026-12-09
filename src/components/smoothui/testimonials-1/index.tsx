@@ -1,3 +1,8 @@
+/**
+ * @gallery card
+ * @label 用户评价
+ * @source SmoothUI
+ */
 "use client";
 
 import { getAvatarUrl, getTestimonials } from "@/lib/smoothui-data";

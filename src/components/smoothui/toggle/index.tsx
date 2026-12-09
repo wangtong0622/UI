@@ -1,3 +1,8 @@
+/**
+ * @gallery form
+ * @label 开关
+ * @source SmoothUI
+ */
 "use client";
 
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";

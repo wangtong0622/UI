@@ -22,7 +22,7 @@ function Stage({
   useEffect(() => {
     const el = wrap.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "250px" })
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "60px" })
     io.observe(el)
     return () => io.disconnect()
   }, [])

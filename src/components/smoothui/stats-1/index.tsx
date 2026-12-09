@@ -1,3 +1,8 @@
+/**
+ * @gallery data
+ * @label 统计块
+ * @source SmoothUI
+ */
 "use client";
 
 import { motion, useInView, useReducedMotion } from "motion/react";
