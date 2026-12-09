@@ -56,12 +56,13 @@ const pages = {
   "chart-lab": lazy(() => import("@/gallery/chart-lab-page").then((mod) => ({ default: mod.ChartLabPage }))),
   "chart-style": lazy(() => import("@/gallery/chart-style-page").then((mod) => ({ default: mod.ChartStylePage }))),
   "dither-chart": lazy(() => import("@/gallery/dither-chart-page").then((mod) => ({ default: mod.DitherChartPage }))),
+  "modern-chart": lazy(() => import("@/gallery/modern-chart-page").then((mod) => ({ default: mod.ModernChartPage }))),
 } as const
 type PageId = keyof typeof pages
 
 const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[PageId, string]> }> = [
   { name: "控件", icon: LayoutGridIcon, items: [["button", "按钮"], ["form", "表单"], ["card", "卡片"], ["overlay-nav", "浮层与导航"]] },
-  { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["dashboard", "大屏可视化"], ["kpi", "KPI 卡片"], ["chart-lab", "图表实验室"], ["chart-style", "图表样式"], ["dither-chart", "抖动图表"], ["data-art", "数据艺术"], ["chrome", "界面零件"]] },
+  { name: "数据", icon: BarChart3Icon, items: [["data", "数据展示"], ["chart", "图表"], ["dashboard", "大屏可视化"], ["kpi", "KPI 卡片"], ["chart-lab", "图表实验室"], ["chart-style", "图表样式"], ["dither-chart", "抖动图表"], ["modern-chart", "现代图表"], ["data-art", "数据艺术"], ["chrome", "界面零件"]] },
   { name: "登录", icon: LogInIcon, items: [["login", "登录"], ["login-universe", "登录三方向"]] },
   { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
   { name: "外观", icon: WavesIcon, items: [["background", "背景光效"], ["media", "媒体"], ["three", "3D"], ["chaos", "混沌吸引子"], ["chart-3d", "3D 图表"], ["shader", "Shader 实验"], ["icons", "图标"]] },
