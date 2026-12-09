@@ -8,6 +8,7 @@ import { DitherChartSection } from "@/gallery/dither-chart-page"
 import { HanddrawnChartSection } from "@/gallery/handdrawn-chart-page"
 import { ChartStyleSection } from "@/gallery/chart-style-page"
 import { ChartLabSection } from "@/gallery/chart-lab-page"
+import { ChartDarkSection } from "@/gallery/chart-dark"
 
 export function ChartPage() {
   return (
@@ -22,6 +23,9 @@ export function ChartPage() {
       {DictionarySection()}
       {InteractiveChartsSection()}
       {EngineChartsSection()}
+
+      {/* 深色霓虹：深底 + 单一霓虹色 + 发光 */}
+      {ChartDarkSection()}
 
       {/* 极简现代版：Recharts + shadcn Chart 容器 */}
       {ModernChartSection()}
