@@ -298,7 +298,7 @@ export function GalleryPage({
   title,
   note,
   children,
-  batch = 24,
+  batch = 16,
 }: {
   id: string
   kicker: string

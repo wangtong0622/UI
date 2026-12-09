@@ -113,7 +113,7 @@ let draining = false
 // 全局同时存活的 canvas / WebGL 组件上限。
 // 浏览器只允许 ~16 个 WebGL context，超了最早的会被丢弃（画面变空白）。
 // 这里用 6 —— 留足余量，因为部分背景组件内部还会再建离屏 context。
-const MAX_ACTIVE = 10
+const MAX_ACTIVE = 6
 let activeCount = 0
 /** 等名额的等待者，名额释放时立刻唤醒 */
 const waiters: Array<() => void> = []
@@ -133,8 +133,11 @@ function acquireSlot(): Promise<void> {
 
 function releaseSlot() {
   activeCount = Math.max(0, activeCount - 1)
-  const next = waiters.shift()
-  if (next) next()
+  // 名额空出来后给已挂载的组件一点渲染时间，再放行下一个
+  window.setTimeout(() => {
+    const next = waiters.shift()
+    if (next) next()
+  }, 120)
 }
 
 function enqueueMount(fn: () => void) {
@@ -150,7 +153,7 @@ function enqueueMount(fn: () => void) {
     void acquireSlot().then(() => {
       next()
       // 每个挂载之间留出渲染时间，避免同一帧编译多个 shader
-      window.setTimeout(step, 55)
+      window.setTimeout(step, 70)
     })
   }
   window.setTimeout(step, 60)
@@ -198,7 +201,7 @@ export function LazyMount({ id, children }: { id: string; children: ReactNode })
           enqueueMount(() => setShow(true))
         }
       },
-      { rootMargin: "150px" },
+      { rootMargin: "300px" },
     )
     const unmountIO = new IntersectionObserver(
       ([entry]) => {
@@ -207,7 +210,7 @@ export function LazyMount({ id, children }: { id: string; children: ReactNode })
           setShow(false)
         }
       },
-      { rootMargin: "700px" },
+      { rootMargin: "1500px" },
     )
     mountIO.observe(node)
     unmountIO.observe(node)
