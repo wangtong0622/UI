@@ -96,9 +96,17 @@ export function PreviewCard({
         </div>
         <div
           data-preview
+          // data-theme 让卡片内的 CSS 变量跟着卡片自己的明暗走。
+          // 不加的话，全局切深色时「浅色底」的卡片也会被染成深色
+          data-theme={dark ? "dark" : "light"}
           className={cn(
             "relative mx-4 mt-3 mb-0 flex min-h-40 flex-1 items-center overflow-hidden rounded-xl border p-4",
-            dark ? "dark bg-neutral-950 text-foreground" : "bg-muted/30",
+            // 两个分支都要显式设 text-foreground：
+            // 不设的话，浅色卡片会继承全局深色模式下的白色文字，
+            // 而背景已经被 data-theme 重置成浅色 → 白字浅底，看不见
+            // 背景必须不透明：bg-muted/30 会透出父卡片的底色，
+            // 全局切深色时浅色卡片的预览区会变成深色
+            dark ? "dark bg-neutral-950 text-foreground" : "bg-muted text-foreground",
             align === "center" ? "justify-center" : "justify-start",
             previewClassName,
           )}

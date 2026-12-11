@@ -19,6 +19,35 @@ import {
   type ReactNode
 } from 'react';
 
+/**
+ * 找最近的 .dark 祖先来决定配色。
+ * 监听祖先链的 class 变化，卡片切浅/深底时能跟上。
+ */
+function useAutoPillTheme(ref: { current: HTMLElement | null }): 'dark' | 'light' {
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const compute = () => {
+      const host = node.closest('[data-theme]');
+      if (host) {
+        setTheme(host.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        return;
+      }
+      setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    };
+    compute();
+    const mo = new MutationObserver(compute);
+    let cur: HTMLElement | null = node.parentElement;
+    while (cur) {
+      mo.observe(cur, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      cur = cur.parentElement;
+    }
+    return () => mo.disconnect();
+  }, [ref]);
+  return theme;
+}
+
 export interface PillNavItem {
   label: string;
   href?: string;
@@ -35,7 +64,8 @@ export interface PillNavProps {
   defaultActiveIndex?: number;
   onItemClick?: (item: PillNavItem, index: number, event: ReactMouseEvent<HTMLElement>) => void;
   linkComponent?: ElementType;
-  theme?: 'dark' | 'light';
+  /** 'auto' 会看最近的 .dark 祖先，跟着容器明暗切 */
+  theme?: 'dark' | 'light' | 'auto';
   layout?: 'split' | 'joined';
   size?: 'sm' | 'md' | 'lg';
   surface?: 'glass' | 'solid' | 'none';
@@ -235,7 +265,7 @@ const PillNav = ({
   defaultActiveIndex = 0,
   onItemClick,
   linkComponent: LinkComponentProp = 'a',
-  theme = 'dark',
+  theme = 'auto',
   layout = 'split',
   size = 'md',
   surface = 'glass',
@@ -296,7 +326,11 @@ const PillNav = ({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
-  const palette = THEMES[theme] ?? THEMES.dark;
+  // auto：看最近的 .dark 祖先。卡片预览区的 .dark 在自己的 div 上，
+  // 不是 documentElement，所以不能按全局主题判断。
+  const autoTheme = useAutoPillTheme(rootRef);
+  const resolvedTheme: 'dark' | 'light' = theme === 'auto' ? autoTheme : theme;
+  const palette = THEMES[resolvedTheme] ?? THEMES.dark;
   const vars: Record<string, string> = { ...palette, ...(SIZES[size] ?? SIZES.md) };
   if (surface === 'glass') vars['--pn-blur'] = 'blur(20px) saturate(1.6)';
   if (surface === 'solid') {

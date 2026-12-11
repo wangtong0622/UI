@@ -32,7 +32,8 @@ interface GooeyNavProps {
   initialActiveIndex?: number;
   activeIndex?: number;
   onChange?: (index: number, item: GooeyNavItem) => void;
-  theme?: Palette;
+  /** 'auto' 会看最近的 .dark 祖先，跟着容器明暗切 */
+  theme?: Palette | 'auto';
   color?: string;
   activeTextColor?: string;
   colors?: string[];
@@ -124,6 +125,39 @@ const THEMES: Record<Palette, Record<string, string>> = {
     '--gn-muted': 'rgba(39, 39, 42, 0.62)'
   }
 };
+
+/**
+ * 找最近的 .dark 祖先来决定配色。
+ * 卡片预览区把 .dark 加在自己的 div 上，不是 documentElement，
+ * 所以要看元素所在的容器而不是全局。
+ */
+function useAutoPalette(ref: { current: HTMLElement | null }): Palette {
+  const [palette, setPalette] = useState<Palette>('dark');
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const compute = () => {
+      // data-theme 是最权威的：卡片自己声明明暗
+      const host = node.closest('[data-theme]') as HTMLElement | null;
+      if (host) {
+        setPalette(host.dataset.theme === 'dark' ? 'dark' : 'light');
+        return;
+      }
+      // 没声明就退回全局
+      setPalette(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    };
+    compute();
+    // 卡片切浅色/深色底时祖先的 class 会变
+    const mo = new MutationObserver(compute);
+    let cur: HTMLElement | null = node.parentElement;
+    while (cur) {
+      mo.observe(cur, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      cur = cur.parentElement;
+    }
+    return () => mo.disconnect();
+  }, [ref]);
+  return palette;
+}
 
 const PILLS: Record<Palette, { color: string; hover: string; shadow: number }> = {
   dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
@@ -350,7 +384,13 @@ const GooeyNav = ({
   const engineRef = useRef<{ go: (index: number) => void; refresh: () => void } | null>(null);
   const indexRef = useRef(current);
   indexRef.current = current;
-  const palette = theme === 'light' ? 'light' : 'dark';
+  // auto：找最近的 .dark 祖先来判断。组件常被放进深色卡片里，
+  // 那种情况下全局主题是浅色，但容器是深色——按全局判断会出错。
+  const autoPalette = useAutoPalette(stageRef);
+  const palette: Palette =
+    theme === 'light' || theme === 'dark'
+      ? theme
+      : autoPalette;
   const pillColor = color || PILLS[palette].color;
   const pillRgb = parse(pillColor);
   const settings = {

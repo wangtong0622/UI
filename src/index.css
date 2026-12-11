@@ -436,7 +436,8 @@
   to {
     transform: translateX(-50%);}}}
 
-:root {
+:root,
+[data-theme="light"] {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -482,6 +483,17 @@
     /* 图表统一缓动与时长 */
     --chart-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --chart-dur: 620ms;
+    /* ── 交互 token ──
+       hover 用 ease-out（起手快收尾慢），进出用 ease-in-out。
+       时长三档：150 小块 / 200 中等 / 300 容器。 */
+    --interact-fast: 150ms;
+    --interact-base: 200ms;
+    --interact-slow: 300ms;
+    --interact-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --interact-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    /* 焦点圈：统一 2px + 2px 偏移，颜色跟 ring */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -533,7 +545,8 @@
     --hairline: 1px;
 }
 
-.dark {
+.dark,
+[data-theme="dark"] {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
@@ -812,4 +825,16 @@ html::-webkit-scrollbar-corner,
 @keyframes ctx-in {
   from { opacity: 0; transform: scale(0.96) translateY(-2px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── 全局焦点圈 ──
+   键盘导航时才出现（:focus-visible），鼠标点击不会触发。
+   用 outline 而不是 ring（box-shadow），这样和组件自己的
+   focus:ring 样式不冲突，两条规则可以共存。
+   组件里写了 focus-visible:outline-none 的会覆盖这条。 */
+@layer base {
+  :where(button, [role="button"], a, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width, 2px) solid var(--ring);
+    outline-offset: var(--focus-ring-offset, 2px);
+  }
 }
