@@ -9,8 +9,8 @@ export type HarvestItem = {
   load: () => Promise<{ default: unknown }>
 }
 
-export const harvestExamined = 790
-export const harvestKept = 730
+export const harvestExamined = 794
+export const harvestKept = 734
 
 export const harvest: HarvestItem[] = [
   { id: "3d-beam-circle", label: "3D 光束圆环", source: "Lightswind", load: () => import("@/components/lightswind/3d-beam-circle"), path: "@/components/lightswind/3d-beam-circle" },
@@ -58,8 +58,10 @@ export const harvest: HarvestItem[] = [
   { id: "attract-button", label: "吸引按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/attract-button"), path: "@/components/kokonutui/attract-button" },
   { id: "Aurora", label: "极光", source: "React Bits", load: () => import("@/components/Aurora"), path: "@/components/Aurora" },
   { id: "aurora-shader", label: "极光着色器", source: "Lightswind", load: () => import("@/components/lightswind/aurora-shader"), path: "@/components/lightswind/aurora-shader" },
+  { id: "avatar-crop", label: "头像裁剪", source: "shadcn", load: () => import("@/components/ui/avatar-crop"), path: "@/components/ui/avatar-crop" },
   { id: "back-top", label: "返回顶部", source: "shadcn", load: () => import("@/components/ui/back-top"), path: "@/components/ui/back-top" },
   { id: "Balatro", label: "巴拉丁", source: "React Bits", load: () => import("@/components/backgrounds/Balatro"), path: "@/components/backgrounds/Balatro" },
+  { id: "barcode", label: "条码", source: "shadcn", load: () => import("@/components/ui/barcode"), path: "@/components/ui/barcode" },
   { id: "base-widget", label: "玻璃容器", source: "Ein UI", load: () => import("@/components/ein-ui/base-widget"), path: "@/components/ein-ui/base-widget" },
   { id: "Beams", label: "光束", source: "React Bits", load: () => import("@/components/backgrounds/Beams"), path: "@/components/backgrounds/Beams" },
   { id: "bell-button", label: "铃按钮", source: "Kokonut UI", load: () => import("@/components/kokonutui/bell-button"), path: "@/components/kokonutui/bell-button" },
@@ -124,6 +126,7 @@ export const harvest: HarvestItem[] = [
   { id: "descriptions", label: "描述列表", source: "shadcn", load: () => import("@/components/ui/descriptions"), path: "@/components/ui/descriptions" },
   { id: "Dither", label: "抖动", source: "React Bits", load: () => import("@/components/backgrounds/Dither"), path: "@/components/backgrounds/Dither" },
   { id: "DotGrid", label: "点网格", source: "React Bits", load: () => import("@/components/DotGrid"), path: "@/components/DotGrid" },
+  { id: "editable", label: "行内编辑", source: "shadcn", load: () => import("@/components/ui/editable"), path: "@/components/ui/editable" },
   { id: "el-clerk-otp", label: "验证码输入", source: "设备", load: () => import("@/components/harvest/el-clerk-otp"), path: "@/components/harvest/el-clerk-otp" },
   { id: "el-grid", label: "弹性网格", source: "设备", load: () => import("@/components/harvest/el-grid"), path: "@/components/harvest/el-grid" },
   { id: "el-map", label: "地图", source: "设备", load: () => import("@/components/harvest/el-map"), path: "@/components/harvest/el-map" },
@@ -597,6 +600,7 @@ export const harvest: HarvestItem[] = [
   { id: "toggle", label: "开关", source: "SmoothUI", load: () => import("@/components/smoothui/toggle/index"), path: "@/components/smoothui/toggle/index" },
   { id: "toggle-group", label: "开关组", source: "SmoothUI", load: () => import("@/components/smoothui/toggle-group/index"), path: "@/components/smoothui/toggle-group/index" },
   { id: "Topography", label: "地形", source: "React Bits", load: () => import("@/components/backgrounds/Topography"), path: "@/components/backgrounds/Topography" },
+  { id: "transfer", label: "穿梭框", source: "shadcn", load: () => import("@/components/ui/transfer"), path: "@/components/ui/transfer" },
   { id: "tree-select", label: "树选择", source: "shadcn", load: () => import("@/components/ui/tree-select"), path: "@/components/ui/tree-select" },
   { id: "TrueFocus", label: "真焦点", source: "React Bits", load: () => import("@/components/TrueFocus"), path: "@/components/TrueFocus" },
   { id: "tw-confetti", label: "礼花", source: "补间", load: () => import("@/components/harvest/tw-confetti"), path: "@/components/harvest/tw-confetti" },

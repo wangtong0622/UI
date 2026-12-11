@@ -760,4 +760,13 @@ export const harvestPreview: Record<string, HarvestPreview> = {
     { id: "sec-3", label: "常见问题" },
   ] } },
   "popconfirm": { props: { title: "确定要删除这条记录？", description: "删除后无法恢复。", danger: true, confirmText: "删除", children: "删除记录" } },
+  // ── 最后补的 4 个 ──
+  "transfer": { props: { targetKeys: ["a", "c"], titles: ["待选权限", "已授权限"], dataSource: [
+    { key: "a", label: "查看报表" }, { key: "b", label: "导出数据" }, { key: "c", label: "编辑内容" },
+    { key: "d", label: "删除记录" }, { key: "e", label: "管理用户" }, { key: "f", label: "系统设置" },
+    { key: "g", label: "查看日志" }, { key: "h", label: "配置告警" },
+  ] } },
+  "barcode": { props: { value: "SO-2024-8842", width: 220, height: 54 } },
+  "avatar-crop": { props: { src: "/ph/photo-2.svg", size: 256, previewSize: 180 } },
+  "editable": { props: { value: "点击我编辑", placeholder: "未填写" } },
 }
