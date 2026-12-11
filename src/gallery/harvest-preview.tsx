@@ -695,4 +695,69 @@ export const harvestPreview: Record<string, HarvestPreview> = {
   "image-cropper": { props: { src: "/ph/photo-1.svg", aspect: 16 / 9, height: 200 } },
   "rich-text-editor": { props: { minHeight: 140 } },
   "code-editor": { props: { language: "typescript", height: 180, value: "const greeting = \"你好\";\nfunction shout(s: string) {\n  return s.toUpperCase();\n}\nexport default shout(greeting);" } },
+  // ── 第二批补的 12 个 ──
+  "cascader": { props: { value: ["zhejiang", "hangzhou"], options: [
+    { value: "zhejiang", label: "浙江省", children: [
+      { value: "hangzhou", label: "杭州市", children: [
+        { value: "xihu", label: "西湖区" }, { value: "binjiang", label: "滨江区" }, { value: "yuhang", label: "余杭区" },
+      ] },
+      { value: "ningbo", label: "宁波市", children: [{ value: "haishu", label: "海曙区" }, { value: "yinzhou", label: "鄞州区" }] },
+    ] },
+    { value: "jiangsu", label: "江苏省", children: [
+      { value: "nanjing", label: "南京市", children: [{ value: "xuanwu", label: "玄武区" }] },
+      { value: "suzhou", label: "苏州市", children: [{ value: "gusu", label: "姑苏区" }] },
+    ] },
+  ] } },
+  "tree-select": { props: { data: [
+    { value: "tech", label: "技术部", children: [
+      { value: "fe", label: "前端组", children: [{ value: "fe-1", label: "基础架构" }, { value: "fe-2", label: "业务开发" }] },
+      { value: "be", label: "后端组" },
+      { value: "qa", label: "测试组" },
+    ] },
+    { value: "product", label: "产品部", children: [{ value: "pm", label: "产品经理" }, { value: "design", label: "设计" }] },
+    { value: "ops", label: "运营部" },
+  ], value: ["fe-1"] } },
+  "input-number": { props: { value: 12, min: 0, max: 99, step: 2, suffix: "个" } },
+  "tag-input": { props: { value: ["React", "Tailwind", "Vite"] } },
+  "color-picker": { props: { value: "#3b82f6" } },
+  "form-validate": { props: { fields: [
+    { name: "name", label: "用户名", required: true, placeholder: "2-20 个字符", validate: null },
+    { name: "email", label: "邮箱", required: true, type: "email", placeholder: "you@example.com" },
+    { name: "phone", label: "手机号", type: "tel", placeholder: "可选" },
+  ] } },
+  "steps": { props: { current: 1, steps: [
+    { title: "填写信息", description: "基础资料" },
+    { title: "验证身份", description: "上传证件" },
+    { title: "完成审核", description: "等待通过" },
+    { title: "开始使用", description: "" },
+  ] } },
+  "data-table-pro": { props: { rowKey: "id", selectable: true, searchableKeys: ["name", "dept"], columns: [
+    { key: "name", title: "姓名", sortable: true, editable: true },
+    { key: "dept", title: "部门", sortable: true },
+    { key: "score", title: "绩效", sortable: true, align: "right", editable: true },
+    { key: "status", title: "状态", align: "center" },
+  ], data: [
+    { id: "1", name: "张伟", dept: "技术部", score: 92, status: "在职" },
+    { id: "2", name: "李娜", dept: "产品部", score: 88, status: "在职" },
+    { id: "3", name: "王强", dept: "技术部", score: 79, status: "试用" },
+    { id: "4", name: "赵敏", dept: "运营部", score: 95, status: "在职" },
+    { id: "5", name: "陈静", dept: "设计部", score: 86, status: "在职" },
+  ] } },
+  "multi-select": { props: { value: ["react"], options: [
+    { value: "react", label: "React", group: "框架" },
+    { value: "vue", label: "Vue", group: "框架" },
+    { value: "svelte", label: "Svelte", group: "框架" },
+    { value: "vite", label: "Vite", group: "工具" },
+    { value: "webpack", label: "Webpack", group: "工具" },
+    { value: "rollup", label: "Rollup", group: "工具" },
+    { value: "tailwind", label: "Tailwind", group: "样式" },
+    { value: "css", label: "原生 CSS", group: "样式" },
+  ] } },
+  "qr-code-gen": { props: { value: "https://gitee.com/wangtong--1/ui--web", size: 140, level: "M" } },
+  "anchor": { props: { items: [
+    { id: "sec-1", label: "快速开始" },
+    { id: "sec-2", label: "组件列表", children: [{ id: "sec-2-1", label: "基础组件" }, { id: "sec-2-2", label: "业务组件" }] },
+    { id: "sec-3", label: "常见问题" },
+  ] } },
+  "popconfirm": { props: { title: "确定要删除这条记录？", description: "删除后无法恢复。", danger: true, confirmText: "删除", children: "删除记录" } },
 }
