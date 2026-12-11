@@ -410,7 +410,7 @@ export function MaskWipeSections({
             const accent = section.accent ?? ACCENT_CYCLE[i % ACCENT_CYCLE.length];
             return (
               <span key={`seg-${i}`} className="flex flex-1 flex-col gap-1">
-                <small className="font-mono text-[9px] uppercase tracking-[0.08em]" style={{ color: T.muted }}>
+                <small className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: T.muted }}>
                   {section.label ?? `${section.wipe ?? "sweep"}`}
                 </small>
                 <span className="h-0.5 overflow-hidden rounded-sm" style={{ background: T.border }}>

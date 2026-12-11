@@ -113,11 +113,11 @@ let draining = false
 // 全局同时存活的 canvas / WebGL 组件上限。
 // 浏览器只允许 ~16 个 WebGL context，超了最早的会被丢弃（画面变空白）。
 // 这里用 6 —— 留足余量，因为部分背景组件内部还会再建离屏 context。
-const MAX_ACTIVE = 6
-// 粒子/着色器类（background 页那 200 张）shader 编译要 200-300ms，
-// 和普通 DOM 组件用同一个配额会让整页滚动堵几秒。
-// 所以单独给它们一档更小的配额。
-const MAX_HEAVY = 3
+const MAX_ACTIVE = 8
+// heavy 配额必须 ≥ 一屏能同时看到的卡片数，否则会死锁：
+// 视口附近那一批把名额占满 → 后面的请求永远在队列里排不上。
+// 1440×900 下一屏约 6 张卡，这里给 8。
+const MAX_HEAVY = 8
 // 这几类的卡片基本都跑 WebGL / canvas，挂载开销比 DOM 组件大一个数量级
 const HEAVY_KINDS = new Set(["bg", "fx", "cursor"])
 let activeCount = 0
@@ -223,7 +223,7 @@ export function LazyMount({ id, children, heavy = false }: { id: string; childre
           setShow(false)
         }
       },
-      { rootMargin: "1500px" },
+      { rootMargin: "700px" },
     )
     mountIO.observe(node)
     unmountIO.observe(node)

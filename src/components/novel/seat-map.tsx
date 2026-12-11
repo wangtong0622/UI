@@ -572,7 +572,7 @@ function SeatButton({
       {!isAccessible && (
         <span
           className={cn(
-            "font-medium text-[9px] tabular-nums leading-none transition-[opacity,translate] ease-out",
+            "font-medium text-[10px] tabular-nums leading-none transition-[opacity,translate] ease-out",
             "duration-200 motion-reduce:duration-0",
             isSelected
               ? "translate-y-0 opacity-100"

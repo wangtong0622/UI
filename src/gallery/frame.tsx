@@ -89,7 +89,7 @@ export function PreviewCard({
 
   return (
     <>
-      <div data-card data-card-id={title} data-card-group={group} className={cn("flex flex-col overflow-hidden rounded-2xl border bg-card", className)}>
+      <div data-card data-card-id={title} data-card-group={group} className={cn("flex h-full flex-col overflow-hidden rounded-2xl border bg-card", className)}>
         <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
           <h3 className="truncate text-sm font-medium">{title}</h3>
           {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
@@ -97,7 +97,7 @@ export function PreviewCard({
         <div
           data-preview
           className={cn(
-            "relative mx-4 mt-3 flex min-h-40 items-center overflow-hidden rounded-xl border p-4",
+            "relative mx-4 mt-3 mb-0 flex min-h-40 flex-1 items-center overflow-hidden rounded-xl border p-4",
             dark ? "dark bg-neutral-950 text-foreground" : "bg-muted/30",
             align === "center" ? "justify-center" : "justify-start",
             previewClassName,
@@ -492,7 +492,7 @@ export function GalleryPage({
               )}
               <div className="grid gap-4 md:grid-cols-2">
                 {g.items.map((card) => (
-                  <div key={card.id}>{card.node}</div>
+                  <div key={card.id} className="h-full">{card.node}</div>
                 ))}
               </div>
             </div>

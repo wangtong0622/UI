@@ -487,7 +487,7 @@ function CardScreen() {
       <div className="relative">
         <div className="flex items-center justify-between">
           <p className="text-[10px] uppercase tracking-[0.2em] text-cyan-400/60">今日请求</p>
-          <span className="rounded-sm border border-cyan-500/30 px-1 py-0.5 font-mono text-[9px] text-cyan-400/70">LIVE</span>
+          <span className="rounded-sm border border-cyan-500/30 px-1 py-0.5 font-mono text-[10px] text-cyan-400/70">LIVE</span>
         </div>
         <p className="mt-1.5 font-mono text-3xl font-bold tabular-nums text-cyan-50" style={{ textShadow: "0 0 18px rgba(34,211,238,0.5)" }}>
           128,402
@@ -594,14 +594,14 @@ function CardBadge() {
               </div>
               <div className="min-w-0">
                 <p className="truncate text-[11px] font-medium">王桐</p>
-                <p className="truncate text-[9px] text-muted-foreground">前端工程师</p>
+                <p className="truncate text-[10px] text-muted-foreground">前端工程师</p>
               </div>
             </div>
             <div className="mt-2 border-t pt-2">
-              <p className="text-[9px] text-muted-foreground">本月工时</p>
+              <p className="text-[10px] text-muted-foreground">本月工时</p>
               <p className="font-mono text-lg font-semibold tabular-nums">168.5</p>
             </div>
-            <div className="mt-1 flex items-center justify-between text-[9px]">
+            <div className="mt-1 flex items-center justify-between text-[10px]">
               <span className="text-muted-foreground">完成度</span>
               <span className="font-medium text-emerald-500">98%</span>
             </div>
@@ -734,7 +734,7 @@ function CardMatrix() {
       <div className="mt-2 grid grid-cols-3 gap-1.5">
         {cells.map((c) => (
           <div key={c.l} className={`rounded-lg border px-2 py-1.5 ${tone[c.s as keyof typeof tone]}`}>
-            <p className="text-[9px] opacity-70">{c.l}</p>
+            <p className="text-[10px] opacity-70">{c.l}</p>
             <p className="font-mono text-[11px] font-semibold tabular-nums">{c.v}%</p>
           </div>
         ))}
@@ -869,7 +869,7 @@ function CardGauges() {
                   strokeDasharray={`${len} ${C}`}
                 />
               </svg>
-              <p className="font-mono text-sm font-semibold tabular-nums">{g.v}<span className="text-[9px] font-normal text-muted-foreground">{g.u}</span></p>
+              <p className="font-mono text-sm font-semibold tabular-nums">{g.v}<span className="text-[10px] font-normal text-muted-foreground">{g.u}</span></p>
               <p className="text-[10px] text-muted-foreground">{g.l}</p>
             </div>
           )

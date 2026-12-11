@@ -371,7 +371,7 @@ export const HangingIdCard = ({
 
                 {/* Status badge */}
                 <div
-                  className="mt-1 px-3 py-0.5 rounded-full text-[9px] font-bold text-white uppercase tracking-widest"
+                  className="mt-1 px-3 py-0.5 rounded-full text-[10px] font-bold text-white uppercase tracking-widest"
                   style={{ background: accentColor }}
                 >
                   ACTIVE

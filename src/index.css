@@ -46,6 +46,28 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    /* ── 卡尺刻度 ──
+       组件里原来散落着 30 种 rounded-[Npx] 和 8 种 text-[Npx]。
+       这里给一套固定阶梯，新的代码只许用这几档。
+       圆角按"元素尺寸"选：小控件 4-6，中等容器 8-12，大卡片 16-24。 */
+    --r-xs: 4px;
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-xl: 16px;
+    --r-2xl: 20px;
+    --r-3xl: 24px;
+    /* 字号：9/10/11/12/13/14/15 只留五档 */
+    --fs-2xs: 10px;
+    --fs-xs: 11px;
+    --fs-sm: 12px;
+    --fs-md: 13px;
+    --fs-lg: 14px;
+    --fs-xl: 16px;
+    /* 卡片内边距三档 */
+    --pad-xs: 10px;
+    --pad-sm: 14px;
+    --pad-md: 20px;
     --animate-marquee: marquee var(--duration) infinite linear;
     --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
     --animate-shiny-text: shiny-text 8s infinite;
@@ -784,4 +806,10 @@ html::-webkit-scrollbar-corner,
 @keyframes fade-slide {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 右键菜单弹出：从 96% 缩放 + 微上浮 */
+@keyframes ctx-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-2px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }

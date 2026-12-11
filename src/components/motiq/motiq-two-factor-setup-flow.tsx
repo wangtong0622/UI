@@ -402,7 +402,7 @@ export function TwoFactorSetupFlow({
                 />
                 <span className="flex items-center gap-1 text-[11px] font-medium leading-tight">
                   <span
-                    className="grid h-4 w-4 shrink-0 place-items-center rounded-full text-[9px] font-bold"
+                    className="grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] font-bold"
                     style={{
                       color: status === "upcoming" ? "var(--color-muted)" : statusVars(tone).color,
                       background: status === "upcoming" ? "transparent" : statusVars(tone).bg,

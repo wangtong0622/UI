@@ -136,20 +136,20 @@ export function DashBento({ tone = "magenta" }: { tone?: ToneName }) {
         </div>
         {/* 右上两个 */}
         <div className="rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>订单量</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>订单量</p>
           <p className="font-mono text-xl font-bold tabular-nums" style={{ color: t.accent }}>8,420</p>
         </div>
         <div className="rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>客单价</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>客单价</p>
           <p className="font-mono text-xl font-bold tabular-nums" style={{ color: t.text }}>¥337</p>
         </div>
         {/* 中间一行 */}
         <div className="col-span-2 rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>城市分布</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>城市分布</p>
           <div className="mt-1.5 space-y-1">
             {[["上海", 82], ["北京", 71], ["深圳", 64], ["杭州", 48]].map(([c, v]) => (
               <div key={String(c)} className="flex items-center gap-1.5">
-                <span className="w-8 text-[9px]" style={{ color: t.muted }}>{c}</span>
+                <span className="w-8 text-[10px]" style={{ color: t.muted }}>{c}</span>
                 <div className="h-1 flex-1 rounded-full" style={{ background: `${t.text}10` }}>
                   <div className="h-full rounded-full" style={{ width: `${v}%`, background: t.accent }} />
                 </div>
@@ -159,19 +159,19 @@ export function DashBento({ tone = "magenta" }: { tone?: ToneName }) {
         </div>
         {/* 底部三格 */}
         <div className="rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>转化</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>转化</p>
           <p className="font-mono text-base font-bold" style={{ color: t.accent }}>4.1%</p>
         </div>
         <div className="rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>退款</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>退款</p>
           <p className="font-mono text-base font-bold" style={{ color: t.text }}>0.8%</p>
         </div>
         <div className="rounded-lg p-2.5" style={{ background: `${t.accent}18` }}>
-          <p className="text-[9px]" style={{ color: t.accent }}>预警</p>
+          <p className="text-[10px]" style={{ color: t.accent }}>预警</p>
           <p className="font-mono text-base font-bold" style={{ color: t.accent }}>2</p>
         </div>
         <div className="rounded-lg p-2.5" style={{ background: t.surface }}>
-          <p className="text-[9px]" style={{ color: t.muted }}>在线</p>
+          <p className="text-[10px]" style={{ color: t.muted }}>在线</p>
           <p className="font-mono text-base font-bold" style={{ color: t.text }}>1.2k</p>
         </div>
       </div>
@@ -214,7 +214,7 @@ export function DashLogStream({ tone = "emerald" }: { tone?: ToneName }) {
         <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Live Log
         </p>
-        <span className="flex items-center gap-1 text-[9px]" style={{ color: t.accent }}>
+        <span className="flex items-center gap-1 text-[10px]" style={{ color: t.accent }}>
           <i className="size-1 animate-pulse rounded-full" style={{ background: t.accent }} />
           streaming
         </span>
@@ -251,7 +251,7 @@ export function DashHeatMatrix({ tone = "ember" }: { tone?: ToneName }) {
         <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Activity Heatmap
         </p>
-        <div className="flex items-center gap-1 text-[9px]" style={{ color: t.muted }}>
+        <div className="flex items-center gap-1 text-[10px]" style={{ color: t.muted }}>
           低
           {[0.15, 0.4, 0.65, 0.9].map((v) => (
             <i key={v} className="size-1.5 rounded-sm" style={{ background: shade(v) }} />
@@ -264,7 +264,7 @@ export function DashHeatMatrix({ tone = "ember" }: { tone?: ToneName }) {
           <div key={i} className="aspect-square rounded-[1px]" style={{ background: shade(v) }} />
         ))}
       </div>
-      <p className="mt-2 text-[9px]" style={{ color: t.muted }}>
+      <p className="mt-2 text-[10px]" style={{ color: t.muted }}>
         7 行 × 20 列 · 最近 140 天
       </p>
     </Panel>
@@ -293,7 +293,7 @@ export function DashRanking({ tone = "midnight" }: { tone?: ToneName }) {
         {rows.map((r, i) => (
           <div key={r.n} className="flex items-center gap-2">
             <span
-              className="flex size-4 shrink-0 items-center justify-center rounded text-[9px] font-bold"
+              className="flex size-4 shrink-0 items-center justify-center rounded text-[10px] font-bold"
               style={{
                 background: i < 3 ? t.accent : `${t.text}12`,
                 color: i < 3 ? t.bg : t.muted,
@@ -314,7 +314,7 @@ export function DashRanking({ tone = "midnight" }: { tone?: ToneName }) {
               {r.v.toLocaleString()}
             </span>
             <span
-              className="w-9 shrink-0 text-right text-[9px] tabular-nums"
+              className="w-9 shrink-0 text-right text-[10px] tabular-nums"
               style={{ color: r.d >= 0 ? t.accent : "#F87171" }}
             >
               {r.d >= 0 ? "+" : ""}
@@ -385,7 +385,7 @@ export function DashTopology({ tone = "emerald" }: { tone?: ToneName }) {
           </g>
         ))}
       </svg>
-      <div className="flex items-center gap-3 text-[9px]" style={{ color: t.muted }}>
+      <div className="flex items-center gap-3 text-[10px]" style={{ color: t.muted }}>
         <span className="flex items-center gap-1">
           <i className="size-1.5 rounded-full" style={{ background: t.accent }} />正常
         </span>
@@ -415,7 +415,7 @@ export function DashCompare({ tone = "magenta" }: { tone?: ToneName }) {
         <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Period Compare
         </p>
-        <div className="flex gap-2 text-[9px]">
+        <div className="flex gap-2 text-[10px]">
           <span className="flex items-center gap-1" style={{ color: t.accent }}>
             <i className="size-1.5 rounded-full" style={{ background: t.accent }} />本期
           </span>
@@ -469,7 +469,7 @@ export function DashAlerts({ tone = "ember" }: { tone?: ToneName }) {
         <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Active Alerts
         </p>
-        <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: "#F8717122", color: "#F87171" }}>
+        <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: "#F8717122", color: "#F87171" }}>
           5 待处理
         </span>
       </div>
@@ -480,13 +480,13 @@ export function DashAlerts({ tone = "ember" }: { tone?: ToneName }) {
             className="flex items-start gap-2 rounded-md px-2 py-1.5"
             style={{ background: `${it.c}0f`, borderLeft: `2px solid ${it.c}` }}
           >
-            <span className="shrink-0 font-mono text-[9px] font-bold" style={{ color: it.c }}>
+            <span className="shrink-0 font-mono text-[10px] font-bold" style={{ color: it.c }}>
               {it.lvl}
             </span>
             <span className="min-w-0 flex-1 text-[10px]" style={{ color: t.text }}>
               {it.msg}
             </span>
-            <span className="shrink-0 text-[9px]" style={{ color: t.muted }}>
+            <span className="shrink-0 text-[10px]" style={{ color: t.muted }}>
               {it.t}
             </span>
           </div>
@@ -515,12 +515,12 @@ export function DashFlipGroup({ tone = "midnight" }: { tone?: ToneName }) {
       <div className="mt-2 grid grid-cols-4 gap-2">
         {items.map((it) => (
           <div key={it.l} className="rounded-lg px-2 py-2.5" style={{ background: t.surface }}>
-            <p className="text-[9px]" style={{ color: t.muted }}>{it.l}</p>
+            <p className="text-[10px]" style={{ color: t.muted }}>{it.l}</p>
             <p className="mt-1 font-mono text-lg font-bold leading-none tabular-nums" style={{ color: t.text }}>
               <span className="text-[10px] font-normal" style={{ color: t.muted }}>{it.pre}</span>
               {it.v.toLocaleString("zh-CN")}
             </p>
-            <p className="mt-1 text-[9px] tabular-nums" style={{ color: it.d >= 0 ? t.accent : "#F87171" }}>
+            <p className="mt-1 text-[10px] tabular-nums" style={{ color: it.d >= 0 ? t.accent : "#F87171" }}>
               {it.d >= 0 ? "▲" : "▼"} {Math.abs(it.d)}%
             </p>
           </div>
@@ -552,7 +552,7 @@ export function DashProgressGrid({ tone = "emerald" }: { tone?: ToneName }) {
         <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Task Progress
         </p>
-        <span className="text-[9px]" style={{ color: t.accent }}>
+        <span className="text-[10px]" style={{ color: t.accent }}>
           3 / 9 完成
         </span>
       </div>
@@ -560,8 +560,8 @@ export function DashProgressGrid({ tone = "emerald" }: { tone?: ToneName }) {
         {tasks.map((tk) => (
           <div key={tk.n} className="rounded-md p-1.5" style={{ background: t.surface }}>
             <div className="flex items-center justify-between">
-              <span className="truncate text-[9px]" style={{ color: t.text }}>{tk.n}</span>
-              <span className="shrink-0 font-mono text-[9px] tabular-nums" style={{ color: tk.p === 100 ? t.accent : t.muted }}>
+              <span className="truncate text-[10px]" style={{ color: t.text }}>{tk.n}</span>
+              <span className="shrink-0 font-mono text-[10px] tabular-nums" style={{ color: tk.p === 100 ? t.accent : t.muted }}>
                 {tk.p}
               </span>
             </div>
@@ -605,10 +605,10 @@ export function DashTimeline({ tone = "magenta" }: { tone?: ToneName }) {
                 style={{ borderColor: e.c, background: t.bg }}
               />
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-[9px]" style={{ color: t.muted }}>{e.t}</span>
+                <span className="font-mono text-[10px]" style={{ color: t.muted }}>{e.t}</span>
                 <span className="text-[10px] font-medium" style={{ color: t.text }}>{e.h}</span>
               </div>
-              <p className="text-[9px]" style={{ color: t.muted }}>{e.d}</p>
+              <p className="text-[10px]" style={{ color: t.muted }}>{e.d}</p>
             </div>
           ))}
         </div>
@@ -638,7 +638,7 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
             <span className="h-2 w-0.5 rounded-full" style={{ background: t.accent }} />
             <h3 className="text-[11px] font-semibold tracking-wider">智慧运营中心</h3>
           </div>
-          <div className="flex items-center gap-3 text-[9px]" style={{ color: t.muted }}>
+          <div className="flex items-center gap-3 text-[10px]" style={{ color: t.muted }}>
             <span>数据更新 {tick}s</span>
             <span className="flex items-center gap-1">
               <i className="size-1 animate-pulse rounded-full" style={{ background: t.accent }} />
@@ -651,14 +651,14 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
           {/* 左列 */}
           <div className="space-y-2">
             <div className="rounded-md p-2" style={{ background: t.surface }}>
-              <p className="text-[8px]" style={{ color: t.muted }}>总营收</p>
+              <p className="text-[10px]" style={{ color: t.muted }}>总营收</p>
               <p className="font-mono text-xl font-bold tabular-nums" style={{ color: t.accent }}>¥28.4M</p>
-              <p className="text-[8px]" style={{ color: t.muted }}>▲ 24.8% 环比</p>
+              <p className="text-[10px]" style={{ color: t.muted }}>▲ 24.8% 环比</p>
             </div>
             <div className="rounded-md p-2" style={{ background: t.surface }}>
-              <p className="mb-1 text-[8px]" style={{ color: t.muted }}>渠道构成</p>
+              <p className="mb-1 text-[10px]" style={{ color: t.muted }}>渠道构成</p>
               {[["线上", 68], ["门店", 22], ["分销", 10]].map(([l, v], i) => (
-                <div key={String(l)} className="flex items-center gap-1 text-[8px]">
+                <div key={String(l)} className="flex items-center gap-1 text-[10px]">
                   <span className="w-7" style={{ color: t.muted }}>{l}</span>
                   <div className="h-0.5 flex-1 rounded-full" style={{ background: `${t.text}10` }}>
                     <div className="h-full rounded-full" style={{ width: `${v}%`, background: t.series[i] }} />
@@ -670,7 +670,7 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
           </div>
           {/* 中列：大波形 */}
           <div className="rounded-md p-2" style={{ background: t.surface }}>
-            <p className="text-[8px]" style={{ color: t.muted }}>实时流量</p>
+            <p className="text-[10px]" style={{ color: t.muted }}>实时流量</p>
             <svg viewBox="0 0 100 40" className="mt-1 w-full" style={{ height: 82 }}>
               <defs>
                 <linearGradient id={`fs-${tone}`} x1="0" y1="0" x2="0" y2="1">
@@ -693,7 +693,7 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
               {[["QPS", "1,842"], ["延迟", "12ms"], ["错误", "0.02%"]].map(([k, v]) => (
                 <div key={k} className="rounded px-1 py-0.5" style={{ background: `${t.text}08` }}>
                   <p className="text-[7px]" style={{ color: t.muted }}>{k}</p>
-                  <p className="font-mono text-[9px] tabular-nums" style={{ color: t.text }}>{v}</p>
+                  <p className="font-mono text-[10px] tabular-nums" style={{ color: t.text }}>{v}</p>
                 </div>
               ))}
             </div>
@@ -701,7 +701,7 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
           {/* 右列 */}
           <div className="space-y-2">
             <div className="rounded-md p-2" style={{ background: t.surface }}>
-              <p className="text-[8px]" style={{ color: t.muted }}>在线用户</p>
+              <p className="text-[10px]" style={{ color: t.muted }}>在线用户</p>
               <p className="font-mono text-xl font-bold tabular-nums" style={{ color: t.text }}>12,840</p>
               <div className="mt-1 flex gap-0.5">
                 {Array.from({ length: 20 }, (_, i) => (
@@ -714,9 +714,9 @@ export function DashFullScreen({ tone = "midnight" }: { tone?: ToneName }) {
               </div>
             </div>
             <div className="rounded-md p-2" style={{ background: t.surface }}>
-              <p className="mb-1 text-[8px]" style={{ color: t.muted }}>今日事件</p>
+              <p className="mb-1 text-[10px]" style={{ color: t.muted }}>今日事件</p>
               {[["09:12", "发布 v2.4", t.accent], ["13:05", "支付超时", "#F87171"], ["17:45", "数据回补", t.accent]].map(([tm, h, c]) => (
-                <div key={String(tm)} className="flex items-center gap-1 text-[8px]">
+                <div key={String(tm)} className="flex items-center gap-1 text-[10px]">
                   <span style={{ color: t.muted }}>{tm}</span>
                   <span className="flex-1 truncate" style={{ color: t.text }}>{h}</span>
                   <i className="size-1 rounded-full" style={{ background: c as string }} />

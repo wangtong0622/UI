@@ -312,7 +312,7 @@ export function AppleWatchUltra() {
                         />
                         {isMajor && (
                           <div
-                            className="absolute top-3 left-1/2 font-semibold text-[9px]"
+                            className="absolute top-3 left-1/2 font-semibold text-[10px]"
                             style={{
                               color: textColor,
                               transform: `translateX(-50%) rotate(-${degree + compassRotation}deg)`,
@@ -522,7 +522,7 @@ function ComplicationItem({
         {value}
       </div>
       {label ? (
-        <div className="font-medium text-[#8E8E93] text-[9px] leading-none">
+        <div className="font-medium text-[#8E8E93] text-[10px] leading-none">
           {label}
         </div>
       ) : null}

@@ -94,7 +94,7 @@ function Key({
       <div className="flex items-center gap-0.5">
         {icon}
         {children && (
-          <span className="text-[8px] text-gray-500 sm:text-[9px]">
+          <span className="text-[10px] text-gray-500 sm:text-[10px]">
             {children}
           </span>
         )}
@@ -137,7 +137,7 @@ function Key({
       )}
       {mainContent}
       {secondaryLabel && (
-        <span className="mt-3 font-light text-[7px] text-gray-600 leading-none sm:text-[8px]">
+        <span className="mt-3 font-light text-[7px] text-gray-600 leading-none sm:text-[10px]">
           {secondaryLabel}
         </span>
       )}

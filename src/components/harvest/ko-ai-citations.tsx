@@ -161,7 +161,7 @@ function Monogram({
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center rounded-[4px] font-semibold text-[9px] uppercase",
+        "flex size-4 shrink-0 items-center justify-center rounded-[4px] font-semibold text-[10px] uppercase",
         tint ?? MONOGRAM_TINTS[0],
         className
       )}

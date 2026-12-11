@@ -133,7 +133,7 @@ function ModelMark({ model }: { model: ModelOption }) {
     return CLAUDE_MARK;
   }
   return (
-    <span className="flex size-full items-center justify-center rounded-full bg-zinc-900 font-semibold text-[9px] text-white dark:bg-white dark:text-zinc-900">
+    <span className="flex size-full items-center justify-center rounded-full bg-zinc-900 font-semibold text-[10px] text-white dark:bg-white dark:text-zinc-900">
       {model.name.charAt(0)}
     </span>
   );

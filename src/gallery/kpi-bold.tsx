@@ -249,7 +249,7 @@ export function BoldRingHero({ tone = "ember" }: { tone?: ToneName }) {
             <span className="font-mono text-3xl font-bold tabular-nums" style={{ color: t.text }}>
               {pct}
             </span>
-            <span className="text-[9px] uppercase tracking-wider" style={{ color: t.muted }}>
+            <span className="text-[10px] uppercase tracking-wider" style={{ color: t.muted }}>
               percent
             </span>
           </div>
@@ -466,7 +466,7 @@ export function BoldRings({ tone = "ember" }: { tone?: ToneName }) {
                   {it.v}
                 </span>
               </div>
-              <p className="mt-1 text-[9px]" style={{ color: t.muted }}>
+              <p className="mt-1 text-[10px]" style={{ color: t.muted }}>
                 {it.l}
               </p>
             </div>
@@ -517,7 +517,7 @@ export function BoldThermo({ tone = "midnight" }: { tone?: ToneName }) {
                 }}
               />
             </div>
-            <span className="text-[9px]" style={{ color: t.muted }}>
+            <span className="text-[10px]" style={{ color: t.muted }}>
               {c.l}
             </span>
           </div>
@@ -642,7 +642,7 @@ export function BoldBento({ tone = "ember" }: { tone?: ToneName }) {
     <div className="grid grid-cols-3 gap-1.5 rounded-2xl border p-1.5" style={{ background: t.bg, borderColor: t.border }}>
       {/* 大格 */}
       <div className="col-span-2 row-span-2 rounded-xl p-4" style={{ background: t.surface, color: t.text }}>
-        <p className="text-[9px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
+        <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: t.muted }}>
           Total Revenue
         </p>
         <p className="mt-1 font-mono text-[34px] font-bold leading-none tracking-tighter tabular-nums" style={{ color: t.accent }}>
@@ -656,11 +656,11 @@ export function BoldBento({ tone = "ember" }: { tone?: ToneName }) {
       </div>
       {/* 两个小格 */}
       <div className="rounded-xl p-3" style={{ background: t.surface, color: t.text }}>
-        <p className="text-[9px]" style={{ color: t.muted }}>订单</p>
+        <p className="text-[10px]" style={{ color: t.muted }}>订单</p>
         <p className="font-mono text-lg font-semibold tabular-nums">8,420</p>
       </div>
       <div className="rounded-xl p-3" style={{ background: t.surface, color: t.text }}>
-        <p className="text-[9px]" style={{ color: t.muted }}>客单价</p>
+        <p className="text-[10px]" style={{ color: t.muted }}>客单价</p>
         <p className="font-mono text-lg font-semibold tabular-nums">¥337</p>
       </div>
       {/* 底部长条 */}
