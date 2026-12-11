@@ -54,6 +54,8 @@
     "@tsparticles/engine": "^4.6.0",
     "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
     "@unovis/react": "^1.8.1",
     "@unovis/ts": "^1.8.1",
     "@xyflow/react": "^13.0.3",

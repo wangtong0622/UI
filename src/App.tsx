@@ -53,12 +53,13 @@ const pages = {
   "data-art": lazy(() => import("@/gallery/data-art-page").then((mod) => ({ default: mod.DataArtPage }))),
   kpi: lazy(() => import("@/gallery/kpi-page").then((mod) => ({ default: mod.KpiPage }))),
   catalog: lazy(() => import("@/pages/catalog-page").then((mod) => ({ default: mod.CatalogPage }))),
+  "liquid-glass": lazy(() => import("@/gallery/liquid-glass-page").then((mod) => ({ default: mod.LiquidGlassPage }))),
   "chart-3d": lazy(() => import("@/gallery/chart3d-page").then((mod) => ({ default: mod.Chart3DPage }))),
 } as const
 type PageId = keyof typeof pages
 
 const groups: Array<{ name: string; icon: typeof LayoutGridIcon; items: Array<[PageId, string]> }> = [
-  { name: "控件", icon: LayoutGridIcon, items: [["button", "按钮"], ["form", "表单"], ["card", "卡片"], ["overlay-nav", "浮层与导航"]] },
+  { name: "控件", icon: LayoutGridIcon, items: [["button", "按钮"], ["form", "表单"], ["card", "卡片"], ["overlay-nav", "浮层与导航"], ["liquid-glass", "Liquid Glass"]] },
   { name: "数据", icon: BarChart3Icon, items: [["chart", "图表"], ["data", "数据展示"], ["dashboard", "大屏可视化"], ["kpi", "KPI 卡片"], ["data-art", "数据艺术"], ["catalog", "组件总目录"], ["chrome", "界面零件"]] },
   { name: "登录", icon: LogInIcon, items: [["login", "登录"], ["login-universe", "登录三方向"]] },
   { name: "动效", icon: SparklesIcon, items: [["text", "文字"], ["effect", "特效"], ["cursor", "光标"], ["loader", "加载"], ["scroll", "滚动"]] },
